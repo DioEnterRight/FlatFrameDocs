@@ -33,26 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The War on Birds That Caused a Massive Famine",
-      "why": "script failed the rules after rewrites: 87 words; needs 100-138 for 40-50 seconds; line 10 gives away the answer before the reveal"
-    },
-    {
-      "title": "The Glowing Factory Workers Who Painted With Poison",
-      "why": "script failed the rules after rewrites: 70 words; needs 100-138 for 40-50 seconds; line 9 gives away the answer before the reveal; line 1 has facts no cited claim supports: number 1918"
-    },
-    {
-      "title": "The Modern Gym Equipment Invented to Torture Prisoners",
-      "why": "rejected: the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Radioactive Medicine That Killed A Socialite",
-      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
-      "title": "The Year The Sun Refused To Rise",
-      "why": "rejected: nothing verified for the hook"
-    },
-    {
       "title": "The War Fought Over A Missing Wooden Bucket",
       "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
     },
@@ -271,6 +251,26 @@
     {
       "title": "The Pig That Almost Started a War",
       "why": "script failed the rules after rewrites: 92 words; needs 100-138 for 40-50 seconds; line 11 gives away the answer before the reveal"
+    },
+    {
+      "title": "The Most Chaotic Marathon in Human History",
+      "why": "script failed the rules after rewrites: 3 sentence(s) longer than 16 words; line 1 has facts no cited claim supports: name 'olympic', number 1904; title must be about the verified story (it shares no "
+    },
+    {
+      "title": "The Silent Lake That Killed Thousands Overnight",
+      "why": "rejected: only 2 verified claims (need 4)"
+    },
+    {
+      "title": "The International War Started by a Dead Pig",
+      "why": "script failed the rules after rewrites: line 4 has facts no cited claim supports: name 'america'; line 5 has facts no cited claim supports: number 77; line 17 has facts no cited claim supports: number"
+    },
+    {
+      "title": "The Million Dollar Cat That Became a Spy",
+      "why": "rejected: nothing verified for the hook"
+    },
+    {
+      "title": "The Ship Found Sailing With Nobody Aboard",
+      "why": "rejected: only 2 verified claims (need 4); nothing verified for the hook"
     }
   ]
 }
