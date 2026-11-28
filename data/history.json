@@ -109,31 +109,6 @@
   ],
   "rejected": [
     {
-      "title": "The Soda Company With the World's Sixth Largest Navy",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified",
-      "at": "2026-11-27T17:43+05:30"
-    },
-    {
-      "title": "The Most Chaotic Olympic Marathon in History",
-      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-27T17:43+05:30"
-    },
-    {
-      "title": "The Glowing Paint That Poisoned Its Painters",
-      "why": "script failed the rules after rewrites: 73 words; needs 100-138 for 40-50 seconds; line 1 gives away the answer before the reveal; line 6 gives away the answer before the reveal; line 7 gives away the answer before the reveal",
-      "at": "2026-11-27T17:43+05:30"
-    },
-    {
-      "title": "The Massive Military Operation to Trim One Tree",
-      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-27T20:45+05:30"
-    },
-    {
-      "title": "The Oil Rig That Swallowed an Entire Lake",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-27T20:45+05:30"
-    },
-    {
       "title": "The Video Game Virus That Taught Real Scientists",
       "why": "script failed the rules after rewrites: 90 words; needs 100-138 for 40-50 seconds; hook is 11 words; max 9 (it must land in 2 seconds); line 1 has facts no cited claim supports: number 20, number 5",
       "at": "2026-11-27T20:45+05:30"
@@ -607,6 +582,31 @@
       "title": "The War Named After a Sailor's Ear",
       "why": "rejected: only 1 verified claims (need 4); nothing verified for the hook",
       "at": "2026-11-29T00:42+05:30"
+    },
+    {
+      "title": "The Man Who Survived Two Nuclear Blasts",
+      "why": "script failed the rules after rewrites: line 1 has facts no cited claim supports: number 2; line 2 has facts no cited claim supports: number 2; line 3 has facts no cited claim supports: number 2",
+      "at": "2026-11-29T01:37+05:30"
+    },
+    {
+      "title": "The Secret US Plan to Use Bat Bombs",
+      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified",
+      "at": "2026-11-29T01:37+05:30"
+    },
+    {
+      "title": "The Massive Soviet Navy Owned by Pepsi",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
+      "at": "2026-11-29T01:37+05:30"
+    },
+    {
+      "title": "The Brutal War Fought Over a Bucket",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
+      "at": "2026-11-29T01:37+05:30"
+    },
+    {
+      "title": "The Pig That Almost Started a War",
+      "why": "script failed the rules after rewrites: 92 words; needs 100-138 for 40-50 seconds; line 11 gives away the answer before the reveal",
+      "at": "2026-11-29T01:37+05:30"
     }
   ]
 }

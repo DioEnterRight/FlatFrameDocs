@@ -33,26 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Forest That Grows Without Seeds",
-      "why": "script failed the rules after rewrites: line 3 gives away the answer before the reveal; the ending must call back to the opening image (reuse a word from the hook or the hero object)"
-    },
-    {
-      "title": "The Company That Sold the Eiffel Tower",
-      "why": "script failed the rules after rewrites: 92 words; needs 100-138 for 40-50 seconds"
-    },
-    {
-      "title": "The Most Successful Pirate in History",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
-      "title": "The Soldier Who Fought with a Sword",
-      "why": "script failed the rules after rewrites: 77 words; needs 100-138 for 40-50 seconds; line 10 has facts no cited claim supports: name 'wilfred'"
-    },
-    {
-      "title": "The Castle Where American and German Soldiers Fought Together",
-      "why": "script failed the rules after rewrites: line 1 gives away the answer before the reveal; line 3 gives away the answer before the reveal"
-    },
-    {
       "title": "The War on Birds That Caused a Massive Famine",
       "why": "script failed the rules after rewrites: 87 words; needs 100-138 for 40-50 seconds; line 10 gives away the answer before the reveal"
     },
@@ -271,6 +251,26 @@
     {
       "title": "The War Named After a Sailor's Ear",
       "why": "rejected: only 1 verified claims (need 4); nothing verified for the hook"
+    },
+    {
+      "title": "The Man Who Survived Two Nuclear Blasts",
+      "why": "script failed the rules after rewrites: line 1 has facts no cited claim supports: number 2; line 2 has facts no cited claim supports: number 2; line 3 has facts no cited claim supports: number 2"
+    },
+    {
+      "title": "The Secret US Plan to Use Bat Bombs",
+      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Massive Soviet Navy Owned by Pepsi",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Brutal War Fought Over a Bucket",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Pig That Almost Started a War",
+      "why": "script failed the rules after rewrites: 92 words; needs 100-138 for 40-50 seconds; line 11 gives away the answer before the reveal"
     }
   ]
 }
