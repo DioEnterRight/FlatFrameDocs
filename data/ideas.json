@@ -33,26 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Pope Who Put a Corpse on Trial",
-      "why": "rejected: the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Most Chaotic Olympic Marathon in Human History",
-      "why": "rejected: only 3 verified claims (need 4)"
-    },
-    {
-      "title": "The Soda Company That Owned a Massive Russian Navy",
-      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
-      "title": "The Fake Skull That Fooled Science for Forty Years",
-      "why": "script failed the rules after rewrites: 80 words; needs 100-138 for 40-50 seconds; line 4 gives away the answer before the reveal; title must be about the verified story (it shares no word with the cl"
-    },
-    {
-      "title": "The Posthumous Trial of a Dead Pope",
-      "why": "script failed the rules after rewrites: 92 words; needs 100-138 for 40-50 seconds"
-    },
-    {
       "title": "The Army Sent Warships to Cut Down a Tree",
       "why": "script failed the rules after rewrites: 91 words; needs 100-138 for 40-50 seconds; line 4 has facts no cited claim supports: number 5; line 5 has facts no cited claim supports: number 6; line 6 has fa"
     },
@@ -271,6 +251,26 @@
     {
       "title": "The Giant Wave of Beer That Leveled a Neighborhood",
       "why": "script failed the rules after rewrites: 87 words; needs 100-138 for 40-50 seconds"
+    },
+    {
+      "title": "The Most Expensive Tree Pruning Mission in History",
+      "why": "script failed the rules after rewrites: 1 sentence(s) longer than 16 words; line 1 gives away the answer before the reveal"
+    },
+    {
+      "title": "The Richest Race to Have the Most Babies",
+      "why": "no substantial Wikipedia article for 'The Richest Race to Have the Most Babies'"
+    },
+    {
+      "title": "The Man Who Survived Five Murders in One Week",
+      "why": "duration rewrite broke the script rules: a [CARD] line must be 9 words or fewer (one unwrapped line on screen)"
+    },
+    {
+      "title": "The Syrian Brown Bear That Became a Corporal",
+      "why": "script failed the rules after rewrites: 98 words; needs 100-138 for 40-50 seconds; line 1 gives away the answer before the reveal"
+    },
+    {
+      "title": "When One Flower Bulb Cost a House",
+      "why": "rejected: only 3 verified claims (need 4); nothing verified for the hook"
     }
   ]
 }
