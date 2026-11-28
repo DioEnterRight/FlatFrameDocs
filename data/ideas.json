@@ -33,26 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Nuclear Reactor Found in Africa",
-      "why": "rejected: the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Nuclear Bomb Powered by Dead Pigeons",
-      "why": "script failed the rules after rewrites: 79 words; needs 100-138 for 40-50 seconds; line 6 gives away the answer before the reveal; line 7 gives away the answer before the reveal; line 8 gives away the"
-    },
-    {
-      "title": "The Accidental Invention of Artificial Sweetener",
-      "why": "rejected: only 3 verified claims (need 4); nothing verified for the hook"
-    },
-    {
-      "title": "The War Fought Over a Stolen Bucket",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
-      "title": "The Ship Found Sailing With Nobody Aboard",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified"
-    },
-    {
       "title": "The Forest That Grows Without Seeds",
       "why": "script failed the rules after rewrites: line 3 gives away the answer before the reveal; the ending must call back to the opening image (reuse a word from the hook or the hero object)"
     },
@@ -271,6 +251,26 @@
     {
       "title": "The Fake Skull That Fooled Science for Forty Years",
       "why": "script failed the rules after rewrites: 89 words; needs 100-138 for 40-50 seconds"
+    },
+    {
+      "title": "The Most Successful Pirate in History",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "Why the World Once Ran on Guano",
+      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Man Who Sold the Eiffel Tower Twice",
+      "why": "script failed the rules after rewrites: 81 words; needs 100-138 for 40-50 seconds"
+    },
+    {
+      "title": "The City That Disappeared Under Water",
+      "why": "script failed the rules after rewrites: 94 words; needs 100-138 for 40-50 seconds; line 1 gives away the answer before the reveal"
+    },
+    {
+      "title": "The War Named After a Sailor's Ear",
+      "why": "rejected: only 1 verified claims (need 4); nothing verified for the hook"
     }
   ]
 }
