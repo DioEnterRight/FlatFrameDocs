@@ -110,31 +110,6 @@
   ],
   "rejected": [
     {
-      "title": "The Smell That Forced London to Rebuild",
-      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-27T21:54+05:30"
-    },
-    {
-      "title": "The Video Game Virus That Taught Real Scientists",
-      "why": "quality control failed: visual judge",
-      "at": "2026-11-27T23:35+05:30"
-    },
-    {
-      "title": "The Nuclear Powered Lighthouse In The Arctic",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified",
-      "at": "2026-11-27T23:35+05:30"
-    },
-    {
-      "title": "The Man Who Sold The Eiffel Tower Twice",
-      "why": "script failed the rules after rewrites: 90 words; needs 100-138 for 40-50 seconds; line 7 gives away the answer before the reveal",
-      "at": "2026-11-27T23:35+05:30"
-    },
-    {
-      "title": "The War Fought Over A Wooden Bucket",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-27T23:35+05:30"
-    },
-    {
       "title": "When One Flower Bulb Cost a House",
       "why": "script failed the rules after rewrites: 90 words; needs 100-138 for 40-50 seconds; hook is 13 words; max 9 (it must land in 2 seconds); line 9 gives away the answer before the reveal; line 10 gives away the answer before the reveal",
       "at": "2026-11-28T00:45+05:30"
@@ -608,6 +583,31 @@
       "title": "The Ship Found Sailing With Nobody Aboard",
       "why": "rejected: only 2 verified claims (need 4); nothing verified for the hook",
       "at": "2026-11-29T02:33+05:30"
+    },
+    {
+      "title": "The Man Who Survived Two Atomic Bombs",
+      "why": "script failed the rules after rewrites: 90 words; needs 100-138 for 40-50 seconds; line 5 gives away the answer before the reveal; line 1 has facts no cited claim supports: number 2",
+      "at": "2026-11-29T03:30+05:30"
+    },
+    {
+      "title": "The Corpse That Won a War",
+      "why": "rejected: only 3 verified claims (need 4)",
+      "at": "2026-11-29T03:30+05:30"
+    },
+    {
+      "title": "The Most Successful Pirate in History Was a Woman",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
+      "at": "2026-11-29T03:30+05:30"
+    },
+    {
+      "title": "The Man Who Sold the Eiffel Tower Twice",
+      "why": "script failed the rules after rewrites: 97 words; needs 100-138 for 40-50 seconds; 1 sentence(s) longer than 16 words; line 9 gives away the answer before the reveal; line 10 gives away the answer before the reveal",
+      "at": "2026-11-29T03:30+05:30"
+    },
+    {
+      "title": "The Man Who Survived an Iron Rod Through His Head",
+      "why": "rejected: the payoff (the answer) is not verified",
+      "at": "2026-11-29T03:30+05:30"
     }
   ]
 }
