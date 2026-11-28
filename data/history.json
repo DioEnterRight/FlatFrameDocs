@@ -109,31 +109,6 @@
   ],
   "rejected": [
     {
-      "title": "The Giant Whirlpool That Swallowed a Whole Lake",
-      "why": "quality control failed: visual judge",
-      "at": "2026-11-27T14:09+05:30"
-    },
-    {
-      "title": "The Island Tribe That Worships a Ghost Pilot",
-      "why": "rejected: the payoff (the answer) is not verified",
-      "at": "2026-11-27T14:09+05:30"
-    },
-    {
-      "title": "The Year When Summer Never Actually Happened",
-      "why": "rejected: only 3 verified claims (need 4)",
-      "at": "2026-11-27T14:09+05:30"
-    },
-    {
-      "title": "The Most Dangerous Kids Toy Ever Sold",
-      "why": "rejected: the payoff (the answer) is not verified",
-      "at": "2026-11-27T14:09+05:30"
-    },
-    {
-      "title": "The Year Summer Never Came",
-      "why": "rejected: only 3 verified claims (need 4)",
-      "at": "2026-11-27T14:09+05:30"
-    },
-    {
       "title": "The Texaco Drill That Swallowed a Whole Lake",
       "why": "script scored 5.0 (< 7.0) after rewrites",
       "at": "2026-11-27T15:53+05:30"
@@ -607,6 +582,31 @@
       "title": "The Soda Company That Changed Its Recipe and Panicked",
       "why": "script failed the rules after rewrites: 78 words; needs 100-138 for 40-50 seconds; line 4 gives away the answer before the reveal; line 5 has facts no cited claim supports: name 'apr'; line 13 has facts no cited claim supports: number 79",
       "at": "2026-11-28T22:35+05:30"
+    },
+    {
+      "title": "The Billion Dollar Secret Mission to Steal a Submarine",
+      "why": "rejected: nothing verified for the hook",
+      "at": "2026-11-28T23:29+05:30"
+    },
+    {
+      "title": "The Massive Military Operation to Trim One Tree",
+      "why": "rejected: nothing verified for the hook",
+      "at": "2026-11-28T23:29+05:30"
+    },
+    {
+      "title": "The Deadly Wave of Seven Hundred Tons of Beer",
+      "why": "script failed the rules after rewrites: 1 sentence(s) longer than 16 words",
+      "at": "2026-11-28T23:29+05:30"
+    },
+    {
+      "title": "The Soda Company With the World's Sixth Largest Navy",
+      "why": "rejected: only 2 verified claims (need 4)",
+      "at": "2026-11-28T23:29+05:30"
+    },
+    {
+      "title": "The Fake Skull That Fooled Science for Forty Years",
+      "why": "script failed the rules after rewrites: 89 words; needs 100-138 for 40-50 seconds",
+      "at": "2026-11-28T23:29+05:30"
     }
   ]
 }
