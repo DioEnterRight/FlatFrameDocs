@@ -108,21 +108,6 @@
   ],
   "rejected": [
     {
-      "title": "The Most Dangerous Inventor in Human History",
-      "why": "script failed the rules after rewrites: 99 words; needs 100-138 for 40-50 seconds; line 11 gives away the answer before the reveal; title must be about the verified story (it shares no word with the claims)",
-      "at": "2026-11-27T11:48+05:30"
-    },
-    {
-      "title": "The Year the World Forgot to Have Summer",
-      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified",
-      "at": "2026-11-27T11:48+05:30"
-    },
-    {
-      "title": "The Blast That Flattened a Forest With No Crater",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified",
-      "at": "2026-11-27T11:48+05:30"
-    },
-    {
       "title": "The Giant Whirlpool That Swallowed a Whole Lake",
       "why": "quality control failed: visual judge",
       "at": "2026-11-27T14:09+05:30"
@@ -606,6 +591,21 @@
       "title": "When One Flower Bulb Cost a House",
       "why": "rejected: only 3 verified claims (need 4); nothing verified for the hook",
       "at": "2026-11-28T21:32+05:30"
+    },
+    {
+      "title": "The Time A City Was Blown Up By Alcohol",
+      "why": "no substantial Wikipedia article for 'The Time A City Was Blown Up By Alcohol'",
+      "at": "2026-11-28T22:35+05:30"
+    },
+    {
+      "title": "The Country That Only Existed For Six Hours",
+      "why": "rejected: only 2 verified claims (need 4); nothing verified for the hook",
+      "at": "2026-11-28T22:35+05:30"
+    },
+    {
+      "title": "The Soda Company That Changed Its Recipe and Panicked",
+      "why": "script failed the rules after rewrites: 78 words; needs 100-138 for 40-50 seconds; line 4 gives away the answer before the reveal; line 5 has facts no cited claim supports: name 'apr'; line 13 has facts no cited claim supports: number 79",
+      "at": "2026-11-28T22:35+05:30"
     }
   ]
 }

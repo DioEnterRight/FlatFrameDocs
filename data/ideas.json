@@ -33,18 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Army Sent Warships to Cut Down a Tree",
-      "why": "script failed the rules after rewrites: 91 words; needs 100-138 for 40-50 seconds; line 4 has facts no cited claim supports: number 5; line 5 has facts no cited claim supports: number 6; line 6 has fa"
-    },
-    {
-      "title": "The Wave of Beer That Destroyed a Neighborhood",
-      "why": "script failed the rules after rewrites: 86 words; needs 100-138 for 40-50 seconds; the skit's punchline (last line) should be its shortest"
-    },
-    {
-      "title": "The World Record Festival That Paralyzed a City",
-      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified"
-    },
-    {
       "title": "The War Named After a Sailor's Ear",
       "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
     },
@@ -271,6 +259,18 @@
     {
       "title": "When One Flower Bulb Cost a House",
       "why": "rejected: only 3 verified claims (need 4); nothing verified for the hook"
+    },
+    {
+      "title": "The Time A City Was Blown Up By Alcohol",
+      "why": "no substantial Wikipedia article for 'The Time A City Was Blown Up By Alcohol'"
+    },
+    {
+      "title": "The Country That Only Existed For Six Hours",
+      "why": "rejected: only 2 verified claims (need 4); nothing verified for the hook"
+    },
+    {
+      "title": "The Soda Company That Changed Its Recipe and Panicked",
+      "why": "script failed the rules after rewrites: 78 words; needs 100-138 for 40-50 seconds; line 4 gives away the answer before the reveal; line 5 has facts no cited claim supports: name 'apr'; line 13 has fac"
     }
   ]
 }
