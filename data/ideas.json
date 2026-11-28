@@ -33,22 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Deadly Wave of Fermented Beer in London",
-      "why": "rejected: the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The International Border War Sparked by a Single Pig",
-      "why": "script scored 5.0 (< 7.0) after rewrites"
-    },
-    {
-      "title": "The Soda Company That Changed Its Recipe and Panicked",
-      "why": "script failed the rules after rewrites: section build needs at least 2 line(s); 71 words; needs 100-138 for 40-50 seconds; 1 sentence(s) longer than 16 words"
-    },
-    {
-      "title": "The Giant Mechanical Claw That Stole a Submarine",
-      "why": "script scored 6.57 (< 7.0) after rewrites"
-    },
-    {
       "title": "The Pope Who Put a Corpse on Trial",
       "why": "rejected: the payoff (the answer) is not verified"
     },
@@ -271,6 +255,22 @@
     {
       "title": "The Missile Guided by Trained Pigeons",
       "why": "script failed the rules after rewrites: 77 words; needs 100-138 for 40-50 seconds; line 5 gives away the answer before the reveal; line 6 gives away the answer before the reveal; line 7 gives away the"
+    },
+    {
+      "title": "The Dinosaur Scientists Who Dynamited Their Own Finds",
+      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Secret Plan to Put Pigeons in Missiles",
+      "why": "rejected: the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The British War Started Over a Golden Stool",
+      "why": "script failed the rules after rewrites: 96 words; needs 100-138 for 40-50 seconds; hook is 10 words; max 9 (it must land in 2 seconds)"
+    },
+    {
+      "title": "The Giant Wave of Beer That Leveled a Neighborhood",
+      "why": "script failed the rules after rewrites: 87 words; needs 100-138 for 40-50 seconds"
     }
   ]
 }
