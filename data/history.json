@@ -112,26 +112,6 @@
   ],
   "rejected": [
     {
-      "title": "How A False Signal Saved A Nation",
-      "why": "script scored 4.43 (< 7.0) after rewrites",
-      "at": "2026-11-28T04:44+05:30"
-    },
-    {
-      "title": "The Man Who Sold The Eiffel Tower",
-      "why": "script failed the rules after rewrites: 66 words; needs 100-138 for 40-50 seconds",
-      "at": "2026-11-28T04:44+05:30"
-    },
-    {
-      "title": "The Pig That Almost Started a War",
-      "why": "script failed the rules after rewrites: 79 words; needs 100-138 for 40-50 seconds; the skit's punchline (last line) should be its shortest; line 4 has facts no cited claim supports: number 0",
-      "at": "2026-11-28T04:44+05:30"
-    },
-    {
-      "title": "The Nuclear Reactor Found in Africa",
-      "why": "rejected: the payoff (the answer) is not verified",
-      "at": "2026-11-28T05:36+05:30"
-    },
-    {
       "title": "The Nuclear Bomb Powered by Dead Pigeons",
       "why": "script failed the rules after rewrites: 79 words; needs 100-138 for 40-50 seconds; line 6 gives away the answer before the reveal; line 7 gives away the answer before the reveal; line 8 gives away the answer before the reveal",
       "at": "2026-11-28T05:36+05:30"
@@ -610,6 +590,26 @@
       "title": "The Year Summer Never Came",
       "why": "script failed the rules after rewrites: 83 words; needs 100-138 for 40-50 seconds; line 1 has facts no cited claim supports: name 'america', name 'june'; line 5 has facts no cited claim supports: name 'june'; line 10 has facts no cited claim supports: number 2",
       "at": "2026-11-29T08:36+05:30"
+    },
+    {
+      "title": "The Fake Deep Sea Mining Mission for a Submarine",
+      "why": "script failed the rules after rewrites: 96 words; needs 100-138 for 40-50 seconds; hook is 10 words; max 9 (it must land in 2 seconds); line 2 has facts no cited claim supports: name 'deep', name 'mystery', name 'water'",
+      "at": "2026-11-29T09:45+05:30"
+    },
+    {
+      "title": "The Girl Who Fell Two Miles and Walked Away",
+      "why": "script failed the rules after rewrites: 98 words; needs 100-138 for 40-50 seconds; hook is 10 words; max 9 (it must land in 2 seconds); line 1 has facts no cited claim supports: number 10000; title must be about the verified story (it shares no word with the claims)",
+      "at": "2026-11-29T09:45+05:30"
+    },
+    {
+      "title": "The Smelly River That Shut Down the British Government",
+      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified",
+      "at": "2026-11-29T09:45+05:30"
+    },
+    {
+      "title": "The Failed Colony That Bankrupted the Whole of Scotland",
+      "why": "script failed the rules after rewrites: 99 words; needs 100-138 for 40-50 seconds; line 1 gives away the answer before the reveal",
+      "at": "2026-11-29T09:45+05:30"
     }
   ]
 }
