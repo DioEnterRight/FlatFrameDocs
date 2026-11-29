@@ -114,26 +114,6 @@
   ],
   "rejected": [
     {
-      "title": "The Glowing Factory Workers Who Painted With Poison",
-      "why": "script failed the rules after rewrites: 70 words; needs 100-138 for 40-50 seconds; line 9 gives away the answer before the reveal; line 1 has facts no cited claim supports: number 1918",
-      "at": "2026-11-28T08:39+05:30"
-    },
-    {
-      "title": "The Modern Gym Equipment Invented to Torture Prisoners",
-      "why": "rejected: the payoff (the answer) is not verified",
-      "at": "2026-11-28T08:39+05:30"
-    },
-    {
-      "title": "The Radioactive Medicine That Killed A Socialite",
-      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-28T09:45+05:30"
-    },
-    {
-      "title": "The Year The Sun Refused To Rise",
-      "why": "rejected: nothing verified for the hook",
-      "at": "2026-11-28T09:45+05:30"
-    },
-    {
       "title": "The War Fought Over A Missing Wooden Bucket",
       "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
       "at": "2026-11-28T09:45+05:30"
@@ -612,6 +592,26 @@
       "title": "The Scammer Who Sold the Eiffel Tower Twice",
       "why": "script failed the rules after rewrites: line 3 has facts no cited claim supports: name 'sale'",
       "at": "2026-11-29T14:37+05:30"
+    },
+    {
+      "title": "The Pope Who Dug Up a Dead Rival",
+      "why": "script failed the rules after rewrites: 62 words; needs 100-138 for 40-50 seconds; line 6 gives away the answer before the reveal; line 5 has facts no cited claim supports: name 'europe's'",
+      "at": "2026-11-29T15:38+05:30"
+    },
+    {
+      "title": "The Giant Balloon Cloud That Closed an Airport",
+      "why": "rejected: the payoff (the answer) is not verified",
+      "at": "2026-11-29T15:38+05:30"
+    },
+    {
+      "title": "The Billionaire Who Built a Giant Claw for Spies",
+      "why": "script failed the rules after rewrites: hook is 10 words; max 9 (it must land in 2 seconds); title must be about the verified story (it shares no word with the claims)",
+      "at": "2026-11-29T15:38+05:30"
+    },
+    {
+      "title": "The Olympic Race Where Five Runners Nearly Died",
+      "why": "script failed the rules after rewrites: hook is 10 words; max 9 (it must land in 2 seconds); line 2 has facts no cited claim supports: number 14, number 32; line 13 has facts no cited claim supports: number 14, number 32",
+      "at": "2026-11-29T15:38+05:30"
     }
   ]
 }

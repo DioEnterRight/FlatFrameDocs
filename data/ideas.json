@@ -33,22 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "When One Flower Bulb Cost a House",
-      "why": "rejected: only 3 verified claims (need 4); nothing verified for the hook"
-    },
-    {
-      "title": "The Time A City Was Blown Up By Alcohol",
-      "why": "no substantial Wikipedia article for 'The Time A City Was Blown Up By Alcohol'"
-    },
-    {
-      "title": "The Country That Only Existed For Six Hours",
-      "why": "rejected: only 2 verified claims (need 4); nothing verified for the hook"
-    },
-    {
-      "title": "The Soda Company That Changed Its Recipe and Panicked",
-      "why": "script failed the rules after rewrites: 78 words; needs 100-138 for 40-50 seconds; line 4 gives away the answer before the reveal; line 5 has facts no cited claim supports: name 'apr'; line 13 has fac"
-    },
-    {
       "title": "The Billion Dollar Secret Mission to Steal a Submarine",
       "why": "rejected: nothing verified for the hook"
     },
@@ -271,6 +255,22 @@
     {
       "title": "The Scammer Who Sold the Eiffel Tower Twice",
       "why": "script failed the rules after rewrites: line 3 has facts no cited claim supports: name 'sale'"
+    },
+    {
+      "title": "The Pope Who Dug Up a Dead Rival",
+      "why": "script failed the rules after rewrites: 62 words; needs 100-138 for 40-50 seconds; line 6 gives away the answer before the reveal; line 5 has facts no cited claim supports: name 'europe's'"
+    },
+    {
+      "title": "The Giant Balloon Cloud That Closed an Airport",
+      "why": "rejected: the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Billionaire Who Built a Giant Claw for Spies",
+      "why": "script failed the rules after rewrites: hook is 10 words; max 9 (it must land in 2 seconds); title must be about the verified story (it shares no word with the claims)"
+    },
+    {
+      "title": "The Olympic Race Where Five Runners Nearly Died",
+      "why": "script failed the rules after rewrites: hook is 10 words; max 9 (it must land in 2 seconds); line 2 has facts no cited claim supports: number 14, number 32; line 13 has facts no cited claim supports: "
     }
   ]
 }
