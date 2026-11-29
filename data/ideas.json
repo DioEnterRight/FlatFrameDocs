@@ -33,14 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Darkest Material That Erases Three Dimensions",
-      "why": "rejected: nothing verified for the hook"
-    },
-    {
-      "title": "The Glowing Paint That Poisoned Its Painters",
-      "why": "rejected: nothing verified for the hook"
-    },
-    {
       "title": "The Man Who Survived Two Different Atomic Bombs",
       "why": "script failed the rules after rewrites: 97 words; needs 100-138 for 40-50 seconds; 1 sentence(s) longer than 16 words; line 3 has facts no cited claim supports: number 2; line 12 has facts no cited cl"
     },
@@ -271,6 +263,14 @@
     {
       "title": "The Blast That Flattened a Forest With No Crater",
       "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Ghost Army That Painted the Sky",
+      "why": "rejected: the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Year Summer Never Came",
+      "why": "script failed the rules after rewrites: 83 words; needs 100-138 for 40-50 seconds; line 1 has facts no cited claim supports: name 'america', name 'june'; line 5 has facts no cited claim supports: name"
     }
   ]
 }
