@@ -112,21 +112,6 @@
   ],
   "rejected": [
     {
-      "title": "The Nuclear Bomb Powered by Dead Pigeons",
-      "why": "script failed the rules after rewrites: 79 words; needs 100-138 for 40-50 seconds; line 6 gives away the answer before the reveal; line 7 gives away the answer before the reveal; line 8 gives away the answer before the reveal",
-      "at": "2026-11-28T05:36+05:30"
-    },
-    {
-      "title": "The Accidental Invention of Artificial Sweetener",
-      "why": "rejected: only 3 verified claims (need 4); nothing verified for the hook",
-      "at": "2026-11-28T05:36+05:30"
-    },
-    {
-      "title": "The War Fought Over a Stolen Bucket",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-28T05:36+05:30"
-    },
-    {
       "title": "The Ship Found Sailing With Nobody Aboard",
       "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified",
       "at": "2026-11-28T05:36+05:30"
@@ -610,6 +595,21 @@
       "title": "The Failed Colony That Bankrupted the Whole of Scotland",
       "why": "script failed the rules after rewrites: 99 words; needs 100-138 for 40-50 seconds; line 1 gives away the answer before the reveal",
       "at": "2026-11-29T09:45+05:30"
+    },
+    {
+      "title": "The Pope Who Put A Corpse On Trial",
+      "why": "script failed the rules after rewrites: 95 words; needs 100-138 for 40-50 seconds; hook is 10 words; max 9 (it must land in 2 seconds); line 9 gives away the answer before the reveal",
+      "at": "2026-11-29T10:56+05:30"
+    },
+    {
+      "title": "The Most Dangerous Game of 1904",
+      "why": "script failed the rules after rewrites: 83 words; needs 100-138 for 40-50 seconds; line 1 gives away the answer before the reveal; line 1 has facts no cited claim supports: number 19, number 4; line 4 has facts no cited claim supports: name 'stamp', number 1904",
+      "at": "2026-11-29T10:56+05:30"
+    },
+    {
+      "title": "How A Small Island Became A Fortune",
+      "why": "script failed the rules after rewrites: 80 words; needs 100-138 for 40-50 seconds; line 3 gives away the answer before the reveal; line 9 gives away the answer before the reveal; line 2 has facts no cited claim supports: name 'earth'",
+      "at": "2026-11-29T10:56+05:30"
     }
   ]
 }

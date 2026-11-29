@@ -33,18 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Dead Pope Put on Trial",
-      "why": "script failed the rules after rewrites: 75 words; needs 100-138 for 40-50 seconds; line 12 gives away the answer before the reveal"
-    },
-    {
-      "title": "The Missile Guided by Trained Pigeons",
-      "why": "script failed the rules after rewrites: 77 words; needs 100-138 for 40-50 seconds; line 5 gives away the answer before the reveal; line 6 gives away the answer before the reveal; line 7 gives away the"
-    },
-    {
-      "title": "The Dinosaur Scientists Who Dynamited Their Own Finds",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified"
-    },
-    {
       "title": "The Secret Plan to Put Pigeons in Missiles",
       "why": "rejected: the payoff (the answer) is not verified; nothing verified for the hook"
     },
@@ -271,6 +259,18 @@
     {
       "title": "The Failed Colony That Bankrupted the Whole of Scotland",
       "why": "script failed the rules after rewrites: 99 words; needs 100-138 for 40-50 seconds; line 1 gives away the answer before the reveal"
+    },
+    {
+      "title": "The Pope Who Put A Corpse On Trial",
+      "why": "script failed the rules after rewrites: 95 words; needs 100-138 for 40-50 seconds; hook is 10 words; max 9 (it must land in 2 seconds); line 9 gives away the answer before the reveal"
+    },
+    {
+      "title": "The Most Dangerous Game of 1904",
+      "why": "script failed the rules after rewrites: 83 words; needs 100-138 for 40-50 seconds; line 1 gives away the answer before the reveal; line 1 has facts no cited claim supports: number 19, number 4; line 4"
+    },
+    {
+      "title": "How A Small Island Became A Fortune",
+      "why": "script failed the rules after rewrites: 80 words; needs 100-138 for 40-50 seconds; line 3 gives away the answer before the reveal; line 9 gives away the answer before the reveal; line 2 has facts no c"
     }
   ]
 }
