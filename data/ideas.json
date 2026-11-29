@@ -33,26 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Man Who Sold the Eiffel Tower Twice",
-      "why": "script failed the rules after rewrites: 81 words; needs 100-138 for 40-50 seconds"
-    },
-    {
-      "title": "The City That Disappeared Under Water",
-      "why": "script failed the rules after rewrites: 94 words; needs 100-138 for 40-50 seconds; line 1 gives away the answer before the reveal"
-    },
-    {
-      "title": "The War Named After a Sailor's Ear",
-      "why": "rejected: only 1 verified claims (need 4); nothing verified for the hook"
-    },
-    {
-      "title": "The Man Who Survived Two Nuclear Blasts",
-      "why": "script failed the rules after rewrites: line 1 has facts no cited claim supports: number 2; line 2 has facts no cited claim supports: number 2; line 3 has facts no cited claim supports: number 2"
-    },
-    {
-      "title": "The Secret US Plan to Use Bat Bombs",
-      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified"
-    },
-    {
       "title": "The Massive Soviet Navy Owned by Pepsi",
       "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
     },
@@ -271,6 +251,26 @@
     {
       "title": "The Man Who Survived Two Atomic Bombs",
       "why": "script failed the rules after rewrites: section build needs at least 2 line(s); hook is 12 words; max 9 (it must land in 2 seconds); median sentence is 12 words; keep it near 6 (max 9); the skit's pun"
+    },
+    {
+      "title": "The Camera Company With a Secret Nuclear Reactor",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Nuclear Bomb Lost off the Georgia Coast",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The American War Started by a Dead Pig",
+      "why": "script failed the rules after rewrites: 86 words; needs 100-138 for 40-50 seconds; hook is 10 words; max 9 (it must land in 2 seconds)"
+    },
+    {
+      "title": "The Giant Wave of Beer That Leveled London",
+      "why": "script failed the rules after rewrites: line 4 gives away the answer before the reveal"
+    },
+    {
+      "title": "The Smell That Forced London to Rebuild",
+      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
     }
   ]
 }
