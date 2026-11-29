@@ -33,26 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Unluckiest Man Who Survived Two Atomic Bombs",
-      "why": "script failed the rules after rewrites: 94 words; needs 100-138 for 40-50 seconds; line 6 gives away the answer before the reveal"
-    },
-    {
-      "title": "The Volcanic Eruption That Erased Summer for a Year",
-      "why": "rejected: only 3 verified claims (need 4)"
-    },
-    {
-      "title": "The Year Summer Never Came",
-      "why": "rejected: only 3 verified claims (need 4)"
-    },
-    {
-      "title": "The Silent Lake That Smothered An Entire Village",
-      "why": "rejected: the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Tsunami Of Beer That Leveled London Homes",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
       "title": "The Darkest Material That Erases Three Dimensions",
       "why": "rejected: nothing verified for the hook"
     },
@@ -271,6 +251,26 @@
     {
       "title": "The Explosion That Flattened a City Before the Bomb",
       "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The World's Largest Pile Of Excess Cheese",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The King Who Thought He Was Made Of Glass",
+      "why": "rejected: the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Island That Disappeared From Every Map",
+      "why": "rejected: the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Unsinkable Ship That Sank Twice",
+      "why": "script failed the rules after rewrites: line 5 gives away the answer before the reveal; the reveal comes too late (the answer needs time to land); line 1 has facts no cited claim supports: number 2"
+    },
+    {
+      "title": "The Blast That Flattened a Forest With No Crater",
+      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
     }
   ]
 }
