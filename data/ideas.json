@@ -33,14 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Most Successful Pirate in History",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
-      "title": "Why the World Once Ran on Guano",
-      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified"
-    },
-    {
       "title": "The Man Who Sold the Eiffel Tower Twice",
       "why": "script failed the rules after rewrites: 81 words; needs 100-138 for 40-50 seconds"
     },
@@ -271,6 +263,14 @@
     {
       "title": "The Glowing Paint That Poisoned Its Painters",
       "why": "script scored 6.71 (< 7.0) after rewrites"
+    },
+    {
+      "title": "The Most Chaotic Olympic Race in History",
+      "why": "script failed the rules after rewrites: title must be about the verified story (it shares no word with the claims)"
+    },
+    {
+      "title": "The Man Who Survived Two Atomic Bombs",
+      "why": "script failed the rules after rewrites: section build needs at least 2 line(s); hook is 12 words; max 9 (it must land in 2 seconds); median sentence is 12 words; keep it near 6 (max 9); the skit's pun"
     }
   ]
 }
