@@ -117,31 +117,6 @@
   ],
   "rejected": [
     {
-      "title": "The Dead Pope Put on Trial",
-      "why": "script failed the rules after rewrites: 75 words; needs 100-138 for 40-50 seconds; line 12 gives away the answer before the reveal",
-      "at": "2026-11-28T18:48+05:30"
-    },
-    {
-      "title": "The Missile Guided by Trained Pigeons",
-      "why": "script failed the rules after rewrites: 77 words; needs 100-138 for 40-50 seconds; line 5 gives away the answer before the reveal; line 6 gives away the answer before the reveal; line 7 gives away the answer before the reveal",
-      "at": "2026-11-28T18:48+05:30"
-    },
-    {
-      "title": "The Dinosaur Scientists Who Dynamited Their Own Finds",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified",
-      "at": "2026-11-28T20:31+05:30"
-    },
-    {
-      "title": "The Secret Plan to Put Pigeons in Missiles",
-      "why": "rejected: the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-28T20:31+05:30"
-    },
-    {
-      "title": "The British War Started Over a Golden Stool",
-      "why": "script failed the rules after rewrites: 96 words; needs 100-138 for 40-50 seconds; hook is 10 words; max 9 (it must land in 2 seconds)",
-      "at": "2026-11-28T20:31+05:30"
-    },
-    {
       "title": "The Giant Wave of Beer That Leveled a Neighborhood",
       "why": "script failed the rules after rewrites: 87 words; needs 100-138 for 40-50 seconds",
       "at": "2026-11-28T20:31+05:30"
@@ -615,6 +590,31 @@
       "title": "The Fake Skull That Fooled Science for Forty Years",
       "why": "rejected: the payoff (the answer) is not verified",
       "at": "2026-11-29T22:37+05:30"
+    },
+    {
+      "title": "The Man Who Survived Two Atomic Bombs",
+      "why": "script failed the rules after rewrites: 90 words; needs 100-138 for 40-50 seconds; line 2 has facts no cited claim supports: name 'tuesdays'",
+      "at": "2026-11-29T23:31+05:30"
+    },
+    {
+      "title": "The Three Hundred Troops Who Trimmed One Tree",
+      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified",
+      "at": "2026-11-29T23:31+05:30"
+    },
+    {
+      "title": "The Giant Mechanical Claw That Stole a Submarine",
+      "why": "rejected: only 3 verified claims (need 4)",
+      "at": "2026-11-29T23:31+05:30"
+    },
+    {
+      "title": "The Most Chaotic Olympic Race in History",
+      "why": "script failed the rules after rewrites: 96 words; needs 100-138 for 40-50 seconds; median sentence is 10 words; keep it near 6 (max 9); mark 2-4 lines as [CARD] black text cards (has 1); line 5 gives away the answer before the reveal",
+      "at": "2026-11-29T23:31+05:30"
+    },
+    {
+      "title": "The War Named After a Sailor's Ear",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
+      "at": "2026-11-29T23:31+05:30"
     }
   ]
 }

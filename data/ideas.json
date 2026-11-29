@@ -33,26 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Most Dangerous Invention In History",
-      "why": "script failed the rules after rewrites: 98 words; needs 100-138 for 40-50 seconds"
-    },
-    {
-      "title": "The Time A Town Hired A Rhino",
-      "why": "no substantial Wikipedia article for 'The Time A Town Hired A Rhino'"
-    },
-    {
-      "title": "The Mysterious Case Of The Dancing Plague",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Summer When People Danced Until They Collapsed",
-      "why": "script failed the rules after rewrites: 69 words; needs 100-138 for 40-50 seconds"
-    },
-    {
-      "title": "The Solar Storm That Made Telegraphs Catch Fire",
-      "why": "rejected: the payoff (the answer) is not verified"
-    },
-    {
       "title": "The World's Longest Experiment Only Drops Every Nine Years",
       "why": "script failed the rules after rewrites: line 3 gives away the answer before the reveal; line 4 gives away the answer before the reveal"
     },
@@ -271,6 +251,26 @@
     {
       "title": "The Fake Skull That Fooled Science for Forty Years",
       "why": "rejected: the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Man Who Survived Two Atomic Bombs",
+      "why": "script failed the rules after rewrites: 90 words; needs 100-138 for 40-50 seconds; line 2 has facts no cited claim supports: name 'tuesdays'"
+    },
+    {
+      "title": "The Three Hundred Troops Who Trimmed One Tree",
+      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Giant Mechanical Claw That Stole a Submarine",
+      "why": "rejected: only 3 verified claims (need 4)"
+    },
+    {
+      "title": "The Most Chaotic Olympic Race in History",
+      "why": "script failed the rules after rewrites: 96 words; needs 100-138 for 40-50 seconds; median sentence is 10 words; keep it near 6 (max 9); mark 2-4 lines as [CARD] black text cards (has 1); line 5 gives "
+    },
+    {
+      "title": "The War Named After a Sailor's Ear",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
     }
   ]
 }

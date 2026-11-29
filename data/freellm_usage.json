@@ -1,23 +1,23 @@
 {
   "2026-11": {
-    "calls": 1431,
-    "prompt_tokens": 5776568,
-    "completion_tokens": 1613953,
+    "calls": 1462,
+    "prompt_tokens": 5873510,
+    "completion_tokens": 1632508,
     "by_model": {
       "fusion(gemini-robotics-er-2-preview+nvidia/nemotron-3-ultra-550b-a55b+kilo-auto/free+nvidia/nemotron-3.5-lightning:free -> google/gemini-robotics-er-2-preview)": 1,
-      "google/gemini-robotics-er-2-preview": 56,
+      "google/gemini-robotics-er-2-preview": 57,
       "fusion(Qwen3.8-27B+gemini-robotics-er-2-preview -> google/gemini-flash-lite-latest)": 1,
       "ovh/Meta-Llama-3_3-70B-Instruct": 1,
       "ovh/gpt-oss-120b": 1,
-      "google/gemini-flash-lite-latest": 302,
-      "google/gemini-3-flash-preview": 45,
+      "google/gemini-flash-lite-latest": 321,
+      "google/gemini-3-flash-preview": 46,
       "ovh/Qwen3.6-27B": 3,
-      "google/gemini-3.1-flash-lite": 111,
+      "google/gemini-3.1-flash-lite": 113,
       "nvidia/z-ai/glm-5.3-flash": 13,
       "nvidia/poolside/laguna-xs-2.1": 177,
-      "google/gemini-3.5-flash-lite": 342,
+      "google/gemini-3.5-flash-lite": 346,
       "ovh/Mistral-Small-3.2-24B-Instruct-2506": 1,
-      "google/gemini-3.1-flash-lite-preview": 159,
+      "google/gemini-3.1-flash-lite-preview": 162,
       "fusion(gemini-3.1-flash-lite-preview+z-ai/glm-5.3-flash+nvidia/nemotron-3-ultra-550b-a55b:free+gemini-robotics-er-2-preview -> google/gemini-3.1-flash-lite-preview)": 1,
       "google/gemini-3.5-flash": 34,
       "nvidia/nvidia/nemotron-3-ultra-550b-a55b": 58,
@@ -96,13 +96,14 @@
       "fusion(Qwen3.8-27B+nvidia/nemotron-3-ultra-550b-a55b:free -> nvidia/poolside/laguna-xs-2.1)": 1,
       "fusion(nvidia/nemotron-3-ultra-550b-a55b+kilo-auto/free+gemini-robotics-er-2-preview -> google/gemini-flash-lite-latest)": 1,
       "fusion(gemini-3.5-flash-lite+kilo-auto/free+nvidia/nemotron-3-ultra-550b-a55b+Qwen3.5-9B -> google/gemini-3.5-flash-lite)": 1,
-      "fusion(nvidia/nemotron-3-ultra-550b-a55b+kilo-auto/free+nvidia/nemotron-3.5-lightning:free -> openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free)": 1
+      "fusion(nvidia/nemotron-3-ultra-550b-a55b+kilo-auto/free+nvidia/nemotron-3.5-lightning:free -> openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free)": 1,
+      "fusion(z-ai/glm-5.3-flash)": 1
     },
     "by_role": {
-      "ideator": 54,
-      "critic": 441,
-      "research": 530,
-      "writer": 396,
+      "ideator": 55,
+      "critic": 450,
+      "research": 543,
+      "writer": 404,
       "judge": 4,
       "director": 5
     }
