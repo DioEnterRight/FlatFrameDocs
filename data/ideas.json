@@ -33,26 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Corpse That Won a War",
-      "why": "rejected: only 3 verified claims (need 4)"
-    },
-    {
-      "title": "The Most Successful Pirate in History Was a Woman",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
-      "title": "The Man Who Sold the Eiffel Tower Twice",
-      "why": "script failed the rules after rewrites: 97 words; needs 100-138 for 40-50 seconds; 1 sentence(s) longer than 16 words; line 9 gives away the answer before the reveal; line 10 gives away the answer bef"
-    },
-    {
-      "title": "The Man Who Survived an Iron Rod Through His Head",
-      "why": "rejected: the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Man Who Sold The Eiffel Tower",
-      "why": "script failed the rules after rewrites: 80 words; needs 100-138 for 40-50 seconds"
-    },
-    {
       "title": "The Most Dangerous Invention In History",
       "why": "script failed the rules after rewrites: 98 words; needs 100-138 for 40-50 seconds"
     },
@@ -271,6 +251,26 @@
     {
       "title": "The Soda Company That Changed Its Recipe and Panicked",
       "why": "script failed the rules after rewrites: section build needs at least 2 line(s); 72 words; needs 100-138 for 40-50 seconds"
+    },
+    {
+      "title": "The Tiny Nation That Declared War On Germany",
+      "why": "script failed the rules after rewrites: section suspense needs at least 2 line(s); hook is 13 words; max 9 (it must land in 2 seconds); median sentence is 10 words; keep it near 6 (max 9); mark 2-4 li"
+    },
+    {
+      "title": "The Island That Disappeared From Every Map",
+      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Dancing Plague That Refused To Stop",
+      "why": "script failed the rules after rewrites: hook is 10 words; max 9 (it must land in 2 seconds); median sentence is 10 words; keep it near 6 (max 9); 1 sentence(s) longer than 16 words; the skit's punchli"
+    },
+    {
+      "title": "The War That Started Over A Stray Dog",
+      "why": "rejected: only 2 verified claims (need 4)"
+    },
+    {
+      "title": "The Fake Skull That Fooled Science for Forty Years",
+      "why": "rejected: the payoff (the answer) is not verified"
     }
   ]
 }
