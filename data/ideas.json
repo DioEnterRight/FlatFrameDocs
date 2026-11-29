@@ -33,26 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Fake Deep Sea Mining Mission for a Submarine",
-      "why": "script failed the rules after rewrites: 96 words; needs 100-138 for 40-50 seconds; hook is 10 words; max 9 (it must land in 2 seconds); line 2 has facts no cited claim supports: name 'deep', name 'mys"
-    },
-    {
-      "title": "The Girl Who Fell Two Miles and Walked Away",
-      "why": "script failed the rules after rewrites: 98 words; needs 100-138 for 40-50 seconds; hook is 10 words; max 9 (it must land in 2 seconds); line 1 has facts no cited claim supports: number 10000; title mu"
-    },
-    {
-      "title": "The Smelly River That Shut Down the British Government",
-      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Failed Colony That Bankrupted the Whole of Scotland",
-      "why": "script failed the rules after rewrites: 99 words; needs 100-138 for 40-50 seconds; line 1 gives away the answer before the reveal"
-    },
-    {
-      "title": "The Pope Who Put A Corpse On Trial",
-      "why": "script failed the rules after rewrites: 95 words; needs 100-138 for 40-50 seconds; hook is 10 words; max 9 (it must land in 2 seconds); line 9 gives away the answer before the reveal"
-    },
-    {
       "title": "The Most Dangerous Game of 1904",
       "why": "script failed the rules after rewrites: 83 words; needs 100-138 for 40-50 seconds; line 1 gives away the answer before the reveal; line 1 has facts no cited claim supports: number 19, number 4; line 4"
     },
@@ -271,6 +251,26 @@
     {
       "title": "The Medieval War Fought Over a Stolen Bucket",
       "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Missile Guided by Trained Pigeons Inside",
+      "why": "rejected: the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Homeless Man Who Fooled the Nazi Army",
+      "why": "script scored 5.0 (< 7.0) after rewrites"
+    },
+    {
+      "title": "The Border War Triggered by a Shot Pig",
+      "why": "script failed the rules after rewrites: line 2 has facts no cited claim supports: number 2; line 3 has facts no cited claim supports: number 2; line 5 has facts no cited claim supports: name 'garden',"
+    },
+    {
+      "title": "The Day Sweden Changed Driving Sides Overnight",
+      "why": "script failed the rules after rewrites: 83 words; needs 100-138 for 40-50 seconds"
+    },
+    {
+      "title": "The Blast That Flattened a Forest With No Crater",
+      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
     }
   ]
 }
