@@ -115,31 +115,6 @@
   ],
   "rejected": [
     {
-      "title": "The War Fought Over A Missing Wooden Bucket",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-28T09:45+05:30"
-    },
-    {
-      "title": "The Biggest Fraud In History Happened With Mail",
-      "why": "rejected: nothing verified for the hook",
-      "at": "2026-11-28T09:45+05:30"
-    },
-    {
-      "title": "The Summer When People Danced Until They Collapsed",
-      "why": "script failed the rules after rewrites: 88 words; needs 100-138 for 40-50 seconds; the ending must call back to the opening image (reuse a word from the hook or the hero object)",
-      "at": "2026-11-28T09:45+05:30"
-    },
-    {
-      "title": "The Massive Military Operation to Trim a Tree",
-      "why": "rejected: only 3 verified claims (need 4); nothing verified for the hook",
-      "at": "2026-11-28T10:50+05:30"
-    },
-    {
-      "title": "The Charity Event That Paralyzed an American City",
-      "why": "rejected: only 3 verified claims (need 4); nothing verified for the hook",
-      "at": "2026-11-28T10:50+05:30"
-    },
-    {
       "title": "The Most Chaotic Olympic Marathon Ever Run",
       "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
       "at": "2026-11-28T10:50+05:30"
@@ -613,6 +588,31 @@
       "title": "The Olympic Race Where Five Runners Nearly Died",
       "why": "script failed the rules after rewrites: hook is 10 words; max 9 (it must land in 2 seconds); line 2 has facts no cited claim supports: number 14, number 32; line 13 has facts no cited claim supports: number 14, number 32",
       "at": "2026-11-29T15:38+05:30"
+    },
+    {
+      "title": "The Island Nation Built Entirely On Bird Droppings",
+      "why": "rejected: only 2 verified claims (need 4); nothing verified for the hook",
+      "at": "2026-11-29T16:35+05:30"
+    },
+    {
+      "title": "The Dead Body That Tricked The Nazi High Command",
+      "why": "rejected: nothing verified for the hook",
+      "at": "2026-11-29T16:35+05:30"
+    },
+    {
+      "title": "The Secret CIA Plan To Steal A Submarine",
+      "why": "rejected: only 3 verified claims (need 4)",
+      "at": "2026-11-29T16:35+05:30"
+    },
+    {
+      "title": "The Lethal Tsunami Of Porter Flooding London Streets",
+      "why": "script failed the rules after rewrites: 79 words; needs 100-138 for 40-50 seconds; hook is 10 words; max 9 (it must land in 2 seconds); line 4 gives away the answer before the reveal; the ending must call back to the opening image (reuse a word from the hook or the hero object)",
+      "at": "2026-11-29T16:35+05:30"
+    },
+    {
+      "title": "The Glowing Paint That Poisoned Its Painters",
+      "why": "script scored 6.71 (< 7.0) after rewrites",
+      "at": "2026-11-29T16:35+05:30"
     }
   ]
 }

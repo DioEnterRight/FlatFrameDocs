@@ -33,26 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Billion Dollar Secret Mission to Steal a Submarine",
-      "why": "rejected: nothing verified for the hook"
-    },
-    {
-      "title": "The Massive Military Operation to Trim One Tree",
-      "why": "rejected: nothing verified for the hook"
-    },
-    {
-      "title": "The Deadly Wave of Seven Hundred Tons of Beer",
-      "why": "script failed the rules after rewrites: 1 sentence(s) longer than 16 words"
-    },
-    {
-      "title": "The Soda Company With the World's Sixth Largest Navy",
-      "why": "rejected: only 2 verified claims (need 4)"
-    },
-    {
-      "title": "The Fake Skull That Fooled Science for Forty Years",
-      "why": "script failed the rules after rewrites: 89 words; needs 100-138 for 40-50 seconds"
-    },
-    {
       "title": "The Most Successful Pirate in History",
       "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
     },
@@ -271,6 +251,26 @@
     {
       "title": "The Olympic Race Where Five Runners Nearly Died",
       "why": "script failed the rules after rewrites: hook is 10 words; max 9 (it must land in 2 seconds); line 2 has facts no cited claim supports: number 14, number 32; line 13 has facts no cited claim supports: "
+    },
+    {
+      "title": "The Island Nation Built Entirely On Bird Droppings",
+      "why": "rejected: only 2 verified claims (need 4); nothing verified for the hook"
+    },
+    {
+      "title": "The Dead Body That Tricked The Nazi High Command",
+      "why": "rejected: nothing verified for the hook"
+    },
+    {
+      "title": "The Secret CIA Plan To Steal A Submarine",
+      "why": "rejected: only 3 verified claims (need 4)"
+    },
+    {
+      "title": "The Lethal Tsunami Of Porter Flooding London Streets",
+      "why": "script failed the rules after rewrites: 79 words; needs 100-138 for 40-50 seconds; hook is 10 words; max 9 (it must land in 2 seconds); line 4 gives away the answer before the reveal; the ending must "
+    },
+    {
+      "title": "The Glowing Paint That Poisoned Its Painters",
+      "why": "script scored 6.71 (< 7.0) after rewrites"
     }
   ]
 }
