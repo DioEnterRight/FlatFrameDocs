@@ -33,26 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Silent Lake That Killed Thousands Overnight",
-      "why": "rejected: only 2 verified claims (need 4)"
-    },
-    {
-      "title": "The International War Started by a Dead Pig",
-      "why": "script failed the rules after rewrites: line 4 has facts no cited claim supports: name 'america'; line 5 has facts no cited claim supports: number 77; line 17 has facts no cited claim supports: number"
-    },
-    {
-      "title": "The Million Dollar Cat That Became a Spy",
-      "why": "rejected: nothing verified for the hook"
-    },
-    {
-      "title": "The Ship Found Sailing With Nobody Aboard",
-      "why": "rejected: only 2 verified claims (need 4); nothing verified for the hook"
-    },
-    {
-      "title": "The Man Who Survived Two Atomic Bombs",
-      "why": "script failed the rules after rewrites: 90 words; needs 100-138 for 40-50 seconds; line 5 gives away the answer before the reveal; line 1 has facts no cited claim supports: number 2"
-    },
-    {
       "title": "The Corpse That Won a War",
       "why": "rejected: only 3 verified claims (need 4)"
     },
@@ -271,6 +251,26 @@
     {
       "title": "When One Flower Bulb Cost a House",
       "why": "rejected: only 2 verified claims (need 4); nothing verified for the hook"
+    },
+    {
+      "title": "The Most Chaotic Olympic Marathon Ever Recorded",
+      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Summer London Smelled So Bad Parliament Stopped",
+      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Soviet Officer Who Ignored a Nuclear Alarm",
+      "why": "script failed the rules after rewrites: line 1 has facts no cited claim supports: number 5; line 2 has facts no cited claim supports: name 'american'; line 7 has facts no cited claim supports: number "
+    },
+    {
+      "title": "The Most Radioactive Lake on the Planet",
+      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Soda Company That Changed Its Recipe and Panicked",
+      "why": "script failed the rules after rewrites: section build needs at least 2 line(s); 72 words; needs 100-138 for 40-50 seconds"
     }
   ]
 }
