@@ -33,18 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Blast That Flattened a Forest With No Crater",
-      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
-      "title": "The Ghost Army That Painted the Sky",
-      "why": "rejected: the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
-      "title": "The Year Summer Never Came",
-      "why": "script failed the rules after rewrites: 83 words; needs 100-138 for 40-50 seconds; line 1 has facts no cited claim supports: name 'america', name 'june'; line 5 has facts no cited claim supports: name"
-    },
-    {
       "title": "The Fake Deep Sea Mining Mission for a Submarine",
       "why": "script failed the rules after rewrites: 96 words; needs 100-138 for 40-50 seconds; hook is 10 words; max 9 (it must land in 2 seconds); line 2 has facts no cited claim supports: name 'deep', name 'mys"
     },
@@ -271,6 +259,18 @@
     {
       "title": "The Explosion That Flattened a City Before the Bomb",
       "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Girl Who Survived a Two-Mile Fall",
+      "why": "script failed the rules after rewrites: section build needs at least 2 line(s); 62 words; needs 100-138 for 40-50 seconds; line 1 has facts no cited claim supports: number 2"
+    },
+    {
+      "title": "The Man Who Survived Two Atomic Bombs",
+      "why": "script failed the rules after rewrites: 89 words; needs 100-138 for 40-50 seconds; line 1 has facts no cited claim supports: number 2; line 2 has facts no cited claim supports: number 2000; line 13 ha"
+    },
+    {
+      "title": "The Medieval War Fought Over a Stolen Bucket",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
     }
   ]
 }
