@@ -33,18 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Richest Race to Have the Most Babies",
-      "why": "no substantial Wikipedia article for 'The Richest Race to Have the Most Babies'"
-    },
-    {
-      "title": "The Man Who Survived Five Murders in One Week",
-      "why": "duration rewrite broke the script rules: a [CARD] line must be 9 words or fewer (one unwrapped line on screen)"
-    },
-    {
-      "title": "The Syrian Brown Bear That Became a Corporal",
-      "why": "script failed the rules after rewrites: 98 words; needs 100-138 for 40-50 seconds; line 1 gives away the answer before the reveal"
-    },
-    {
       "title": "When One Flower Bulb Cost a House",
       "why": "rejected: only 3 verified claims (need 4); nothing verified for the hook"
     },
@@ -271,6 +259,18 @@
     {
       "title": "The War The Military Lost To Birds",
       "why": "script failed the rules after rewrites: 96 words; needs 100-138 for 40-50 seconds"
+    },
+    {
+      "title": "The Most Chaotic Olympic Marathon in Human History",
+      "why": "script failed the rules after rewrites: 98 words; needs 100-138 for 40-50 seconds; line 1 gives away the answer before the reveal; line 6 gives away the answer before the reveal; line 7 gives away the"
+    },
+    {
+      "title": "The Giant Tree That Almost Started a Nuclear War",
+      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Scammer Who Sold the Eiffel Tower Twice",
+      "why": "script failed the rules after rewrites: line 3 has facts no cited claim supports: name 'sale'"
     }
   ]
 }
