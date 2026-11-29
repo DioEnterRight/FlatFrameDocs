@@ -33,22 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The World's Longest Experiment Only Drops Every Nine Years",
-      "why": "script failed the rules after rewrites: line 3 gives away the answer before the reveal; line 4 gives away the answer before the reveal"
-    },
-    {
-      "title": "The Volcanic Eruption That Canceled Summer for Everyone",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Massive Wave of Beer That Leveled London",
-      "why": "rejected: the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Explosion That Flattened a City Before the Bomb",
-      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified"
-    },
-    {
       "title": "The World's Largest Pile Of Excess Cheese",
       "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
     },
@@ -271,6 +255,22 @@
     {
       "title": "The War Named After a Sailor's Ear",
       "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Floor That Dropped Sixty Nobles into Sewage",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Most Chaotic Olympic Race in History",
+      "why": "script failed the rules after rewrites: 75 words; needs 100-138 for 40-50 seconds; line 8 gives away the answer before the reveal; line 9 gives away the answer before the reveal; line 10 gives away th"
+    },
+    {
+      "title": "The Man Who Decided Not to End the World",
+      "why": "script failed the rules after rewrites: hook is 10 words; max 9 (it must land in 2 seconds); line 9 gives away the answer before the reveal; line 1 has facts no cited claim supports: number 5"
+    },
+    {
+      "title": "The Summer When People Danced Until They Collapsed",
+      "why": "script scored 5.0 (< 7.0) after rewrites"
     }
   ]
 }
