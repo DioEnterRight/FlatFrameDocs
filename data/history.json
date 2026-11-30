@@ -119,26 +119,6 @@
   ],
   "rejected": [
     {
-      "title": "The Massive Soviet Navy Owned by Pepsi",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-29T01:37+05:30"
-    },
-    {
-      "title": "The Brutal War Fought Over a Bucket",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-29T01:37+05:30"
-    },
-    {
-      "title": "The Pig That Almost Started a War",
-      "why": "script failed the rules after rewrites: 92 words; needs 100-138 for 40-50 seconds; line 11 gives away the answer before the reveal",
-      "at": "2026-11-29T01:37+05:30"
-    },
-    {
-      "title": "The Most Chaotic Marathon in Human History",
-      "why": "script failed the rules after rewrites: 3 sentence(s) longer than 16 words; line 1 has facts no cited claim supports: name 'olympic', number 1904; title must be about the verified story (it shares no word with the claims)",
-      "at": "2026-11-29T02:33+05:30"
-    },
-    {
       "title": "The Silent Lake That Killed Thousands Overnight",
       "why": "rejected: only 2 verified claims (need 4)",
       "at": "2026-11-29T02:33+05:30"
@@ -617,6 +597,26 @@
       "title": "The Year Summer Never Came",
       "why": "rejected: only 3 verified claims (need 4)",
       "at": "2026-11-30T05:31+05:30"
+    },
+    {
+      "title": "The Island That Disappeared From Every Map",
+      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified",
+      "at": "2026-11-30T07:12+05:30"
+    },
+    {
+      "title": "The Kingdom Built Entirely Out Of Salt",
+      "why": "script failed the rules after rewrites: 80 words; needs 100-138 for 40-50 seconds; line 7 gives away the answer before the reveal",
+      "at": "2026-11-30T07:12+05:30"
+    },
+    {
+      "title": "The Man Who Sold The Eiffel Tower Twice",
+      "why": "script scored 5.0 (< 7.0) after rewrites",
+      "at": "2026-11-30T07:12+05:30"
+    },
+    {
+      "title": "The Pig That Almost Started a War",
+      "why": "script failed the rules after rewrites: line 10 gives away the answer before the reveal; line 11 has facts no cited claim supports: name 'case'",
+      "at": "2026-11-30T07:12+05:30"
     }
   ]
 }
