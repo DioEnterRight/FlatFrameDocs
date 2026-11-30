@@ -119,31 +119,6 @@
   ],
   "rejected": [
     {
-      "title": "The Man Who Sold the Eiffel Tower Twice",
-      "why": "script failed the rules after rewrites: 81 words; needs 100-138 for 40-50 seconds",
-      "at": "2026-11-29T00:42+05:30"
-    },
-    {
-      "title": "The City That Disappeared Under Water",
-      "why": "script failed the rules after rewrites: 94 words; needs 100-138 for 40-50 seconds; line 1 gives away the answer before the reveal",
-      "at": "2026-11-29T00:42+05:30"
-    },
-    {
-      "title": "The War Named After a Sailor's Ear",
-      "why": "rejected: only 1 verified claims (need 4); nothing verified for the hook",
-      "at": "2026-11-29T00:42+05:30"
-    },
-    {
-      "title": "The Man Who Survived Two Nuclear Blasts",
-      "why": "script failed the rules after rewrites: line 1 has facts no cited claim supports: number 2; line 2 has facts no cited claim supports: number 2; line 3 has facts no cited claim supports: number 2",
-      "at": "2026-11-29T01:37+05:30"
-    },
-    {
-      "title": "The Secret US Plan to Use Bat Bombs",
-      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified",
-      "at": "2026-11-29T01:37+05:30"
-    },
-    {
       "title": "The Massive Soviet Navy Owned by Pepsi",
       "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
       "at": "2026-11-29T01:37+05:30"
@@ -617,6 +592,31 @@
       "title": "The Blast That Flattened a Forest With No Crater",
       "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
       "at": "2026-11-30T04:34+05:30"
+    },
+    {
+      "title": "The Massive Balloon Disaster In Cleveland Ohio",
+      "why": "rejected: only 3 verified claims (need 4); nothing verified for the hook",
+      "at": "2026-11-30T05:31+05:30"
+    },
+    {
+      "title": "The Only Man Who Survived Two Atomic Blasts",
+      "why": "script failed the rules after rewrites: 92 words; needs 100-138 for 40-50 seconds; the skit's punchline (last line) should be its shortest; line 1 has facts no cited claim supports: number 0",
+      "at": "2026-11-30T05:31+05:30"
+    },
+    {
+      "title": "The Great Emu War That Humans Lost",
+      "why": "script failed the rules after rewrites: 82 words; needs 100-138 for 40-50 seconds",
+      "at": "2026-11-30T05:31+05:30"
+    },
+    {
+      "title": "The War Fought Over A Missing Wooden Bucket",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
+      "at": "2026-11-30T05:31+05:30"
+    },
+    {
+      "title": "The Year Summer Never Came",
+      "why": "rejected: only 3 verified claims (need 4)",
+      "at": "2026-11-30T05:31+05:30"
     }
   ]
 }

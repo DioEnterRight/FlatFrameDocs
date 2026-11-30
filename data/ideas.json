@@ -33,26 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Most Dangerous Game of 1904",
-      "why": "script failed the rules after rewrites: 83 words; needs 100-138 for 40-50 seconds; line 1 gives away the answer before the reveal; line 1 has facts no cited claim supports: number 19, number 4; line 4"
-    },
-    {
-      "title": "How A Small Island Became A Fortune",
-      "why": "script failed the rules after rewrites: 80 words; needs 100-138 for 40-50 seconds; line 3 gives away the answer before the reveal; line 9 gives away the answer before the reveal; line 2 has facts no c"
-    },
-    {
-      "title": "The Summer That Froze Half The World",
-      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Asteroid That Flew Inside Our Satellites",
-      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
-      "title": "The Fake Moon Cities That Sold Newspapers",
-      "why": "quality control failed: visual judge"
-    },
-    {
       "title": "The War The Military Lost To Birds",
       "why": "script failed the rules after rewrites: 96 words; needs 100-138 for 40-50 seconds"
     },
@@ -271,6 +251,26 @@
     {
       "title": "The Blast That Flattened a Forest With No Crater",
       "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Massive Balloon Disaster In Cleveland Ohio",
+      "why": "rejected: only 3 verified claims (need 4); nothing verified for the hook"
+    },
+    {
+      "title": "The Only Man Who Survived Two Atomic Blasts",
+      "why": "script failed the rules after rewrites: 92 words; needs 100-138 for 40-50 seconds; the skit's punchline (last line) should be its shortest; line 1 has facts no cited claim supports: number 0"
+    },
+    {
+      "title": "The Great Emu War That Humans Lost",
+      "why": "script failed the rules after rewrites: 82 words; needs 100-138 for 40-50 seconds"
+    },
+    {
+      "title": "The War Fought Over A Missing Wooden Bucket",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Year Summer Never Came",
+      "why": "rejected: only 3 verified claims (need 4)"
     }
   ]
 }
