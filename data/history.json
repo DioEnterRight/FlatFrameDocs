@@ -120,31 +120,6 @@
   ],
   "rejected": [
     {
-      "title": "The Silent Lake That Killed Thousands Overnight",
-      "why": "rejected: only 2 verified claims (need 4)",
-      "at": "2026-11-29T02:33+05:30"
-    },
-    {
-      "title": "The International War Started by a Dead Pig",
-      "why": "script failed the rules after rewrites: line 4 has facts no cited claim supports: name 'america'; line 5 has facts no cited claim supports: number 77; line 17 has facts no cited claim supports: number 90",
-      "at": "2026-11-29T02:33+05:30"
-    },
-    {
-      "title": "The Million Dollar Cat That Became a Spy",
-      "why": "rejected: nothing verified for the hook",
-      "at": "2026-11-29T02:33+05:30"
-    },
-    {
-      "title": "The Ship Found Sailing With Nobody Aboard",
-      "why": "rejected: only 2 verified claims (need 4); nothing verified for the hook",
-      "at": "2026-11-29T02:33+05:30"
-    },
-    {
-      "title": "The Man Who Survived Two Atomic Bombs",
-      "why": "script failed the rules after rewrites: 90 words; needs 100-138 for 40-50 seconds; line 5 gives away the answer before the reveal; line 1 has facts no cited claim supports: number 2",
-      "at": "2026-11-29T03:30+05:30"
-    },
-    {
       "title": "The Corpse That Won a War",
       "why": "rejected: only 3 verified claims (need 4)",
       "at": "2026-11-29T03:30+05:30"
@@ -618,6 +593,31 @@
       "title": "The Pig That Almost Started a War",
       "why": "script failed the rules after rewrites: line 10 gives away the answer before the reveal; line 11 has facts no cited claim supports: name 'case'",
       "at": "2026-11-30T07:12+05:30"
+    },
+    {
+      "title": "The Military Scheme to Guide Missiles With Pigeons",
+      "why": "rejected: nothing verified for the hook",
+      "at": "2026-11-30T08:53+05:30"
+    },
+    {
+      "title": "The Medieval Italian War Fought Over a Bucket",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
+      "at": "2026-11-30T08:53+05:30"
+    },
+    {
+      "title": "The Mass Laughter Outbreak That Shut Down Schools",
+      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
+      "at": "2026-11-30T08:53+05:30"
+    },
+    {
+      "title": "The Deadly Volcanic Winter That Erased Summer Worldwide",
+      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified",
+      "at": "2026-11-30T08:53+05:30"
+    },
+    {
+      "title": "The Ship Found Sailing With Nobody Aboard",
+      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified",
+      "at": "2026-11-30T08:53+05:30"
     }
   ]
 }

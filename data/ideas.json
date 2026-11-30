@@ -33,26 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Pope Who Dug Up a Dead Rival",
-      "why": "script failed the rules after rewrites: 62 words; needs 100-138 for 40-50 seconds; line 6 gives away the answer before the reveal; line 5 has facts no cited claim supports: name 'europe's'"
-    },
-    {
-      "title": "The Giant Balloon Cloud That Closed an Airport",
-      "why": "rejected: the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Billionaire Who Built a Giant Claw for Spies",
-      "why": "script failed the rules after rewrites: hook is 10 words; max 9 (it must land in 2 seconds); title must be about the verified story (it shares no word with the claims)"
-    },
-    {
-      "title": "The Olympic Race Where Five Runners Nearly Died",
-      "why": "script failed the rules after rewrites: hook is 10 words; max 9 (it must land in 2 seconds); line 2 has facts no cited claim supports: number 14, number 32; line 13 has facts no cited claim supports: "
-    },
-    {
-      "title": "The Island Nation Built Entirely On Bird Droppings",
-      "why": "rejected: only 2 verified claims (need 4); nothing verified for the hook"
-    },
-    {
       "title": "The Dead Body That Tricked The Nazi High Command",
       "why": "rejected: nothing verified for the hook"
     },
@@ -271,6 +251,26 @@
     {
       "title": "The Pig That Almost Started a War",
       "why": "script failed the rules after rewrites: line 10 gives away the answer before the reveal; line 11 has facts no cited claim supports: name 'case'"
+    },
+    {
+      "title": "The Military Scheme to Guide Missiles With Pigeons",
+      "why": "rejected: nothing verified for the hook"
+    },
+    {
+      "title": "The Medieval Italian War Fought Over a Bucket",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Mass Laughter Outbreak That Shut Down Schools",
+      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Deadly Volcanic Winter That Erased Summer Worldwide",
+      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Ship Found Sailing With Nobody Aboard",
+      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified"
     }
   ]
 }
