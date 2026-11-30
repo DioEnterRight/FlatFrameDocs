@@ -33,26 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Dead Body That Tricked The Nazi High Command",
-      "why": "rejected: nothing verified for the hook"
-    },
-    {
-      "title": "The Secret CIA Plan To Steal A Submarine",
-      "why": "rejected: only 3 verified claims (need 4)"
-    },
-    {
-      "title": "The Lethal Tsunami Of Porter Flooding London Streets",
-      "why": "script failed the rules after rewrites: 79 words; needs 100-138 for 40-50 seconds; hook is 10 words; max 9 (it must land in 2 seconds); line 4 gives away the answer before the reveal; the ending must "
-    },
-    {
-      "title": "The Glowing Paint That Poisoned Its Painters",
-      "why": "script scored 6.71 (< 7.0) after rewrites"
-    },
-    {
-      "title": "The Most Chaotic Olympic Race in History",
-      "why": "script failed the rules after rewrites: title must be about the verified story (it shares no word with the claims)"
-    },
-    {
       "title": "The Man Who Survived Two Atomic Bombs",
       "why": "script failed the rules after rewrites: section build needs at least 2 line(s); hook is 12 words; max 9 (it must land in 2 seconds); median sentence is 12 words; keep it near 6 (max 9); the skit's pun"
     },
@@ -271,6 +251,26 @@
     {
       "title": "The Ship Found Sailing With Nobody Aboard",
       "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Biggest Fraud In The History Of Money",
+      "why": "rejected: only 3 verified claims (need 4)"
+    },
+    {
+      "title": "The Army That Fought Itself By Mistake",
+      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The War Won By A Dead General",
+      "why": "rejected: the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Rain That Turned The Sky Red",
+      "why": "quality control failed: visual judge"
+    },
+    {
+      "title": "The Man Who Survived an Iron Rod Through His Head",
+      "why": "rejected: the payoff (the answer) is not verified"
     }
   ]
 }
