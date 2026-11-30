@@ -33,22 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Man Who Survived Two Atomic Bombs",
-      "why": "script failed the rules after rewrites: 89 words; needs 100-138 for 40-50 seconds; line 1 has facts no cited claim supports: number 2; line 2 has facts no cited claim supports: number 2000; line 13 ha"
-    },
-    {
-      "title": "The Medieval War Fought Over a Stolen Bucket",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
-      "title": "The Missile Guided by Trained Pigeons Inside",
-      "why": "rejected: the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Homeless Man Who Fooled the Nazi Army",
-      "why": "script scored 5.0 (< 7.0) after rewrites"
-    },
-    {
       "title": "The Border War Triggered by a Shot Pig",
       "why": "script failed the rules after rewrites: line 2 has facts no cited claim supports: number 2; line 3 has facts no cited claim supports: number 2; line 5 has facts no cited claim supports: name 'garden',"
     },
@@ -270,6 +254,22 @@
     },
     {
       "title": "The Summer When People Danced Until They Collapsed",
+      "why": "rejected: the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Most Dangerous Olympic Race In History",
+      "why": "script scored 5.0 (< 7.0) after rewrites"
+    },
+    {
+      "title": "The Day American And German Soldiers Fought Together",
+      "why": "script failed the rules after rewrites: 83 words; needs 100-138 for 40-50 seconds"
+    },
+    {
+      "title": "The Dead Body That Outsmarted The Nazi Army",
+      "why": "script failed the rules after rewrites: 92 words; needs 100-138 for 40-50 seconds"
+    },
+    {
+      "title": "The Explosion That Flattened a City Before the Bomb",
       "why": "rejected: the payoff (the answer) is not verified"
     }
   ]

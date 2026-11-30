@@ -206,26 +206,6 @@
   ],
   "rejected": [
     {
-      "title": "The Island Nation Built Entirely On Bird Droppings",
-      "why": "rejected: only 2 verified claims (need 4); nothing verified for the hook",
-      "at": "2026-11-29T16:35+05:30"
-    },
-    {
-      "title": "The Dead Body That Tricked The Nazi High Command",
-      "why": "rejected: nothing verified for the hook",
-      "at": "2026-11-29T16:35+05:30"
-    },
-    {
-      "title": "The Secret CIA Plan To Steal A Submarine",
-      "why": "rejected: only 3 verified claims (need 4)",
-      "at": "2026-11-29T16:35+05:30"
-    },
-    {
-      "title": "The Lethal Tsunami Of Porter Flooding London Streets",
-      "why": "script failed the rules after rewrites: 79 words; needs 100-138 for 40-50 seconds; hook is 10 words; max 9 (it must land in 2 seconds); line 4 gives away the answer before the reveal; the ending must call back to the opening image (reuse a word from the hook or the hero object)",
-      "at": "2026-11-29T16:35+05:30"
-    },
-    {
       "title": "The Glowing Paint That Poisoned Its Painters",
       "why": "script scored 6.71 (< 7.0) after rewrites",
       "at": "2026-11-29T16:35+05:30"
@@ -704,6 +684,26 @@
       "title": "The Summer When People Danced Until They Collapsed",
       "why": "rejected: the payoff (the answer) is not verified",
       "at": "2026-12-01T02:33+05:30"
+    },
+    {
+      "title": "The Most Dangerous Olympic Race In History",
+      "why": "script scored 5.0 (< 7.0) after rewrites",
+      "at": "2026-12-01T03:49+05:30"
+    },
+    {
+      "title": "The Day American And German Soldiers Fought Together",
+      "why": "script failed the rules after rewrites: 83 words; needs 100-138 for 40-50 seconds",
+      "at": "2026-12-01T03:49+05:30"
+    },
+    {
+      "title": "The Dead Body That Outsmarted The Nazi Army",
+      "why": "script failed the rules after rewrites: 92 words; needs 100-138 for 40-50 seconds",
+      "at": "2026-12-01T03:49+05:30"
+    },
+    {
+      "title": "The Explosion That Flattened a City Before the Bomb",
+      "why": "rejected: the payoff (the answer) is not verified",
+      "at": "2026-12-01T03:49+05:30"
     }
   ]
 }
