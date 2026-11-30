@@ -203,31 +203,6 @@
   ],
   "rejected": [
     {
-      "title": "The King Who Thought He Was Made Of Glass",
-      "why": "rejected: the payoff (the answer) is not verified",
-      "at": "2026-11-29T07:01+05:30"
-    },
-    {
-      "title": "The Island That Disappeared From Every Map",
-      "why": "rejected: the payoff (the answer) is not verified",
-      "at": "2026-11-29T07:01+05:30"
-    },
-    {
-      "title": "The Unsinkable Ship That Sank Twice",
-      "why": "script failed the rules after rewrites: line 5 gives away the answer before the reveal; the reveal comes too late (the answer needs time to land); line 1 has facts no cited claim supports: number 2",
-      "at": "2026-11-29T07:01+05:30"
-    },
-    {
-      "title": "The Blast That Flattened a Forest With No Crater",
-      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-29T07:01+05:30"
-    },
-    {
-      "title": "The Ghost Army That Painted the Sky",
-      "why": "rejected: the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-29T08:36+05:30"
-    },
-    {
       "title": "The Year Summer Never Came",
       "why": "script failed the rules after rewrites: 83 words; needs 100-138 for 40-50 seconds; line 1 has facts no cited claim supports: name 'america', name 'june'; line 5 has facts no cited claim supports: name 'june'; line 10 has facts no cited claim supports: number 2",
       "at": "2026-11-29T08:36+05:30"
@@ -701,6 +676,31 @@
       "title": "The World War Two Missiles Guided by Pigeons",
       "why": "script scored 6.0 (< 7.0) after rewrites",
       "at": "2026-11-30T16:55+05:30"
+    },
+    {
+      "title": "The Trial of a Dead Pope's Corpse",
+      "why": "rejected: only 3 verified claims (need 4); nothing verified for the hook",
+      "at": "2026-11-30T19:12+05:30"
+    },
+    {
+      "title": "The World War Two Missiles Guided by Pigeons",
+      "why": "script failed the rules after rewrites: the skit's punchline (last line) should be its shortest",
+      "at": "2026-11-30T19:12+05:30"
+    },
+    {
+      "title": "The World's Largest Hedge Built to Collect Taxes",
+      "why": "rejected: only 3 verified claims (need 4)",
+      "at": "2026-11-30T19:12+05:30"
+    },
+    {
+      "title": "The Artist Army That Used Inflatable Tanks",
+      "why": "script failed the rules after rewrites: 86 words; needs 100-138 for 40-50 seconds",
+      "at": "2026-11-30T19:12+05:30"
+    },
+    {
+      "title": "The Smell That Forced London to Rebuild",
+      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
+      "at": "2026-11-30T19:12+05:30"
     }
   ]
 }

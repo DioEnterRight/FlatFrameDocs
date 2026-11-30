@@ -31,66 +31,6 @@
       "banked_at": "2026-11-27T15:44:50+00:00"
     },
     {
-      "title": "The Trial of a Dead Pope's Corpse",
-      "question": "Why did a medieval Pope dig up his predecessor's body for a trial?",
-      "hook": "A dead pope stands trial in his robes.",
-      "hook_pattern": "bizarre fact",
-      "payoff": "Pope Stephen VI had the decaying corpse of Pope Formosus exhumed, dressed in full papal vestments, and seated on a throne to face charges of perjury.",
-      "category": "strange but documented historical events",
-      "wikipedia_title": "Cadaver Synod",
-      "search": "Cadaver Synod Pope Formosus trial",
-      "why_visual": "A dressed skeleton wearing a massive gold papal tiara sits crookedly on a throne while a yelling prosecutor shakes a finger at it.",
-      "visual_metaphors": [
-        "the skeleton shrugging its shoulders at the judge",
-        "a court gavel hitting a pile of old dusty bones"
-      ],
-      "pitched_by": "fusion(Qwen3.8-27B+nvidia/nemotron-3-ultra-550b-a55b+gemini-robotics-er-2-preview+gemini-3.5-flash-lite -> google/gemini-robotics-er-2-preview)",
-      "scores": {
-        "curiosity": 9.0,
-        "uniqueness": 9.0,
-        "hook": 9.0,
-        "suspense": 9.0,
-        "visual": 9.0,
-        "payoff": 9.0,
-        "reliability": 9.0,
-        "variety": 10.0
-      },
-      "critic_note": "Macabre and deeply fascinating, though the grotesque nature requires careful visual tone handling.",
-      "scored_by": "google/gemini-3.5-flash-lite",
-      "score": 9.08,
-      "banked_at": "2026-11-30T11:47:56+00:00"
-    },
-    {
-      "title": "The World War Two Missiles Guided by Pigeons",
-      "question": "How did a famous psychologist plan to use trained birds to steer bombs?",
-      "hook": "Military scientists train pigeons to steer guided missiles.",
-      "hook_pattern": "unbelievable inventions and discoveries",
-      "payoff": "B.F. Skinner trained pigeons housed inside bomb nosecones to repeatedly peck at target images on a screen, which adjusted the bomb's flight fins.",
-      "category": "unbelievable inventions and discoveries",
-      "wikipedia_title": "Project Pigeon",
-      "search": "Project Pigeon BF Skinner",
-      "why_visual": "A cartoon pigeon wearing tiny aviator goggles and a pilot's cap pecks furiously at a glowing television screen inside a metal cone.",
-      "visual_metaphors": [
-        "a flight instrument panel made entirely of birdseed",
-        "pigeons sitting around a tiny blackboard for a military briefing"
-      ],
-      "pitched_by": "fusion(Qwen3.8-27B+nvidia/nemotron-3-ultra-550b-a55b+gemini-robotics-er-2-preview+gemini-3.5-flash-lite -> google/gemini-robotics-er-2-preview)",
-      "scores": {
-        "curiosity": 9.0,
-        "uniqueness": 8.0,
-        "hook": 9.0,
-        "suspense": 8.0,
-        "visual": 10.0,
-        "payoff": 9.0,
-        "reliability": 9.0,
-        "variety": 10.0
-      },
-      "critic_note": "The brilliant visual concept of a pigeon in goggles makes this an instant standout for 2D animation.",
-      "scored_by": "google/gemini-3.5-flash-lite",
-      "score": 8.95,
-      "banked_at": "2026-11-30T11:47:56+00:00"
-    },
-    {
       "title": "The Giant Paper Balloons Flying Bombs Across Oceans",
       "question": "How did Japan use the wind to bomb North America during World War II?",
       "hook": "Japan floats thousands of paper bombs across oceans.",
@@ -122,26 +62,6 @@
     }
   ],
   "rejected": [
-    {
-      "title": "The Most Chaotic Olympic Marathon Ever Recorded",
-      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
-      "title": "The Summer London Smelled So Bad Parliament Stopped",
-      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Soviet Officer Who Ignored a Nuclear Alarm",
-      "why": "script failed the rules after rewrites: line 1 has facts no cited claim supports: number 5; line 2 has facts no cited claim supports: name 'american'; line 7 has facts no cited claim supports: number "
-    },
-    {
-      "title": "The Most Radioactive Lake on the Planet",
-      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Soda Company That Changed Its Recipe and Panicked",
-      "why": "script failed the rules after rewrites: section build needs at least 2 line(s); 72 words; needs 100-138 for 40-50 seconds"
-    },
     {
       "title": "The Tiny Nation That Declared War On Germany",
       "why": "script failed the rules after rewrites: section suspense needs at least 2 line(s); hook is 13 words; max 9 (it must land in 2 seconds); median sentence is 10 words; keep it near 6 (max 9); mark 2-4 li"
@@ -361,6 +281,26 @@
     {
       "title": "The World War Two Missiles Guided by Pigeons",
       "why": "script scored 6.0 (< 7.0) after rewrites"
+    },
+    {
+      "title": "The Trial of a Dead Pope's Corpse",
+      "why": "rejected: only 3 verified claims (need 4); nothing verified for the hook"
+    },
+    {
+      "title": "The World War Two Missiles Guided by Pigeons",
+      "why": "script failed the rules after rewrites: the skit's punchline (last line) should be its shortest"
+    },
+    {
+      "title": "The World's Largest Hedge Built to Collect Taxes",
+      "why": "rejected: only 3 verified claims (need 4)"
+    },
+    {
+      "title": "The Artist Army That Used Inflatable Tanks",
+      "why": "script failed the rules after rewrites: 86 words; needs 100-138 for 40-50 seconds"
+    },
+    {
+      "title": "The Smell That Forced London to Rebuild",
+      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
     }
   ]
 }
