@@ -122,26 +122,6 @@
   ],
   "rejected": [
     {
-      "title": "The Solar Storm That Made Telegraphs Catch Fire",
-      "why": "rejected: the payoff (the answer) is not verified",
-      "at": "2026-11-29T05:29+05:30"
-    },
-    {
-      "title": "The World's Longest Experiment Only Drops Every Nine Years",
-      "why": "script failed the rules after rewrites: line 3 gives away the answer before the reveal; line 4 gives away the answer before the reveal",
-      "at": "2026-11-29T05:29+05:30"
-    },
-    {
-      "title": "The Volcanic Eruption That Canceled Summer for Everyone",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified",
-      "at": "2026-11-29T05:29+05:30"
-    },
-    {
-      "title": "The Massive Wave of Beer That Leveled London",
-      "why": "rejected: the payoff (the answer) is not verified",
-      "at": "2026-11-29T05:29+05:30"
-    },
-    {
       "title": "The Explosion That Flattened a City Before the Bomb",
       "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified",
       "at": "2026-11-29T05:29+05:30"
@@ -620,6 +600,26 @@
       "title": "The Scientist Who Drank Bacteria To Prove A Point",
       "why": "rejected: nothing verified for the hook",
       "at": "2026-11-30T13:25+05:30"
+    },
+    {
+      "title": "The Massive Military Operation to Cut Down One Tree",
+      "why": "rejected: only 3 verified claims (need 4); nothing verified for the hook",
+      "at": "2026-11-30T15:05+05:30"
+    },
+    {
+      "title": "The Secret Plan to Guide Missiles With Pigeons",
+      "why": "rejected: nothing verified for the hook",
+      "at": "2026-11-30T15:05+05:30"
+    },
+    {
+      "title": "The War That Started Over a Stray Dog",
+      "why": "script failed the rules after rewrites: 87 words; needs 100-138 for 40-50 seconds",
+      "at": "2026-11-30T15:05+05:30"
+    },
+    {
+      "title": "The Glowing Paint That Poisoned Its Painters",
+      "why": "script scored 5.0 (< 7.0) after rewrites",
+      "at": "2026-11-30T15:05+05:30"
     }
   ]
 }
