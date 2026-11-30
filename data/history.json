@@ -154,7 +154,10 @@
         "calls_left": 15,
         "tokens_left": 263815
       },
-      "words": 108
+      "words": 108,
+      "slot": "2026-11-30 16:30",
+      "ig_attempts": 1,
+      "yt_state": "manual_notified"
     }
   ],
   "missed_slots": [
