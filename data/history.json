@@ -79,6 +79,82 @@
       "ig_attempts": 2,
       "ig_state": "manual_notified",
       "published_at": "2026-11-27T23:55+05:30"
+    },
+    {
+      "id": "20261130-165544-the-war-sparked-by-a-single-gree",
+      "tag": "doc-20261130-165544-the-war-sparked-by-a-single-gree",
+      "created": "2026-11-30T17:17+05:30",
+      "status": "queued",
+      "title": "The International War Sparked by a Single Pig",
+      "question": "How did a dispute over a potato patch almost trigger a war between global empires?",
+      "category": "strange laws and documented incidents",
+      "hook_pattern": "strange event",
+      "article": "Pig War (1859)",
+      "hero": "cannon",
+      "locations": [
+        "camp",
+        "courtroom",
+        "farm",
+        "field"
+      ],
+      "qa": {
+        "passed": true,
+        "score": 8.75
+      },
+      "verified_claims": 8,
+      "models": {
+        "used": {
+          "ideator": [
+            "fusion(Qwen3.8-27B+nvidia/nemotron-3-ultra-550b-a55b+gemini-robotics-er-2-preview+gemini-3.5-flash-lite -> google/gemini-robotics-er-2-preview)"
+          ],
+          "critic": [
+            "google/gemini-3.5-flash-lite",
+            "google/gemini-3.1-flash-lite",
+            "google/gemini-robotics-er-2-preview",
+            "google/gemini-3.5-flash-lite",
+            "google/gemini-3.5-flash-lite",
+            "google/gemini-3.5-flash-lite",
+            "google/gemini-flash-lite-latest",
+            "google/gemini-3.5-flash-lite"
+          ],
+          "research": [
+            "google/gemini-3.5-flash-lite",
+            "google/gemini-robotics-er-2-preview",
+            "google/gemini-flash-lite-latest",
+            "google/gemini-3.5-flash-lite",
+            "ovh/Qwen3.6-27B",
+            "nvidia/poolside/laguna-xs-2.1",
+            "google/gemini-3.5-flash-lite",
+            "google/gemini-flash-lite-latest"
+          ],
+          "writer": [
+            "google/gemini-robotics-er-2-preview",
+            "google/gemini-3.5-flash",
+            "google/gemini-robotics-er-2-preview",
+            "google/gemini-3.1-flash-lite",
+            "google/gemini-3.5-flash-lite",
+            "google/gemini-3.5-flash-lite",
+            "google/gemini-3.5-flash-lite"
+          ],
+          "director": [
+            "google/gemini-3.5-flash-lite"
+          ],
+          "judge": [
+            "google/gemini-3-flash-preview"
+          ]
+        },
+        "tokens": {
+          "ideator": 35831,
+          "critic": 31536,
+          "research": 18671,
+          "writer": 35660,
+          "director": 12107,
+          "judge": 2380
+        },
+        "calls_left": 15,
+        "tokens_left": 263815
+      },
+      "words": 108
     }
   ],
   "missed_slots": [
@@ -121,16 +197,6 @@
     "2026-11-30 13:30"
   ],
   "rejected": [
-    {
-      "title": "The Explosion That Flattened a City Before the Bomb",
-      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified",
-      "at": "2026-11-29T05:29+05:30"
-    },
-    {
-      "title": "The World's Largest Pile Of Excess Cheese",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-29T07:01+05:30"
-    },
     {
       "title": "The King Who Thought He Was Made Of Glass",
       "why": "rejected: the payoff (the answer) is not verified",
@@ -620,6 +686,16 @@
       "title": "The Glowing Paint That Poisoned Its Painters",
       "why": "script scored 5.0 (< 7.0) after rewrites",
       "at": "2026-11-30T15:05+05:30"
+    },
+    {
+      "title": "The Trial of a Dead Pope's Corpse",
+      "why": "rejected: the payoff (the answer) is not verified",
+      "at": "2026-11-30T16:55+05:30"
+    },
+    {
+      "title": "The World War Two Missiles Guided by Pigeons",
+      "why": "script scored 6.0 (< 7.0) after rewrites",
+      "at": "2026-11-30T16:55+05:30"
     }
   ]
 }

@@ -29,17 +29,99 @@
       "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
       "score": 9.23,
       "banked_at": "2026-11-27T15:44:50+00:00"
+    },
+    {
+      "title": "The Trial of a Dead Pope's Corpse",
+      "question": "Why did a medieval Pope dig up his predecessor's body for a trial?",
+      "hook": "A dead pope stands trial in his robes.",
+      "hook_pattern": "bizarre fact",
+      "payoff": "Pope Stephen VI had the decaying corpse of Pope Formosus exhumed, dressed in full papal vestments, and seated on a throne to face charges of perjury.",
+      "category": "strange but documented historical events",
+      "wikipedia_title": "Cadaver Synod",
+      "search": "Cadaver Synod Pope Formosus trial",
+      "why_visual": "A dressed skeleton wearing a massive gold papal tiara sits crookedly on a throne while a yelling prosecutor shakes a finger at it.",
+      "visual_metaphors": [
+        "the skeleton shrugging its shoulders at the judge",
+        "a court gavel hitting a pile of old dusty bones"
+      ],
+      "pitched_by": "fusion(Qwen3.8-27B+nvidia/nemotron-3-ultra-550b-a55b+gemini-robotics-er-2-preview+gemini-3.5-flash-lite -> google/gemini-robotics-er-2-preview)",
+      "scores": {
+        "curiosity": 9.0,
+        "uniqueness": 9.0,
+        "hook": 9.0,
+        "suspense": 9.0,
+        "visual": 9.0,
+        "payoff": 9.0,
+        "reliability": 9.0,
+        "variety": 10.0
+      },
+      "critic_note": "Macabre and deeply fascinating, though the grotesque nature requires careful visual tone handling.",
+      "scored_by": "google/gemini-3.5-flash-lite",
+      "score": 9.08,
+      "banked_at": "2026-11-30T11:47:56+00:00"
+    },
+    {
+      "title": "The World War Two Missiles Guided by Pigeons",
+      "question": "How did a famous psychologist plan to use trained birds to steer bombs?",
+      "hook": "Military scientists train pigeons to steer guided missiles.",
+      "hook_pattern": "unbelievable inventions and discoveries",
+      "payoff": "B.F. Skinner trained pigeons housed inside bomb nosecones to repeatedly peck at target images on a screen, which adjusted the bomb's flight fins.",
+      "category": "unbelievable inventions and discoveries",
+      "wikipedia_title": "Project Pigeon",
+      "search": "Project Pigeon BF Skinner",
+      "why_visual": "A cartoon pigeon wearing tiny aviator goggles and a pilot's cap pecks furiously at a glowing television screen inside a metal cone.",
+      "visual_metaphors": [
+        "a flight instrument panel made entirely of birdseed",
+        "pigeons sitting around a tiny blackboard for a military briefing"
+      ],
+      "pitched_by": "fusion(Qwen3.8-27B+nvidia/nemotron-3-ultra-550b-a55b+gemini-robotics-er-2-preview+gemini-3.5-flash-lite -> google/gemini-robotics-er-2-preview)",
+      "scores": {
+        "curiosity": 9.0,
+        "uniqueness": 8.0,
+        "hook": 9.0,
+        "suspense": 8.0,
+        "visual": 10.0,
+        "payoff": 9.0,
+        "reliability": 9.0,
+        "variety": 10.0
+      },
+      "critic_note": "The brilliant visual concept of a pigeon in goggles makes this an instant standout for 2D animation.",
+      "scored_by": "google/gemini-3.5-flash-lite",
+      "score": 8.95,
+      "banked_at": "2026-11-30T11:47:56+00:00"
+    },
+    {
+      "title": "The Giant Paper Balloons Flying Bombs Across Oceans",
+      "question": "How did Japan use the wind to bomb North America during World War II?",
+      "hook": "Japan floats thousands of paper bombs across oceans.",
+      "hook_pattern": "forgotten stories that changed the world",
+      "payoff": "Japan harnessed the newly discovered high-altitude jet stream to send over 9,000 weaponized paper balloons across the Pacific Ocean to spark forest fires.",
+      "category": "forgotten stories that changed the world",
+      "wikipedia_title": "Fu-Go balloon bomb",
+      "search": "Fu-Go balloon bomb jet stream",
+      "why_visual": "Hundreds of glowing, delicate paper globes silently drift high above the clouds and a map of the ocean.",
+      "visual_metaphors": [
+        "balloons acting as wind-powered mail carriers delivering explosive postcards",
+        "a giant wooden fan blowing toy balloons across a globe"
+      ],
+      "pitched_by": "fusion(Qwen3.8-27B+nvidia/nemotron-3-ultra-550b-a55b+gemini-robotics-er-2-preview+gemini-3.5-flash-lite -> google/gemini-robotics-er-2-preview)",
+      "scores": {
+        "curiosity": 8.0,
+        "uniqueness": 8.0,
+        "hook": 8.0,
+        "suspense": 8.0,
+        "visual": 9.0,
+        "payoff": 8.0,
+        "reliability": 9.0,
+        "variety": 10.0
+      },
+      "critic_note": "Strong historical surprise, though the actual explosive impact was relatively minor.",
+      "scored_by": "google/gemini-3.5-flash-lite",
+      "score": 8.43,
+      "banked_at": "2026-11-30T11:47:56+00:00"
     }
   ],
   "rejected": [
-    {
-      "title": "The Most Chaotic Race in Human History",
-      "why": "rejected: only 3 verified claims (need 4); nothing verified for the hook"
-    },
-    {
-      "title": "When One Flower Bulb Cost a House",
-      "why": "rejected: only 2 verified claims (need 4); nothing verified for the hook"
-    },
     {
       "title": "The Most Chaotic Olympic Marathon Ever Recorded",
       "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
@@ -271,6 +353,14 @@
     {
       "title": "The Glowing Paint That Poisoned Its Painters",
       "why": "script scored 5.0 (< 7.0) after rewrites"
+    },
+    {
+      "title": "The Trial of a Dead Pope's Corpse",
+      "why": "rejected: the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The World War Two Missiles Guided by Pigeons",
+      "why": "script scored 6.0 (< 7.0) after rewrites"
     }
   ]
 }

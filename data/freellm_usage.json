@@ -1,25 +1,25 @@
 {
   "2026-11": {
-    "calls": 1749,
-    "prompt_tokens": 7086213,
-    "completion_tokens": 1985385,
+    "calls": 1775,
+    "prompt_tokens": 7189012,
+    "completion_tokens": 2018771,
     "by_model": {
       "fusion(gemini-robotics-er-2-preview+nvidia/nemotron-3-ultra-550b-a55b+kilo-auto/free+nvidia/nemotron-3.5-lightning:free -> google/gemini-robotics-er-2-preview)": 1,
-      "google/gemini-robotics-er-2-preview": 63,
+      "google/gemini-robotics-er-2-preview": 67,
       "fusion(Qwen3.8-27B+gemini-robotics-er-2-preview -> google/gemini-flash-lite-latest)": 1,
       "ovh/Meta-Llama-3_3-70B-Instruct": 1,
       "ovh/gpt-oss-120b": 1,
-      "google/gemini-flash-lite-latest": 394,
-      "google/gemini-3-flash-preview": 50,
-      "ovh/Qwen3.6-27B": 3,
-      "google/gemini-3.1-flash-lite": 141,
+      "google/gemini-flash-lite-latest": 397,
+      "google/gemini-3-flash-preview": 51,
+      "ovh/Qwen3.6-27B": 4,
+      "google/gemini-3.1-flash-lite": 143,
       "nvidia/z-ai/glm-5.3-flash": 15,
-      "nvidia/poolside/laguna-xs-2.1": 211,
-      "google/gemini-3.5-flash-lite": 377,
+      "nvidia/poolside/laguna-xs-2.1": 212,
+      "google/gemini-3.5-flash-lite": 389,
       "ovh/Mistral-Small-3.2-24B-Instruct-2506": 1,
       "google/gemini-3.1-flash-lite-preview": 224,
       "fusion(gemini-3.1-flash-lite-preview+z-ai/glm-5.3-flash+nvidia/nemotron-3-ultra-550b-a55b:free+gemini-robotics-er-2-preview -> google/gemini-3.1-flash-lite-preview)": 1,
-      "google/gemini-3.5-flash": 44,
+      "google/gemini-3.5-flash": 45,
       "nvidia/nvidia/nemotron-3-ultra-550b-a55b": 66,
       "fusion(gemini-3.6-flash+Qwen3.8-27B+nvidia/nemotron-3-ultra-550b-a55b+gemini-robotics-er-2-preview -> google/gemini-3.1-flash-lite-preview)": 1,
       "fusion(nvidia/nemotron-3-ultra-550b-a55b+Qwen3.6-27B+nvidia/nemotron-3.5-lightning:free+gemini-robotics-er-2-preview -> google/gemini-3.1-flash-lite-preview)": 1,
@@ -115,15 +115,16 @@
       "ovh/gpt-oss-20b": 1,
       "fusion(gemini-flash-lite-latest+nvidia/nemotron-3-ultra-550b-a55b:free+Qwen3.5-397B-A17B+z-ai/glm-5.3-flash -> google/gemini-flash-lite-latest)": 1,
       "fusion(gemini-3.7-flash)": 1,
-      "openrouter/google/gemma-4-26b-a4b-it:free": 1
+      "openrouter/google/gemma-4-26b-a4b-it:free": 1,
+      "fusion(Qwen3.8-27B+nvidia/nemotron-3-ultra-550b-a55b+gemini-robotics-er-2-preview+gemini-3.5-flash-lite -> google/gemini-robotics-er-2-preview)": 1
     },
     "by_role": {
-      "ideator": 65,
-      "critic": 539,
-      "research": 646,
-      "writer": 486,
-      "judge": 5,
-      "director": 6
+      "ideator": 66,
+      "critic": 547,
+      "research": 654,
+      "writer": 493,
+      "judge": 6,
+      "director": 7
     }
   }
 }
