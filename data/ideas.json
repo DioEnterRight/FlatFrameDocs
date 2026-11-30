@@ -33,26 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Most Confusing Free Kick in Soccer History",
-      "why": "no substantial Wikipedia article for 'The Most Confusing Free Kick in Soccer History'"
-    },
-    {
-      "title": "The Secret Missile Guided by a Living Pigeon",
-      "why": "rejected: nothing verified for the hook"
-    },
-    {
-      "title": "The Artist Who Banned Everyone From Using Black",
-      "why": "script failed the rules after rewrites: section build needs at least 2 line(s); 94 words; needs 100-138 for 40-50 seconds"
-    },
-    {
-      "title": "The Explosion That Flattened a City Before the Bomb",
-      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Girl Who Survived a Two-Mile Fall",
-      "why": "script failed the rules after rewrites: section build needs at least 2 line(s); 62 words; needs 100-138 for 40-50 seconds; line 1 has facts no cited claim supports: number 2"
-    },
-    {
       "title": "The Man Who Survived Two Atomic Bombs",
       "why": "script failed the rules after rewrites: 89 words; needs 100-138 for 40-50 seconds; line 1 has facts no cited claim supports: number 2; line 2 has facts no cited claim supports: number 2000; line 13 ha"
     },
@@ -271,6 +251,26 @@
     {
       "title": "The Soda Company That Changed Its Recipe and Panicked",
       "why": "script scored 5.0 (< 7.0) after rewrites"
+    },
+    {
+      "title": "The Soda Company That Owned a Massive Navy",
+      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Most Chaotic Olympic Marathon in Human History",
+      "why": "script scored 5.0 (< 7.0) after rewrites"
+    },
+    {
+      "title": "The World War II Bombs Guided by Pigeons",
+      "why": "script failed the rules after rewrites: 76 words; needs 100-138 for 40-50 seconds; the ending must call back to the opening image (reuse a word from the hook or the hero object)"
+    },
+    {
+      "title": "The Dead Homeless Man Who Fooled the Nazis",
+      "why": "quality control failed: visual judge"
+    },
+    {
+      "title": "The Summer When People Danced Until They Collapsed",
+      "why": "rejected: the payoff (the answer) is not verified"
     }
   ]
 }
