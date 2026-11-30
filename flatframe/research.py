@@ -30,14 +30,31 @@ def _trim_article(text, limit=16000):
 
 
 def candidate_passages(claim, src_text, n=3):
+    """-> [(overlap 0-1, passage)] best first: windows of the source sharing at least a third of the claim's key terms."""
     terms = facts.key_terms(claim)
     scored = []
     for s in facts.windows(src_text):
         shared = len(terms & facts.key_terms(s))
         if terms and shared / len(terms) >= 0.34:
-            scored.append((shared, s))
+            scored.append((shared / len(terms), s))
     scored.sort(key=lambda x: -x[0])
-    return [s for _, s in scored[:n]]
+    return scored[:n]
+
+
+def passages_for(claim, ok_srcs, limit=8, per_source=2):
+    """The best passages across ALL sources (matched on the claim and on its Wikipedia sentence), at most `per_source`
+    from one page, so a late source with the exact sentence is not crowded out by early pages."""
+    scored = []
+    for s in ok_srcs:
+        if any(x["site"] == s["site"] for x in claim["support"]):
+            continue
+        found = {}
+        for text in (claim["text"], claim.get("wiki_quote", "")):
+            for score, p in candidate_passages(text, s["text"]):
+                found[p] = max(score, found.get(p, 0))
+        scored += [(score, s["id"], p) for p, score in sorted(found.items(), key=lambda x: -x[1])[:per_source]]
+    scored.sort(key=lambda x: -x[0])
+    return [{"source": sid, "passage": p} for _, sid, p in scored[:limit]]
 
 
 def extract_claims(session, idea, page):
@@ -79,14 +96,9 @@ def corroborate(session, claims, srcs, need, wiki_counts=False):
     if weak and session is not None:
         items = []
         for c in weak:
-            passages = []
-            for s in ok_srcs:
-                if any(x["site"] == s["site"] for x in c["support"]):
-                    continue
-                for p in candidate_passages(c["text"], s["text"]):
-                    passages.append({"source": s["id"], "passage": p})
+            passages = passages_for(c, ok_srcs)
             if passages:
-                items.append({"claim_id": c["id"], "claim": c["text"], "passages": passages[:8]})
+                items.append({"claim_id": c["id"], "claim": c["text"], "passages": passages})
         # small batches: the free models that answer are often small, and long lists get half-answered
         for k in range(0, len(items), VERIFY_BATCH):
             if not _verify_batch(session, claims, ok_srcs, items[k:k + VERIFY_BATCH]):
@@ -107,9 +119,24 @@ def corroborate(session, claims, srcs, need, wiki_counts=False):
 VERIFY_BATCH = 4
 
 
+def _verdicts(obj, shown):
+    """{passage id: True/False} from the model's reply; ids it did not answer are missing."""
+    raw = obj.get("verdicts") if isinstance(obj, dict) else None
+    out = {}
+    if isinstance(raw, dict):
+        for pid, v in raw.items():
+            if str(pid) in shown:
+                v = str(v).strip().lower()
+                if v in ("yes", "true", "supported", "no", "false", "not supported"):
+                    out[str(pid)] = v in ("yes", "true", "supported")
+    return out
+
+
 def _verify_batch(session, claims, ok_srcs, items):
-    """One model call for a few claims. The model only answers yes/no per passage (by id); the passage itself is the
-    source's own text, re-checked here for the claim's numbers and key words. -> False when the models are out."""
+    """One model call for a few claims. The model gives a yes/no verdict for EVERY passage (by id); the passage itself
+    is the source's own text, re-checked here for the claim's numbers and key words. A reply that skips passages (a
+    5-token "{}" from an overloaded free model) is a failed call, not "no support": it is asked once more.
+    -> False when the models are out."""
     by_id = {c["id"]: c for c in claims}
     src_by_id = {s["id"]: s for s in ok_srcs}
     numbered, shown = [], {}
@@ -120,17 +147,26 @@ def _verify_batch(session, claims, ok_srcs, items):
             shown[pid] = (it["claim_id"], p["source"], p["passage"])
             ps.append({"id": pid, "text": p["passage"]})
         numbered.append({"claim_id": it["claim_id"], "claim": it["claim"], "passages": ps})
-    try:
-        obj, model = session.json("research", prompt("research_system.md"),
-                                  fill(prompt("research_verify.md"), items=json.dumps(numbered, ensure_ascii=False, indent=1)),
-                                  max_tokens=1500)
-    except Exception as e:  # noqa: BLE001  (the strict matcher result stands on its own)
-        log(f"research: model verification skipped ({str(e)[:150]})", "WARN")
-        return False
-    for pid in obj.get("supported") or []:
-        if str(pid) not in shown:
+    user = fill(prompt("research_verify.md"), items=json.dumps(numbered, ensure_ascii=False, indent=1))
+    verdicts, model = {}, None
+    for attempt in range(2):
+        try:
+            obj, model = session.json("research", prompt("research_system.md"), user, max_tokens=1500)
+        except Exception as e:  # noqa: BLE001  (the strict matcher result stands on its own)
+            log(f"research: model verification skipped ({str(e)[:150]})", "WARN")
+            return False
+        verdicts.update(_verdicts(obj, shown))
+        missing = sorted(set(shown) - set(verdicts), key=lambda x: int(x[1:]))
+        if not missing:
+            break
+        log(f"research: {model} gave verdicts for {len(shown) - len(missing)} of {len(shown)} passages"
+            f"{', asking again' if attempt == 0 else '; the rest stay unjudged'}", "WARN")
+        user += (f"\n\nYour reply left out {', '.join(missing)}. Give a verdict for EVERY passage id: "
+                 '{"verdicts": {"P1": "yes", "P2": "no"}}')
+    for pid, yes in verdicts.items():
+        if not yes:
             continue
-        cid, sid, passage = shown[str(pid)]
+        cid, sid, passage = shown[pid]
         c, s = by_id.get(cid), src_by_id.get(sid)
         if not (c and s) or any(x["site"] == s["site"] for x in c["support"]):
             continue

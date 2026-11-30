@@ -15,10 +15,11 @@ holds the free-tier keys you give it and fails over between them. Same architect
 | director | storyboard (+1 revision) | 1-2 |
 | judge | vision check of the contact sheet (skipped when no free vision model is ready) | 0-1 |
 
-Text roles never name a model. The critic and the director ask for `fusion` first (FreeLLMAPI sends the prompt to
-several free models and a judge model merges the answers: the strongest free reviewer/storyboarder). The others ask
-for `auto:smart` (the strongest model that has a
-healthy key under its rate limits right now), then `auto`. So only models **your** keys can reach are ever used, and a
+Text roles never name a model. Every text role asks for `auto:smart` (the strongest model that has a healthy key under
+its rate limits right now), then `auto`, and only then `fusion` (FreeLLMAPI sends the prompt to several free models and
+a judge model merges the answers: strong, but 3-5 requests, ~20k tokens and ~4 minutes a call, so it is the last
+resort). A request that stalls is dropped after `timeout_seconds` (fusion: `fusion_timeout_seconds`) and the next alias
+is tried; a timed-out alias is not retried. So only models **your** keys can reach are ever used, and a
 model that was removed upstream is never picked. The judge needs a model that can see a picture, so it tries only the
 ready models whose names match `roles.judge.vision`; with none, the measured QA gates decide alone. FreeLLMAPI
 refusals that never reached a provider (model gone, every route cooling down) do not count against the budget. Every reply records the model that actually answered

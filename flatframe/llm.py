@@ -94,6 +94,10 @@ def refused_locally(code, detail):
     return None
 
 
+def timed_out(e):
+    return isinstance(e, TimeoutError) or isinstance(getattr(e, "reason", None), TimeoutError)
+
+
 def denied(model, deny):
     m = str(model or "").lower()
     return any(d.lower() in m for d in deny)
@@ -194,6 +198,9 @@ class Session:
                 self.candidates[role] = list(rc.get("models") or ["auto:smart", "auto"])
         log("models this video: " + "; ".join(f"{r}={self.candidates[r][:3]}" for r in ROLES))
 
+    def timeout(self, model):
+        return int(self.f["fusion_timeout_seconds"] if model.startswith("fusion") else self.f["timeout_seconds"])
+
     def has(self, role):
         return bool(self.candidates.get(role))
 
@@ -213,7 +220,7 @@ class Session:
                 if jm:
                     body["response_format"] = {"type": "json_object"}
                 try:
-                    data, routed = self._http(self.f, "/chat/completions", body, timeout=int(self.f.get("timeout_seconds", 240)))
+                    data, routed = self._http(self.f, "/chat/completions", body, timeout=self.timeout(model))
                     usage = data.get("usage") or {}
                     routed = routed or data.get("model") or model
                     _record(routed, role, usage)
@@ -251,6 +258,8 @@ class Session:
                         break   # the router already tried its alternatives ("All N routed attempt(s) failed"): next alias
                 except (urllib.error.URLError, TimeoutError, KeyError, IndexError, ValueError, json.JSONDecodeError) as e:
                     errors.append(f"{model}: {e!r}"[:200])
+                    if timed_out(e):
+                        break   # a stalled route: waiting the same timeout again on the same alias wastes minutes
                 i += 1
                 if i < attempts:
                     time.sleep(3 * i)

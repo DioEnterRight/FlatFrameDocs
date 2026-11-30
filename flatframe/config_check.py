@@ -77,6 +77,7 @@ def validate(cfg):
 
     w = cfg["writing"]
     _need(_num(w, "words_min", 60, 200, "writing") < _num(w, "words_max", 60, 200, "writing"), "writing.words_min < words_max")
+    _num(w, "words_slack", 0, 15, "writing")
     _num(w, "hook_max_words", 4, 14, "writing")
 
     f = cfg["freellm"]
@@ -87,7 +88,7 @@ def validate(cfg):
         _need(not any(denied(m, f.get("deny") or []) for m in rc.get(key) or []), f"freellm.roles.{role} names a denied model")
     _need(isinstance(f.get("deny"), list) and any("claude" in d for d in f["deny"]), "freellm.deny must keep 'claude'")
     for k, hi in (("max_calls_per_video", 80), ("max_tokens_per_video", 2_000_000), ("monthly_token_cap", 2_000_000_000),
-                  ("monthly_request_cap", 100_000)):
+                  ("monthly_request_cap", 100_000), ("timeout_seconds", 600), ("fusion_timeout_seconds", 900)):
         _num(f, k, 1, hi, "freellm")
 
     p = cfg["publish"]

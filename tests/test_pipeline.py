@@ -135,7 +135,7 @@ def test_sample_script_passes(cfg, sample):
 @pytest.mark.parametrize("mutate,needle", [
     (lambda s: s["lines"][0].update(text="Hey guys, welcome back to a story about birds and guns."), "hook"),
     (lambda s: s["lines"][1].update(text="Two Lewis guns. 50,000 rounds of ammunition."), "facts no cited claim"),
-    (lambda s: s["lines"][2].update(claims=["C10"]), "gives away the answer"),
+    (lambda s: s["lines"][2].update(text="Final count: 986 emus.", claims=["C10"]), "gives away the answer"),
     (lambda s: s["lines"].append({"section": "ending", "speaker": "narrator", "text": "Subscribe for more.", "claims": [], "card": False}), "call to action"),
     (lambda s: [l.update(speaker="narrator") for l in s["lines"]], "skit"),
     (lambda s: s.update(title="Why?"), "title"),
@@ -414,7 +414,7 @@ def test_model_marks_passages_by_id_and_the_source_text_is_kept(cfg):
 
     class Judge:
         def json(self, role, system, user, **k):
-            return {"supported": ["P1", "P99"]}, "judge-model"
+            return {"verdicts": {"P1": "yes", "P99": "yes"}}, "judge-model"
     items = [{"claim_id": "C1", "claim": claims[0]["text"],
               "passages": [{"source": "S1", "passage": "According to Major Meredith, 986 birds were killed by the guns."}]}]
     assert research._verify_batch(Judge(), claims, srcs, items)

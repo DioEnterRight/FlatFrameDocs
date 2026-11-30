@@ -108,6 +108,7 @@ research:
 writing:
   words_min: 100              # ~40-50 s at a natural 150-165 wpm
   words_max: 138
+  words_slack: 6              # the script gate accepts words_min-6 .. words_max+6 (the voice stage still enforces 40-50 s)
   hook_max_words: 9           # the first line must land in ~2 s
   max_sentence_words: 16
   good_enough: 8.0            # critic score (1-10) at which no rewrite is made
@@ -146,16 +147,18 @@ freellm:
   # was removed upstream or has no key is simply never picked.
   roles:
     ideator:  {models: ["auto:smart", "auto", "fusion"], temperature: 1.0}
-    critic:   {models: ["auto:smart", "fusion", "auto"], temperature: 0.2}
+    critic:   {models: ["auto:smart", "auto", "fusion"], temperature: 0.2}
     research: {models: ["auto:smart", "auto", "fusion"], temperature: 0.0}
     writer:   {models: ["auto:smart", "auto", "fusion"], temperature: 0.85}
-    director: {models: ["auto:smart", "fusion", "auto"], temperature: 0.5}
+    director: {models: ["auto:smart", "auto", "fusion"], temperature: 0.5}
     # the judge looks at a picture, so it needs a model known to see; only those your keys list as ready are tried,
     # and with none the measured QA gates decide alone
     judge:    {vision: ["gemini-3", "gemini-2.5-flash", "gemini-2.0-flash", "llama-4", "qwen2.5-vl", "pixtral"], temperature: 0.1}
   deny: ["claude", "anthropic", "gpt-4o", "gpt-4.1", "gpt-5", "o1-", "o3-", "o4-"]   # never paid / never Claude
   max_tokens: 8000
-  timeout_seconds: 150
+  timeout_seconds: 90          # per request to auto:smart / auto. A healthy reply takes 5-60 s; a stalled route is
+                               # dropped after this and the NEXT alias is tried (a timed-out alias is not retried)
+  fusion_timeout_seconds: 240  # fusion asks several models + a judge, so it legitimately takes ~4 min
   max_calls_per_video: 48     # hard cap on requests that reach a provider, one video, all roles together
   max_tokens_per_video: 400000
   monthly_token_cap: 50000000 # counted in data/freellm_usage.json; past it no model is called until next month

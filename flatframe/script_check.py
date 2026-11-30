@@ -29,8 +29,34 @@ def word_count(script):
     return sum(len(words_of(l["text"])) for l in spoken_lines(script))
 
 
-def check(cfg, script, claims):
-    """-> list of problems (empty = passes)."""
+def topic_text(idea, record=None):
+    """The subject's own name and year, from its Wikipedia article title (not the model's pitch, which is unverified):
+    a script may always say them, e.g. 'Thomas Midgley Jr.' or '1904 Summer Olympics'."""
+    parts = [idea.get("wikipedia_title", "")]
+    if record:
+        parts.append(record.get("article", {}).get("title", ""))
+    return " ".join(str(p) for p in parts if p)
+
+
+def _answer_signals(claims, topic):
+    """Numbers and key terms only the payoff claims carry (not the setup claims, not the topic itself)."""
+    payoff = " ".join(c["text"] for c in claims if c.get("role") == "payoff")
+    setup = " ".join(c["text"] for c in claims if c.get("role") != "payoff") + " " + topic
+    return facts.numbers(payoff) - facts.numbers(setup), facts.key_terms(payoff) - facts.key_terms(setup)
+
+
+def gives_answer_away(line, payoff_ids, answer_nums, answer_terms):
+    """A line before the reveal spoils the answer when it cites a payoff claim AND says the answer itself: one of the
+    payoff's own numbers or two of its own key terms. Citing a payoff claim for shared context is not a spoiler."""
+    if not set(line.get("claims") or []) & payoff_ids:
+        return False
+    if not answer_nums and not answer_terms:
+        return True
+    return bool(facts.numbers(line["text"]) & answer_nums) or len(facts.key_terms(line["text"]) & answer_terms) >= 2
+
+
+def check(cfg, script, claims, topic=""):
+    """-> list of problems (empty = passes). `topic` (topic_text) holds the subject's own name and year."""
     w = cfg["writing"]
     probs = []
     lines = spoken_lines(script)
@@ -56,7 +82,8 @@ def check(cfg, script, claims):
 
     # ---- length
     n = word_count(script)
-    if not int(w["words_min"]) <= n <= int(w["words_max"]):
+    slack = int(w["words_slack"])   # the voice stage measures the real 40-50 s; a word or two either way is fine
+    if not int(w["words_min"]) - slack <= n <= int(w["words_max"]) + slack:
         probs.append(f"{n} words; needs {w['words_min']}-{w['words_max']} for 40-50 seconds")
 
     # ---- hook: two seconds, straight in
@@ -106,8 +133,9 @@ def check(cfg, script, claims):
 
     # ---- no early answer: payoff claims are only cited from the reveal on
     reveal_at = order.index("reveal") if "reveal" in order else len(lines)
+    answer_nums, answer_terms = _answer_signals(claims, topic)
     for k, l in enumerate(lines[:reveal_at]):
-        if set(l.get("claims") or []) & payoff_ids:
+        if gives_answer_away(l, payoff_ids, answer_nums, answer_terms):
             probs.append(f"line {k + 1} gives away the answer before the reveal")
     words_to_reveal = sum(len(words_of(l["text"])) for l in lines[:reveal_at])
     if words_to_reveal < 0.55 * n:
@@ -121,14 +149,18 @@ def check(cfg, script, claims):
     if not (content_words(ending) & (content_words(hook) | content_words(hero))):
         probs.append("the ending must call back to the opening image (reuse a word from the hook or the hero object)")
 
-    # ---- facts: every number and name is backed by the claims the line cites
+    # ---- facts: every number and name is backed by the claims the line cites. The topic's own name and year, and
+    # names from the verified setup claims, may appear anywhere (payoff-only names stay with the payoff claims).
+    topic_names = re.findall(r"[A-Za-z][A-Za-z'-]*", topic + " " + str(script.get("title", "")))
+    setup_names = re.findall(r"[A-Za-z][A-Za-z'-]*", " ".join(c["text"] for c in claims if c.get("role") != "payoff"))
+    topic_nums = facts.numbers(topic)
     for k, l in enumerate(lines):
         ids = [c for c in (l.get("claims") or []) if c in by_id]
         bad_ids = [c for c in (l.get("claims") or []) if c not in by_id]
         if bad_ids:
             probs.append(f"line {k + 1} cites unknown claim ids {bad_ids}")
         backing = " ".join(by_id[c]["text"] + " " + " ".join(s["quote"] for s in by_id[c]["support"]) for c in ids)
-        v = facts.script_violations(l["text"], backing, allowed_names=content_words(script.get("title", "")))
+        v = facts.script_violations(l["text"], backing, allowed_names=topic_names + setup_names, allowed_numbers=topic_nums)
         if v:
             probs.append(f"line {k + 1} has facts no cited claim supports: {', '.join(v)}")
     cited = {c for l in lines for c in (l.get("claims") or [])}
@@ -140,7 +172,8 @@ def check(cfg, script, claims):
     tw = len(words_of(t))
     if not 4 <= tw <= 10 or ":" in t or "?" in t or len(t) > 70:
         probs.append("title: 4-10 words, max 70 characters, no colon, no question mark")
-    claim_words = set().union(*(content_words(c["text"]) for c in claims)) if claims else set()
-    if len(content_words(t) & claim_words) < 1:
-        probs.append("title must be about the verified story (it shares no word with the claims)")
+    stem = lambda ws: {x[:6] for x in ws}   # "Olympic" ~ "Olympics", "Inventor" ~ "invented"
+    story_words = set().union(content_words(topic), *(content_words(c["text"]) for c in claims))
+    if not stem(content_words(t)) & stem(story_words):
+        probs.append("title must be about the verified story (it shares no word with the topic or the claims)")
     return probs
