@@ -37,3 +37,6 @@ The production methodology is the **2D Documentary Skill**, kept at
 
 Try it without any keys: **Actions → Make video → Run workflow (Test mode ✔)** renders the bundled sample documentary
 (*The Australian Army Lost a War to Emus*) and attaches the MP4, contact sheet and QA report to the run.
+
+## License
+All rights reserved — see [LICENSE](LICENSE). No use, copying or redistribution without written permission.

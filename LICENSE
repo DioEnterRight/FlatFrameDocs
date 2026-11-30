@@ -1,21 +1,29 @@
-MIT License
+Copyright (c) 2026 DioEnterRight. All rights reserved.
 
-Copyright (c) 2026 DioEnterRight
+PROPRIETARY LICENSE
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This repository and everything in it (code, prompts, skills, documents, data, designs and generated media) is the
+property of DioEnterRight, except the third-party parts listed below, which keep their own terms.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+No license is granted. Without prior written permission from DioEnterRight you may NOT:
+  - use, run, copy or deploy any part of this repository, in whole or in part;
+  - modify it or create derivative works from it;
+  - publish, distribute, sublicense, sell or otherwise make it available to anyone;
+  - use it, or any output made with it, to train or improve any AI model.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+The repository is public only so that its automation can run. Being able to see the code, or to fork it with
+GitHub's fork button (which GitHub's Terms of Service allow for public repositories), grants no right to use it.
+Any fork must stay unused and unchanged unless DioEnterRight gives written permission.
+
+To ask for permission, open an issue in this repository.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE.
+
+Third-party parts (their own terms apply to them only):
+- Fonts in docs/licenses: Caveat and Patrick Hand (SIL Open Font License), Permanent Marker (Apache 2.0).
+- world-atlas map data (ISC, docs/licenses/world-atlas-ISC.txt).
+- Packages installed by pip / npm keep their own licences.
+
+Earlier versions of this repository were published under the MIT License; copies obtained under those versions
+keep that licence for those versions only. Every version from this change on is under the terms above.
