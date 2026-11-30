@@ -29,55 +29,9 @@
       "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
       "score": 9.23,
       "banked_at": "2026-11-27T15:44:50+00:00"
-    },
-    {
-      "title": "The Giant Paper Balloons Flying Bombs Across Oceans",
-      "question": "How did Japan use the wind to bomb North America during World War II?",
-      "hook": "Japan floats thousands of paper bombs across oceans.",
-      "hook_pattern": "forgotten stories that changed the world",
-      "payoff": "Japan harnessed the newly discovered high-altitude jet stream to send over 9,000 weaponized paper balloons across the Pacific Ocean to spark forest fires.",
-      "category": "forgotten stories that changed the world",
-      "wikipedia_title": "Fu-Go balloon bomb",
-      "search": "Fu-Go balloon bomb jet stream",
-      "why_visual": "Hundreds of glowing, delicate paper globes silently drift high above the clouds and a map of the ocean.",
-      "visual_metaphors": [
-        "balloons acting as wind-powered mail carriers delivering explosive postcards",
-        "a giant wooden fan blowing toy balloons across a globe"
-      ],
-      "pitched_by": "fusion(Qwen3.8-27B+nvidia/nemotron-3-ultra-550b-a55b+gemini-robotics-er-2-preview+gemini-3.5-flash-lite -> google/gemini-robotics-er-2-preview)",
-      "scores": {
-        "curiosity": 8.0,
-        "uniqueness": 8.0,
-        "hook": 8.0,
-        "suspense": 8.0,
-        "visual": 9.0,
-        "payoff": 8.0,
-        "reliability": 9.0,
-        "variety": 10.0
-      },
-      "critic_note": "Strong historical surprise, though the actual explosive impact was relatively minor.",
-      "scored_by": "google/gemini-3.5-flash-lite",
-      "score": 8.43,
-      "banked_at": "2026-11-30T11:47:56+00:00"
     }
   ],
   "rejected": [
-    {
-      "title": "The Man Who Survived Two Atomic Bombs",
-      "why": "script failed the rules after rewrites: 90 words; needs 100-138 for 40-50 seconds; line 2 has facts no cited claim supports: name 'tuesdays'"
-    },
-    {
-      "title": "The Three Hundred Troops Who Trimmed One Tree",
-      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Giant Mechanical Claw That Stole a Submarine",
-      "why": "rejected: only 3 verified claims (need 4)"
-    },
-    {
-      "title": "The Most Chaotic Olympic Race in History",
-      "why": "script failed the rules after rewrites: 96 words; needs 100-138 for 40-50 seconds; median sentence is 10 words; keep it near 6 (max 9); mark 2-4 lines as [CARD] black text cards (has 1); line 5 gives "
-    },
     {
       "title": "The War Named After a Sailor's Ear",
       "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
@@ -301,6 +255,22 @@
     {
       "title": "When One Flower Bulb Cost a House",
       "why": "rejected: only 2 verified claims (need 4)"
+    },
+    {
+      "title": "The Most Dangerous Inventor in Human History",
+      "why": "quality control failed: visual judge"
+    },
+    {
+      "title": "The Most Chaotic Olympic Race in History",
+      "why": "script scored 5.0 (< 7.0) after rewrites"
+    },
+    {
+      "title": "The Soda Company That Owned a Soviet Navy",
+      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Giant Paper Balloons Flying Bombs Across Oceans",
+      "why": "rejected: only 3 verified claims (need 4)"
     }
   ]
 }

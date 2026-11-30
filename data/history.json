@@ -205,26 +205,6 @@
   ],
   "rejected": [
     {
-      "title": "The Pope Who Put A Corpse On Trial",
-      "why": "script failed the rules after rewrites: 95 words; needs 100-138 for 40-50 seconds; hook is 10 words; max 9 (it must land in 2 seconds); line 9 gives away the answer before the reveal",
-      "at": "2026-11-29T10:56+05:30"
-    },
-    {
-      "title": "The Most Dangerous Game of 1904",
-      "why": "script failed the rules after rewrites: 83 words; needs 100-138 for 40-50 seconds; line 1 gives away the answer before the reveal; line 1 has facts no cited claim supports: number 19, number 4; line 4 has facts no cited claim supports: name 'stamp', number 1904",
-      "at": "2026-11-29T10:56+05:30"
-    },
-    {
-      "title": "How A Small Island Became A Fortune",
-      "why": "script failed the rules after rewrites: 80 words; needs 100-138 for 40-50 seconds; line 3 gives away the answer before the reveal; line 9 gives away the answer before the reveal; line 2 has facts no cited claim supports: name 'earth'",
-      "at": "2026-11-29T10:56+05:30"
-    },
-    {
-      "title": "The Summer That Froze Half The World",
-      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified",
-      "at": "2026-11-29T13:02+05:30"
-    },
-    {
       "title": "The Asteroid That Flew Inside Our Satellites",
       "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
       "at": "2026-11-29T13:02+05:30"
@@ -703,6 +683,26 @@
       "title": "When One Flower Bulb Cost a House",
       "why": "rejected: only 2 verified claims (need 4)",
       "at": "2026-11-30T20:57+05:30"
+    },
+    {
+      "title": "The Most Dangerous Inventor in Human History",
+      "why": "quality control failed: visual judge",
+      "at": "2026-11-30T22:51+05:30"
+    },
+    {
+      "title": "The Most Chaotic Olympic Race in History",
+      "why": "script scored 5.0 (< 7.0) after rewrites",
+      "at": "2026-11-30T22:51+05:30"
+    },
+    {
+      "title": "The Soda Company That Owned a Soviet Navy",
+      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified",
+      "at": "2026-11-30T22:51+05:30"
+    },
+    {
+      "title": "The Giant Paper Balloons Flying Bombs Across Oceans",
+      "why": "rejected: only 3 verified claims (need 4)",
+      "at": "2026-11-30T22:51+05:30"
     }
   ]
 }
