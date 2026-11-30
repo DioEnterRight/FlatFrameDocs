@@ -63,26 +63,6 @@
   ],
   "rejected": [
     {
-      "title": "The Tiny Nation That Declared War On Germany",
-      "why": "script failed the rules after rewrites: section suspense needs at least 2 line(s); hook is 13 words; max 9 (it must land in 2 seconds); median sentence is 10 words; keep it near 6 (max 9); mark 2-4 li"
-    },
-    {
-      "title": "The Island That Disappeared From Every Map",
-      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Dancing Plague That Refused To Stop",
-      "why": "script failed the rules after rewrites: hook is 10 words; max 9 (it must land in 2 seconds); median sentence is 10 words; keep it near 6 (max 9); 1 sentence(s) longer than 16 words; the skit's punchli"
-    },
-    {
-      "title": "The War That Started Over A Stray Dog",
-      "why": "rejected: only 2 verified claims (need 4)"
-    },
-    {
-      "title": "The Fake Skull That Fooled Science for Forty Years",
-      "why": "rejected: the payoff (the answer) is not verified"
-    },
-    {
       "title": "The Man Who Survived Two Atomic Bombs",
       "why": "script failed the rules after rewrites: 90 words; needs 100-138 for 40-50 seconds; line 2 has facts no cited claim supports: name 'tuesdays'"
     },
@@ -301,6 +281,26 @@
     {
       "title": "The Smell That Forced London to Rebuild",
       "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Most Dangerous Chemical That Feels Cold",
+      "why": "script scored 5.0 (< 7.0) after rewrites"
+    },
+    {
+      "title": "The Radioactive Medicine That Killed A Socialite",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Unbeatable Chess Computer That Was Actually Human",
+      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Deadliest Flood of Cold Beer",
+      "why": "narration is 38.4s, outside 40.0-50.0s even with the pauses adjusted"
+    },
+    {
+      "title": "When One Flower Bulb Cost a House",
+      "why": "rejected: only 2 verified claims (need 4)"
     }
   ]
 }

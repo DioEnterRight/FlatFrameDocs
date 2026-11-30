@@ -1,23 +1,23 @@
 {
   "2026-11": {
-    "calls": 1805,
-    "prompt_tokens": 7317587,
-    "completion_tokens": 2056490,
+    "calls": 1835,
+    "prompt_tokens": 7413849,
+    "completion_tokens": 2077429,
     "by_model": {
       "fusion(gemini-robotics-er-2-preview+nvidia/nemotron-3-ultra-550b-a55b+kilo-auto/free+nvidia/nemotron-3.5-lightning:free -> google/gemini-robotics-er-2-preview)": 1,
-      "google/gemini-robotics-er-2-preview": 72,
+      "google/gemini-robotics-er-2-preview": 73,
       "fusion(Qwen3.8-27B+gemini-robotics-er-2-preview -> google/gemini-flash-lite-latest)": 1,
       "ovh/Meta-Llama-3_3-70B-Instruct": 1,
       "ovh/gpt-oss-120b": 1,
       "google/gemini-flash-lite-latest": 397,
       "google/gemini-3-flash-preview": 52,
       "ovh/Qwen3.6-27B": 4,
-      "google/gemini-3.1-flash-lite": 144,
+      "google/gemini-3.1-flash-lite": 153,
       "nvidia/z-ai/glm-5.3-flash": 16,
       "nvidia/poolside/laguna-xs-2.1": 212,
-      "google/gemini-3.5-flash-lite": 403,
+      "google/gemini-3.5-flash-lite": 420,
       "ovh/Mistral-Small-3.2-24B-Instruct-2506": 1,
-      "google/gemini-3.1-flash-lite-preview": 227,
+      "google/gemini-3.1-flash-lite-preview": 229,
       "fusion(gemini-3.1-flash-lite-preview+z-ai/glm-5.3-flash+nvidia/nemotron-3-ultra-550b-a55b:free+gemini-robotics-er-2-preview -> google/gemini-3.1-flash-lite-preview)": 1,
       "google/gemini-3.5-flash": 45,
       "nvidia/nvidia/nemotron-3-ultra-550b-a55b": 67,
@@ -120,13 +120,14 @@
       "fusion(gemini-3-flash-preview+z-ai/glm-5.3-flash+nvidia/nemotron-3-ultra-550b-a55b:free -> google/gemini-3-flash-preview)": 1,
       "fusion(gemini-3.5-flash-lite+z-ai/glm-5.3-flash+nvidia/nemotron-3-ultra-550b-a55b:free+Qwen3.6-27B -> google/gemini-3.5-flash-lite)": 1,
       "fusion(gemini-3-flash-preview+Qwen3.5-397B-A17B+nvidia/nemotron-3.5-lightning:free+gemini-robotics-er-2-preview -> google/gemini-3.5-flash-lite)": 1,
-      "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": 1
+      "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": 1,
+      "fusion(gemini-3.1-flash-lite+nvidia/nemotron-3-ultra-550b-a55b:free+Qwen3.6-27B+gemini-robotics-er-2-preview -> google/gemini-3.1-flash-lite)": 1
     },
     "by_role": {
-      "ideator": 67,
-      "critic": 556,
-      "research": 666,
-      "writer": 501,
+      "ideator": 68,
+      "critic": 565,
+      "research": 677,
+      "writer": 510,
       "judge": 6,
       "director": 7
     }
