@@ -1,8 +1,8 @@
 {
   "2026-11": {
-    "calls": 1747,
-    "prompt_tokens": 7082298,
-    "completion_tokens": 1982421,
+    "calls": 1749,
+    "prompt_tokens": 7086213,
+    "completion_tokens": 1985385,
     "by_model": {
       "fusion(gemini-robotics-er-2-preview+nvidia/nemotron-3-ultra-550b-a55b+kilo-auto/free+nvidia/nemotron-3.5-lightning:free -> google/gemini-robotics-er-2-preview)": 1,
       "google/gemini-robotics-er-2-preview": 63,
@@ -10,7 +10,7 @@
       "ovh/Meta-Llama-3_3-70B-Instruct": 1,
       "ovh/gpt-oss-120b": 1,
       "google/gemini-flash-lite-latest": 394,
-      "google/gemini-3-flash-preview": 48,
+      "google/gemini-3-flash-preview": 50,
       "ovh/Qwen3.6-27B": 3,
       "google/gemini-3.1-flash-lite": 141,
       "nvidia/z-ai/glm-5.3-flash": 15,
@@ -119,7 +119,7 @@
     },
     "by_role": {
       "ideator": 65,
-      "critic": 538,
+      "critic": 539,
       "research": 646,
       "writer": 486,
       "judge": 5,
