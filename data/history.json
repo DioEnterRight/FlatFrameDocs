@@ -121,26 +121,6 @@
   ],
   "rejected": [
     {
-      "title": "The Most Dangerous Invention In History",
-      "why": "script failed the rules after rewrites: 98 words; needs 100-138 for 40-50 seconds",
-      "at": "2026-11-29T04:29+05:30"
-    },
-    {
-      "title": "The Time A Town Hired A Rhino",
-      "why": "no substantial Wikipedia article for 'The Time A Town Hired A Rhino'",
-      "at": "2026-11-29T04:29+05:30"
-    },
-    {
-      "title": "The Mysterious Case Of The Dancing Plague",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified",
-      "at": "2026-11-29T04:29+05:30"
-    },
-    {
-      "title": "The Summer When People Danced Until They Collapsed",
-      "why": "script failed the rules after rewrites: 69 words; needs 100-138 for 40-50 seconds",
-      "at": "2026-11-29T04:29+05:30"
-    },
-    {
       "title": "The Solar Storm That Made Telegraphs Catch Fire",
       "why": "rejected: the payoff (the answer) is not verified",
       "at": "2026-11-29T05:29+05:30"
@@ -619,6 +599,26 @@
       "title": "The Man Who Survived an Iron Rod Through His Head",
       "why": "rejected: the payoff (the answer) is not verified",
       "at": "2026-11-30T11:01+05:30"
+    },
+    {
+      "title": "The Wealthiest Man Who Never Existed",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
+      "at": "2026-11-30T13:25+05:30"
+    },
+    {
+      "title": "The Mapmaker Who Invented A Fake Town",
+      "why": "rejected: the payoff (the answer) is not verified",
+      "at": "2026-11-30T13:25+05:30"
+    },
+    {
+      "title": "The Tank That Escaped From A Museum",
+      "why": "script scored 6.29 (< 7.0) after rewrites",
+      "at": "2026-11-30T13:25+05:30"
+    },
+    {
+      "title": "The Scientist Who Drank Bacteria To Prove A Point",
+      "why": "rejected: nothing verified for the hook",
+      "at": "2026-11-30T13:25+05:30"
     }
   ]
 }
