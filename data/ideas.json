@@ -33,26 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The War Named After a Sailor's Ear",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
-      "title": "The Floor That Dropped Sixty Nobles into Sewage",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
-      "title": "The Most Chaotic Olympic Race in History",
-      "why": "script failed the rules after rewrites: 75 words; needs 100-138 for 40-50 seconds; line 8 gives away the answer before the reveal; line 9 gives away the answer before the reveal; line 10 gives away th"
-    },
-    {
-      "title": "The Man Who Decided Not to End the World",
-      "why": "script failed the rules after rewrites: hook is 10 words; max 9 (it must land in 2 seconds); line 9 gives away the answer before the reveal; line 1 has facts no cited claim supports: number 5"
-    },
-    {
-      "title": "The Summer When People Danced Until They Collapsed",
-      "why": "script scored 5.0 (< 7.0) after rewrites"
-    },
-    {
       "title": "The Most Confusing Free Kick in Soccer History",
       "why": "no substantial Wikipedia article for 'The Most Confusing Free Kick in Soccer History'"
     },
@@ -271,6 +251,26 @@
     {
       "title": "The Giant Paper Balloons Flying Bombs Across Oceans",
       "why": "rejected: only 3 verified claims (need 4)"
+    },
+    {
+      "title": "The Fake Country That Printed Millions in Stamps",
+      "why": "script scored 5.57 (< 7.0) after rewrites"
+    },
+    {
+      "title": "The Mass Hysteria That Caused People to Dance to Death",
+      "why": "quality control failed: visual judge"
+    },
+    {
+      "title": "The Fake Military Battalion Made of Inflatable Tanks",
+      "why": "rejected: the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Unsinkable Ship That Sank Twice",
+      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Soda Company That Changed Its Recipe and Panicked",
+      "why": "script scored 5.0 (< 7.0) after rewrites"
     }
   ]
 }
