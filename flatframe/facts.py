@@ -182,22 +182,32 @@ def _same_kind(a, b):
 NAME = re.compile(r"\b([A-Z][a-z]+(?:[ -][A-Z][a-z]+)*)\b")
 
 
+OPENERS = tuple("\"“‘'(")     # a word opening a quote starts a sentence
+CLAUSE = tuple(":;-–—…")       # so does a word after a colon or a dash
+
+
 def names(text):
-    """Capitalised words that are not the first word of a sentence."""
+    """Capitalised words that are not the first word of a sentence, a quote or a clause after a colon or dash.
+    ALL-CAPS words are emphasis (cards, shouted skit lines), not names."""
     out = set()
-    for sent in re.split(r"(?<=[.!?])\s+", str(text)):
+    for sent in re.split(r"(?<=[.!?…])\s+", str(text)):
         toks = sent.split()
         for i, t in enumerate(toks):
             w = re.sub(r"[^A-Za-z'-]", "", t)
-            if i > 0 and w[:1].isupper() and w.lower() not in STOP and len(w) > 1:
-                out.add(w.lower().strip("'"))
+            w = re.sub(r"'s$", "", w).strip("'-")
+            if i == 0 or len(w) < 2 or not w[:1].isupper() or w.isupper():
+                continue
+            if t[:1] in OPENERS or toks[i - 1][-1:] in CLAUSE:
+                continue
+            if w.lower() not in STOP:
+                out.add(w.lower())
     return out
 
 
-def script_violations(line_text, backing_text, allowed_names=()):
-    """Numbers or names in a script line that the backing claims do not contain."""
+def script_violations(line_text, backing_text, allowed_names=(), allowed_numbers=()):
+    """Numbers or names in a script line that the backing claims (or the topic's own name / year) do not contain."""
     bad = []
-    have = numbers(backing_text)
+    have = numbers(backing_text) | set(allowed_numbers)
     for n in numbers(line_text):
         if n not in have and n != 1.0:   # every number except a plain "one" must be in a verified claim
             bad.append(f"number {n:g}")

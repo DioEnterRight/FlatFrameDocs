@@ -48,10 +48,22 @@ def is_wiki(url):
     return any(m in host for m in WIKI_MIRRORS)
 
 
+MEDIA = re.compile(r"\.(jpe?g|png|gif|webp|svg|tiff?|bmp|mp[34]|m4a|wav|ogg|webm|mov|avi|zip|gz|djvu)$", re.I)
+
+
+def canonical(url):
+    """Same page, same key: archive wrapper, scheme, www., fragment and trailing slash dropped."""
+    u = urllib.parse.urlsplit(original_url(url))
+    host = (u.hostname or "").lower().removeprefix("www.")
+    return f"{host}{u.path.rstrip('/')}" + (f"?{u.query}" if u.query else "")
+
+
 def usable_source(url):
     if not url.startswith(("http://", "https://")):
         return False
     low = url.lower()
+    if MEDIA.search(urllib.parse.urlsplit(original_url(url)).path):
+        return False          # an image or a recording has no sentences to check
     return not is_wiki(url) and not any(s in low for s in SKIP_HOSTS)
 
 
@@ -94,6 +106,9 @@ class Web:
         r = self.s.get(url, timeout=self.timeout, stream=True, allow_redirects=True)
         r.raise_for_status()
         ctype = r.headers.get("Content-Type", "").lower()
+        if ctype.startswith(("image/", "audio/", "video/")):
+            r.close()            # decided from the header: the body is never downloaded
+            raise ValueError(f"not a text page ({ctype})")
         raw = r.raw.read(4_000_000, decode_content=True)
         if raw[:5] == b"%PDF-":
             return pdf_text(raw)[: self.max_chars]
@@ -123,12 +138,13 @@ def pdf_text(raw):
 
 def fetch_sources(web, links, limit):
     """Fetch up to `limit` usable cited pages, at most 2 per site. -> [{id, url, site, ok, text|error}]"""
-    out, per_site, seen = [], {}, set()
+    out, per_site, seen, urls = [], {}, set(), set()
     for url in links:
         if len([s for s in out if s["ok"]]) >= limit or len(out) >= limit * 2:
             break
-        if not usable_source(url):
+        if not usable_source(url) or canonical(url) in urls:
             continue
+        urls.add(canonical(url))
         site = site_of(url)
         if per_site.get(site, 0) >= 2:
             continue

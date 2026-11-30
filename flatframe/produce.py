@@ -16,7 +16,7 @@ import shutil
 import sys
 import time
 
-from . import director, ideas, llm, metadata, qa, render, research, schedule, sound, voice, writer
+from . import director, ideas, llm, metadata, qa, render, research, schedule, script_check, sound, voice, writer
 from .common import (OUT, SAMPLES, StageError, load_config, load_history, log, now_ist, read_json, save_history,
                      slugify, stable_seed, write_json)
 
@@ -31,7 +31,7 @@ def _cached(P, name, fn):
     return obj
 
 
-def voice_stage(cfg, session, idea, claims, script, P, test):
+def voice_stage(cfg, session, idea, claims, script, P, test, topic=""):
     try:
         return voice.synthesize(cfg, script, P, test=test)
     except voice.DurationError as e:
@@ -42,9 +42,8 @@ def voice_stage(cfg, session, idea, claims, script, P, test):
         delta = round((e.seconds - target) * 2.6)
         fix = [f"The narration runs {e.seconds:.1f} s; it must be about {target} s. "
                f"{'Cut' if delta > 0 else 'Add'} about {abs(delta)} words without losing the hook, the skit or the reveal."]
-        draft = writer._draft(cfg, session, idea, claims, fix, script)
-        from . import script_check
-        probs = script_check.check(cfg, draft, claims)
+        draft = writer.tidy(writer._draft(cfg, session, idea, claims, fix, script), claims)
+        probs = script_check.check(cfg, draft, claims, topic)
         if probs:
             raise StageError("duration rewrite broke the script rules: " + "; ".join(probs[:3])) from None
         write_json(P / "script.json", {"script": draft, "review": {"note": "duration rewrite"}})
@@ -59,7 +58,7 @@ def build_video(cfg, session, idea, rec, script, P, history, seed, test=False, b
     claims = research.verified_claims(rec)
     timing = read_json(P / "timing.json", None) if (P / "voice.wav").exists() else None
     if timing is None:
-        timing = voice_stage(cfg, session, idea, claims, script, P, test)
+        timing = voice_stage(cfg, session, idea, claims, script, P, test, script_check.topic_text(idea, rec))
         script = read_json(P / "script.json", {}).get("script", script)
     if board_override is not None:
         from . import beats
@@ -90,8 +89,7 @@ def produce_test(cfg, sample):
     for name in ("research.json", "script.json", "idea.json"):
         shutil.copy(src / name, P / name)
     rec, sc, idea = read_json(P / "research.json", {}), read_json(P / "script.json", {}), read_json(P / "idea.json", {})
-    from . import script_check
-    probs = script_check.check(cfg, sc["script"], research.verified_claims(rec))
+    probs = script_check.check(cfg, sc["script"], research.verified_claims(rec), script_check.topic_text(idea, rec))
     if probs:
         sys.exit("sample script fails the gates: " + "; ".join(probs))
     board = read_json(src / "board.json", None)
@@ -149,7 +147,8 @@ def produce_real(cfg, args):
             if rec["verdict"] != "accepted":
                 raise StageError(rec["verdict"])
             claims = research.verified_claims(rec)
-            sc = _cached(P, "script.json", lambda: dict(zip(("script", "review"), writer.write(cfg, session, idea, claims))))
+            topic = script_check.topic_text(idea, rec)
+            sc = _cached(P, "script.json", lambda: dict(zip(("script", "review"), writer.write(cfg, session, idea, claims, topic))))
             result, timing, plan = build_video(cfg, session, idea, rec, sc["script"], P, history, seed)
             if not result["passed"]:
                 raise StageError("quality control failed: " + ", ".join(c["check"] for c in result["checks"] if not c["ok"]))

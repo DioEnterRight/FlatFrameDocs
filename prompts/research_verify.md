@@ -5,4 +5,5 @@ same topic does not.
 
 {items}
 
-Return JSON listing the ids of the passages that support their claim: {"supported": ["P1", "P7"]}
+Return JSON with a verdict for EVERY passage id above, "yes" (supports its claim) or "no":
+{"verdicts": {"P1": "yes", "P2": "no", "P3": "no"}}
