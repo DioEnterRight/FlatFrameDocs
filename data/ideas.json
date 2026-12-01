@@ -29,6 +29,246 @@
       "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
       "score": 9.23,
       "banked_at": "2026-11-27T15:44:50+00:00"
+    },
+    {
+      "title": "The Man Who Sold a Country That Never Existed",
+      "question": "How did a con artist convince hundreds to move to a fake nation?",
+      "hook": "Settlers are arriving at a country that isn't there.",
+      "hook_pattern": "strange event",
+      "payoff": "Gregor MacGregor invented the nation of 'Poyais', printed its currency, and sold land to investors for a place that was just jungle.",
+      "category": "unusual economic events",
+      "wikipedia_title": "Gregor MacGregor",
+      "search": "Gregor MacGregor Poyais scam",
+      "why_visual": "A man pointing at a golden map while settlers step off a boat into a thick, empty swamp.",
+      "visual_metaphors": [
+        "a castle made of cardboard falling over",
+        "printing money with a child's crayon"
+      ],
+      "pitched_by": "google/gemini-3-flash-preview",
+      "scores": {
+        "curiosity": 9.0,
+        "uniqueness": 8.0,
+        "hook": 9.0,
+        "suspense": 10.0,
+        "visual": 8.0,
+        "payoff": 9.0,
+        "reliability": 10.0,
+        "variety": 7.0
+      },
+      "critic_note": "Explaining the mechanics of a complex land-grant fraud within 45 seconds requires extremely dense scripting.",
+      "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
+      "score": 8.89,
+      "banked_at": "2026-12-01T13:44:43+00:00"
+    },
+    {
+      "title": "The Four Year War Between Groups of Chimps",
+      "question": "Why did a community of chimpanzees engage in a civil war?",
+      "hook": "Two tribes of chimpanzees are fighting a civil war.",
+      "hook_pattern": "strange event",
+      "payoff": "The Gombe Chimpanzee War saw a peaceful community split into two factions that systematically hunted and eliminated each other.",
+      "category": "unusual human behaviour",
+      "wikipedia_title": "Gombe Chimpanzee War",
+      "search": "Gombe Chimpanzee War Jane Goodall",
+      "why_visual": "Chimpanzees hiding in tall grass and performing coordinated 'raids' on a rival group's territory.",
+      "visual_metaphors": [
+        "a jungle map divided by a red line",
+        "chimpanzees wearing tiny invisible soldier helmets"
+      ],
+      "pitched_by": "google/gemini-3-flash-preview",
+      "scores": {
+        "curiosity": 9.0,
+        "uniqueness": 9.0,
+        "hook": 9.0,
+        "suspense": 8.0,
+        "visual": 8.0,
+        "payoff": 9.0,
+        "reliability": 10.0,
+        "variety": 6.5
+      },
+      "critic_note": "The inherent violence of the chimp war may be too graphic for certain social media platform algorithms.",
+      "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
+      "score": 8.74,
+      "banked_at": "2026-12-01T13:44:43+00:00"
+    },
+    {
+      "title": "The Most Chaotic Race in Human History",
+      "question": "Why was the 1904 Olympic marathon a complete disaster?",
+      "hook": "The marathon winner took a car to the finish.",
+      "hook_pattern": "unexpected consequence",
+      "payoff": "The race featured a winner who hitched a ride, a runner chased by wild dogs, and rat poison used as a stimulant.",
+      "category": "unusual human behaviour",
+      "wikipedia_title": "Athletics at the 1904 Summer Olympics – Men's marathon",
+      "search": "1904 Olympic marathon chaos",
+      "why_visual": "Runners in dusty 1900s gear being chased by stray dogs while someone drinks from a bottle labeled 'Rat Poison'.",
+      "visual_metaphors": [
+        "a race track that turns into a circus ring",
+        "a runner being powered by glowing green venom"
+      ],
+      "pitched_by": "google/gemini-3-flash-preview",
+      "scores": {
+        "curiosity": 8.0,
+        "uniqueness": 6.0,
+        "hook": 9.0,
+        "suspense": 9.0,
+        "visual": 9.0,
+        "payoff": 10.0,
+        "reliability": 9.0,
+        "variety": 10.0
+      },
+      "critic_note": "The topic is highly engaging but risks being perceived as unoriginal due to its popularity on trivia channels.",
+      "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
+      "score": 8.7,
+      "banked_at": "2026-12-01T13:44:43+00:00"
+    },
+    {
+      "title": "The Industrial Wave of Beer That Killed Eight People",
+      "question": "How did a brewery create a deadly tsunami of porter?",
+      "hook": "A tidal wave of beer is destroying London streets.",
+      "hook_pattern": "strange event",
+      "payoff": "A massive iron vat containing 135,000 gallons of beer ruptured, triggering a domino effect that leveled nearby buildings.",
+      "category": "strange but documented historical events",
+      "wikipedia_title": "London Beer Flood",
+      "search": "London Beer Flood 1814",
+      "why_visual": "A 15-foot high dark brown wave of foam smashing through brick walls and carrying away furniture.",
+      "visual_metaphors": [
+        "a giant beer mug exploding like a bomb",
+        "people swimming in a river of black stout"
+      ],
+      "pitched_by": "google/gemini-3-flash-preview",
+      "scores": {
+        "curiosity": 8.0,
+        "uniqueness": 8.0,
+        "hook": 9.0,
+        "suspense": 7.0,
+        "visual": 10.0,
+        "payoff": 8.0,
+        "reliability": 10.0,
+        "variety": 6.523809523809524
+      },
+      "critic_note": "Balancing the visual comedy of a beer wave with the reality of eight deaths is a difficult tonal challenge.",
+      "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
+      "score": 8.43,
+      "banked_at": "2026-12-01T13:44:43+00:00"
+    },
+    {
+      "title": "The Dead Body That Fooled the Nazi Army",
+      "question": "How did a single corpse change the course of World War II?",
+      "hook": "A dead man is carrying Britain's most secret plans.",
+      "hook_pattern": "bizarre fact",
+      "payoff": "British intelligence used a homeless man's corpse and fake ID to trick Hitler into defending the wrong island.",
+      "category": "forgotten stories that changed the world",
+      "wikipedia_title": "Operation Mincemeat",
+      "search": "Operation Mincemeat WWII",
+      "why_visual": "A body in a life jacket floating toward a beach with a briefcase handcuffed to its wrist.",
+      "visual_metaphors": [
+        "a corpse as a Trojan horse",
+        "a map of Europe being swapped by a skeleton"
+      ],
+      "pitched_by": "google/gemini-3-flash-preview",
+      "scores": {
+        "curiosity": 8.0,
+        "uniqueness": 5.0,
+        "hook": 9.0,
+        "suspense": 9.0,
+        "visual": 7.0,
+        "payoff": 9.0,
+        "reliability": 10.0,
+        "variety": 9.047619047619047
+      },
+      "critic_note": "This story is extremely well-documented but lacks surprise for anyone with a basic interest in WWII history.",
+      "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
+      "score": 8.32,
+      "banked_at": "2026-12-01T13:44:43+00:00"
+    },
+    {
+      "title": "The Silent Paper Bombs That Crossed the Pacific",
+      "question": "How did Japan attack America using only wind and paper?",
+      "hook": "Paper balloons are dropping bombs across the United States.",
+      "hook_pattern": "strange event",
+      "payoff": "Japan launched over 9,000 hydrogen balloons into the jet stream to carry firebombs 5,000 miles to the American mainland.",
+      "category": "unbelievable inventions and discoveries",
+      "wikipedia_title": "Fu-Go balloon bomb",
+      "search": "Japanese balloon bombs WWII",
+      "why_visual": "Glowing white orbs floating over American forests, dropping small metal canisters.",
+      "visual_metaphors": [
+        "a paper lantern carrying a ticking clock",
+        "the jet stream as a giant conveyor belt"
+      ],
+      "pitched_by": "google/gemini-3-flash-preview",
+      "scores": {
+        "curiosity": 7.0,
+        "uniqueness": 8.0,
+        "hook": 8.0,
+        "suspense": 8.0,
+        "visual": 9.0,
+        "payoff": 8.0,
+        "reliability": 10.0,
+        "variety": 7.0
+      },
+      "critic_note": "The slow-moving nature of balloons makes building high-stakes suspense difficult for a 45-second format.",
+      "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
+      "score": 8.21,
+      "banked_at": "2026-12-01T13:44:43+00:00"
+    },
+    {
+      "title": "The Solar Storm That Set Telegraph Machines on Fire",
+      "question": "What happens to a low-tech world during a massive solar flare?",
+      "hook": "Telegraph machines are operating without any battery power.",
+      "hook_pattern": "impossible situation",
+      "payoff": "The 1859 Carrington Event hit Earth with so much solar energy that telegraph wires sparked and set offices on fire.",
+      "category": "scientific mysteries with surprising explanations",
+      "wikipedia_title": "Carrington Event",
+      "search": "Carrington Event 1859",
+      "why_visual": "Purple and red auroras covering the sky while 19th-century telegraph machines spray sparks like fireworks.",
+      "visual_metaphors": [
+        "the sun throwing a lightning bolt at Earth",
+        "a telegraph wire turning into a glowing heater coil"
+      ],
+      "pitched_by": "google/gemini-3-flash-preview",
+      "scores": {
+        "curiosity": 7.0,
+        "uniqueness": 7.0,
+        "hook": 8.0,
+        "suspense": 7.0,
+        "visual": 9.0,
+        "payoff": 8.0,
+        "reliability": 10.0,
+        "variety": 7.0
+      },
+      "critic_note": "The story risks feeling like a standard educational science video rather than a compelling narrative.",
+      "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
+      "score": 7.97,
+      "banked_at": "2026-12-01T13:44:43+00:00"
+    },
+    {
+      "title": "The Soda Company with the Sixth Largest Navy",
+      "question": "How did a soda brand acquire 17 submarines and a cruiser?",
+      "hook": "Pepsi owns the sixth largest navy on Earth.",
+      "hook_pattern": "bizarre fact",
+      "payoff": "In 1989, the USSR paid for Pepsi with a fleet of warships because the Soviet Ruble was not tradeable internationally.",
+      "category": "weird business decisions and their consequences",
+      "wikipedia_title": "PepsiCo",
+      "search": "Pepsi Soviet Navy 1989",
+      "why_visual": "Animated soda cans standing on a carrier deck while submarines surface in a pool of cola.",
+      "visual_metaphors": [
+        "a submarine shaped like a soda bottle",
+        "a military general trading a tank for a sugar cube"
+      ],
+      "pitched_by": "google/gemini-3-flash-preview",
+      "scores": {
+        "curiosity": 8.0,
+        "uniqueness": 7.0,
+        "hook": 9.0,
+        "suspense": 6.0,
+        "visual": 9.0,
+        "payoff": 7.0,
+        "reliability": 3.0,
+        "variety": 10.0
+      },
+      "critic_note": "The 'sixth largest navy' claim is a widely debunked internet exaggeration that fails strict fact-checking.",
+      "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
+      "score": 7.09,
+      "banked_at": "2026-12-01T13:44:43+00:00"
     }
   ],
   "rejected": [

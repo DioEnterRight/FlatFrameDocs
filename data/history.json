@@ -160,6 +160,62 @@
       "yt_state": "manual_notified",
       "ig_state": "manual_notified",
       "published_at": "2026-11-30T19:00+05:30"
+    },
+    {
+      "id": "20261201-190110-the-dead-pope-put-on-trial-by-hi",
+      "tag": "doc-20261201-190110-the-dead-pope-put-on-trial-by-hi",
+      "created": "2026-12-01T19:14+05:30",
+      "status": "queued",
+      "title": "The Pope Who Sued a Corpse",
+      "question": "Why did a Pope exhume a nine-month-old corpse for a trial?",
+      "category": "historical misunderstandings",
+      "hook_pattern": "contradiction",
+      "article": "Cadaver Synod",
+      "hero": "podium",
+      "locations": [
+        "courtroom",
+        "hall",
+        "harbor",
+        "office"
+      ],
+      "qa": {
+        "passed": true,
+        "score": 10.0
+      },
+      "verified_claims": 10,
+      "models": {
+        "used": {
+          "ideator": [
+            "google/gemini-3-flash-preview"
+          ],
+          "critic": [
+            "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
+            "google/gemini-flash-lite-latest",
+            "google/gemini-3-flash-preview"
+          ],
+          "research": [
+            "google/gemini-flash-lite-latest",
+            "nvidia/poolside/laguna-xs-2.1"
+          ],
+          "writer": [
+            "google/gemini-3-flash-preview",
+            "google/gemini-flash-lite-latest"
+          ],
+          "director": [
+            "google/gemini-flash-lite-latest"
+          ]
+        },
+        "tokens": {
+          "ideator": 3662,
+          "critic": 29244,
+          "research": 5123,
+          "writer": 10297,
+          "director": 12146
+        },
+        "calls_left": 28,
+        "tokens_left": 339528
+      },
+      "words": 102
     }
   ],
   "missed_slots": [
