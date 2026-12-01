@@ -33,22 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Island That Disappeared From Every Map",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Kingdom Built Entirely Out Of Salt",
-      "why": "script failed the rules after rewrites: 80 words; needs 100-138 for 40-50 seconds; line 7 gives away the answer before the reveal"
-    },
-    {
-      "title": "The Man Who Sold The Eiffel Tower Twice",
-      "why": "script scored 5.0 (< 7.0) after rewrites"
-    },
-    {
-      "title": "The Pig That Almost Started a War",
-      "why": "script failed the rules after rewrites: line 10 gives away the answer before the reveal; line 11 has facts no cited claim supports: name 'case'"
-    },
-    {
       "title": "The Military Scheme to Guide Missiles With Pigeons",
       "why": "rejected: nothing verified for the hook"
     },
@@ -271,6 +255,22 @@
     {
       "title": "The Nuclear Bomb Accidentally Dropped on South Carolina",
       "why": "script failed the rules after rewrites: 82 words; needs 100-138 for 40-50 seconds"
+    },
+    {
+      "title": "The Drilling Mistake That Swallowed an Entire Lake",
+      "why": "script failed the rules after rewrites: 77 words; needs 100-138 for 40-50 seconds"
+    },
+    {
+      "title": "The Silent Lake Cloud That Killed a Village",
+      "why": "script scored 6.43 (< 7.0) after rewrites"
+    },
+    {
+      "title": "The Most Important Man Who Did Absolutely Nothing",
+      "why": "rejected: only 3 verified claims (need 4); nothing verified for the hook"
+    },
+    {
+      "title": "How a Con Man Sold the Eiffel Tower Twice",
+      "why": "script scored 6.43 (< 7.0) after rewrites"
     }
   ]
 }
