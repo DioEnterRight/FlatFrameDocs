@@ -135,22 +135,23 @@
     }
   },
   "2026-12": {
-    "calls": 21,
-    "prompt_tokens": 57091,
-    "completion_tokens": 13719,
+    "calls": 60,
+    "prompt_tokens": 176793,
+    "completion_tokens": 38289,
     "by_model": {
       "google/gemini-3-flash-preview": 1,
-      "google/gemini-3.1-flash-lite": 9,
-      "google/gemini-3.5-flash-lite": 5,
-      "nvidia/poolside/laguna-xs-2.1": 4,
-      "nvidia/nvidia/nemotron-3-ultra-550b-a55b": 1,
-      "google/gemini-3.1-flash-lite-preview": 1
+      "google/gemini-3.1-flash-lite": 16,
+      "google/gemini-3.5-flash-lite": 22,
+      "nvidia/poolside/laguna-xs-2.1": 10,
+      "nvidia/nvidia/nemotron-3-ultra-550b-a55b": 4,
+      "google/gemini-3.1-flash-lite-preview": 6,
+      "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": 1
     },
     "by_role": {
-      "ideator": 1,
-      "critic": 5,
-      "research": 11,
-      "writer": 4
+      "ideator": 2,
+      "critic": 19,
+      "research": 22,
+      "writer": 17
     }
   }
 }

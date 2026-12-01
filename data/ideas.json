@@ -33,18 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Great Emu War That Humans Lost",
-      "why": "script failed the rules after rewrites: 82 words; needs 100-138 for 40-50 seconds"
-    },
-    {
-      "title": "The War Fought Over A Missing Wooden Bucket",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
-      "title": "The Year Summer Never Came",
-      "why": "rejected: only 3 verified claims (need 4)"
-    },
-    {
       "title": "The Island That Disappeared From Every Map",
       "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified"
     },
@@ -271,6 +259,18 @@
     {
       "title": "The Fake Skull That Fooled Science for Forty Years",
       "why": "rejected: the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Pigeon Guided Missile System of World War Two",
+      "why": "script failed the rules after rewrites: hook is 14 words; max 9 (it must land in 2 seconds); the reveal comes too early (keep the answer for the last third)"
+    },
+    {
+      "title": "The Unsinkable Woman Who Survived Three Shipwrecks",
+      "why": "script failed the rules after rewrites: 87 words; needs 100-138 for 40-50 seconds; line 5 gives away the answer before the reveal"
+    },
+    {
+      "title": "The Nuclear Bomb Accidentally Dropped on South Carolina",
+      "why": "script failed the rules after rewrites: 82 words; needs 100-138 for 40-50 seconds"
     }
   ]
 }
