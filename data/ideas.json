@@ -211,66 +211,6 @@
       "banked_at": "2026-11-27T15:44:50+00:00"
     },
     {
-      "title": "The Man Who Sold a Country That Never Existed",
-      "question": "How did a con artist convince hundreds to move to a fake nation?",
-      "hook": "Settlers are arriving at a country that isn't there.",
-      "hook_pattern": "strange event",
-      "payoff": "Gregor MacGregor invented the nation of 'Poyais', printed its currency, and sold land to investors for a place that was just jungle.",
-      "category": "unusual economic events",
-      "wikipedia_title": "Gregor MacGregor",
-      "search": "Gregor MacGregor Poyais scam",
-      "why_visual": "A man pointing at a golden map while settlers step off a boat into a thick, empty swamp.",
-      "visual_metaphors": [
-        "a castle made of cardboard falling over",
-        "printing money with a child's crayon"
-      ],
-      "pitched_by": "google/gemini-3-flash-preview",
-      "scores": {
-        "curiosity": 9.0,
-        "uniqueness": 8.0,
-        "hook": 9.0,
-        "suspense": 10.0,
-        "visual": 8.0,
-        "payoff": 9.0,
-        "reliability": 10.0,
-        "variety": 7.0
-      },
-      "critic_note": "Explaining the mechanics of a complex land-grant fraud within 45 seconds requires extremely dense scripting.",
-      "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
-      "score": 8.89,
-      "banked_at": "2026-12-01T13:44:43+00:00"
-    },
-    {
-      "title": "The Million Balloon Launch That Caused Chaos",
-      "question": "Why did a charity event paralyze the city of Cleveland?",
-      "hook": "One point five million balloons are paralyzing Cleveland.",
-      "hook_pattern": "unexpected consequence",
-      "payoff": "The 1986 stunt backfired when a storm pushed the balloons back down, clogging the airport and stopping a Coast Guard rescue.",
-      "category": "weird business decisions and their consequences",
-      "wikipedia_title": "Balloonfest '86",
-      "search": "Cleveland Balloonfest 1986 disaster",
-      "why_visual": "The sky turns a solid, suffocating pink and red as a wall of balloons hits a rescue helicopter.",
-      "visual_metaphors": [
-        "a sky made of bubblegum",
-        "a Coast Guard boat drowning in a ball pit"
-      ],
-      "pitched_by": "google/gemini-3-flash-preview",
-      "scores": {
-        "curiosity": 8.0,
-        "uniqueness": 7.0,
-        "hook": 9.0,
-        "suspense": 8.0,
-        "visual": 10.0,
-        "payoff": 9.0,
-        "reliability": 10.0,
-        "variety": 10.0
-      },
-      "critic_note": "Visually spectacular for 2D animation and has a clear, ironic tragicomedy arc.",
-      "scored_by": "google/gemini-3-flash-preview",
-      "score": 8.85,
-      "banked_at": "2026-12-01T16:52:47+00:00"
-    },
-    {
       "title": "The Time America Nearly Nuked North Carolina",
       "question": "How close did the US come to accidentally detonating a nuclear bomb?",
       "hook": "A nuclear bomb is falling on North Carolina.",
@@ -392,14 +332,6 @@
     }
   ],
   "rejected": [
-    {
-      "title": "The Army That Fought Itself By Mistake",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
-      "title": "The War Won By A Dead General",
-      "why": "rejected: the payoff (the answer) is not verified"
-    },
     {
       "title": "The Rain That Turned The Sky Red",
       "why": "quality control failed: visual judge"
@@ -631,6 +563,14 @@
     {
       "title": "The Million Balloon Launch That Caused Chaos",
       "why": "script failed the rules after rewrites: section build needs at least 2 line(s); line 7 gives away the answer before the reveal"
+    },
+    {
+      "title": "The Man Who Sold a Country That Never Existed",
+      "why": "script failed the rules after rewrites: 86 words; needs 100-138 for 40-50 seconds"
+    },
+    {
+      "title": "The Million Balloon Launch That Caused Chaos",
+      "why": "quality control failed: visual judge"
     }
   ]
 }

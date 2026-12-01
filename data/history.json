@@ -358,16 +358,6 @@
   ],
   "rejected": [
     {
-      "title": "The Island That Disappeared From Every Map",
-      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified",
-      "at": "2026-11-29T22:37+05:30"
-    },
-    {
-      "title": "The Dancing Plague That Refused To Stop",
-      "why": "script failed the rules after rewrites: hook is 10 words; max 9 (it must land in 2 seconds); median sentence is 10 words; keep it near 6 (max 9); 1 sentence(s) longer than 16 words; the skit's punchline (last line) should be its shortest",
-      "at": "2026-11-29T22:37+05:30"
-    },
-    {
       "title": "The War That Started Over A Stray Dog",
       "why": "rejected: only 2 verified claims (need 4)",
       "at": "2026-11-29T22:37+05:30"
@@ -856,6 +846,16 @@
       "title": "The Million Balloon Launch That Caused Chaos",
       "why": "script failed the rules after rewrites: section build needs at least 2 line(s); line 7 gives away the answer before the reveal",
       "at": "2026-12-01T21:54+05:30"
+    },
+    {
+      "title": "The Man Who Sold a Country That Never Existed",
+      "why": "script failed the rules after rewrites: 86 words; needs 100-138 for 40-50 seconds",
+      "at": "2026-12-02T00:34+05:30"
+    },
+    {
+      "title": "The Million Balloon Launch That Caused Chaos",
+      "why": "quality control failed: visual judge",
+      "at": "2026-12-02T00:34+05:30"
     }
   ]
 }
