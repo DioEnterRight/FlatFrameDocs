@@ -33,18 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Military Scheme to Guide Missiles With Pigeons",
-      "why": "rejected: nothing verified for the hook"
-    },
-    {
-      "title": "The Medieval Italian War Fought Over a Bucket",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
-      "title": "The Mass Laughter Outbreak That Shut Down Schools",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
       "title": "The Deadly Volcanic Winter That Erased Summer Worldwide",
       "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified"
     },
@@ -271,6 +259,18 @@
     {
       "title": "How a Con Man Sold the Eiffel Tower Twice",
       "why": "script scored 6.43 (< 7.0) after rewrites"
+    },
+    {
+      "title": "The Most Chaotic Olympic Race in Human History",
+      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Secret Plan to Put Pigeons Inside Missiles",
+      "why": "quality control failed: visual judge"
+    },
+    {
+      "title": "The Deadly Wave of Beer That Drowned London",
+      "why": "script scored 6.71 (< 7.0) after rewrites"
     }
   ]
 }
