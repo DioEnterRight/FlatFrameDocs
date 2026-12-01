@@ -7,7 +7,7 @@ import { GRADES, H, INK, PAL, W, easeOut, hashStr, settle } from "./theme";
 import { camAt } from "./camera/camera";
 import { World, Vignette, PropView } from "./Scene";
 import { BuildView } from "./builds/Builds";
-import { FollowSign } from "./ui/Brand";
+import { FollowSign, QuestionBanner } from "./ui/Brand";
 import { BlackCard, CalendarRip, QuoteBar, StampTag, Strip, TitleCard } from "./ui/Cards";
 import { WorldMap } from "./maps/WorldMap";
 import { Pattern } from "./sets/patterns";
@@ -128,7 +128,8 @@ export const ShotView: React.FC<{ shot: Shot; f: number; cast: CastMember[]; idx
   return (
     <g>
       {body}
-      {shot.kind === "outro" && shot.outro && <FollowSign text={shot.outro.text} f={f} />}
+      {shot.kind === "outro" && shot.outro && <FollowSign text={shot.outro.text} f={f - 6} low={!!shot.outro.question} />}
+      {shot.kind === "outro" && shot.outro?.question && <QuestionBanner text={shot.outro.question} f={f} />}
       {shot.kind === "title" && shot.title && <TitleCard lines={shot.title.lines} accentWord={shot.title.accentWord} at={shot.title.at} f={f} />}
       {shot.kind !== "card" && <Overlays shot={shot} f={f} />}
     </g>

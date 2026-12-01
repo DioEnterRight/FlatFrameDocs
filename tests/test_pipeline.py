@@ -121,10 +121,32 @@ def test_research_verifies_only_with_two_independent_sites(cfg):
 
 
 def test_research_rejects_unverifiable_topic(cfg):
-    pages = {"https://a.com/1": "Nothing relevant here. " * 60}
+    cfg["research"]["min_readable_sources"] = 1
+    pages = {"https://a.com/1": "Nothing relevant here at all, just filler words. " * 60}
     claims = [{"text": "Meredith reported 986 emus killed.", "role": "payoff", "wiki_quote": "Meredith reported that 986 emus were killed during the campaign."}]
     rec = research.research(cfg, FakeSession(claims), {"title": "E", "question": "q", "wikipedia_title": "Emu War"}, web=FakeWeb(ARTICLE, pages))
     assert rec["verdict"].startswith("rejected")
+
+
+def test_unreadable_sources_drop_the_topic_before_any_model_call(cfg):
+    class NoModel(FakeSession):
+        def json(self, *a, **k):
+            raise AssertionError("no model call for a topic nobody can verify")
+    pages = {"https://a.com/1": "tiny", "https://b.com/2": "tiny"}
+    with pytest.raises(research.StageError, match="could be read"):
+        research.research(cfg, NoModel([]), {"title": "E", "question": "q", "wikipedia_title": "Emu War"}, web=FakeWeb(ARTICLE, pages))
+
+
+def test_blocked_source_is_read_from_the_archive(cfg):
+    good = "A long archived page about the emus and the soldiers. " * 60
+
+    class Web:
+        def fetch_text(self, url):
+            if url.startswith("https://web.archive.org/web/2024id_/https://blocked.com/x"):
+                return good
+            raise OSError("403 Forbidden")
+    got = sources.fetch_sources(Web(), ["https://blocked.com/x"], 5)
+    assert got[0]["ok"] and "web.archive.org" in got[0]["url"] and got[0]["site"] == "blocked.com"
 
 
 # ---------------------------------------------------------------- script gates
@@ -268,6 +290,18 @@ def test_voice_appends_spoken_outro(cfg, tmp_path, monkeypatch):
     assert seen[-1]["spoken"] == cfg["brand"]["outro_spoken"] and seen[-1]["speaker"] == "outro"
     assert t["outro"]["start"] == t["narration_end"] and t["duration"] >= t["narration_end"] + cfg["brand"]["outro_seconds"] - 0.05
     assert len(t["lines"]) == 18
+    script["comment_hook"] = "Would you have fired again?"
+    seen.clear()
+    t = voice.synthesize(cfg, script, tmp_path)
+    assert seen[-1]["spoken"] == "Would you have fired again? " + cfg["brand"]["outro_spoken"]
+    assert t["outro"]["question"] == "Would you have fired again?"
+
+
+def test_comment_hook_is_a_short_story_question():
+    from flatframe import writer
+    assert writer.comment_hook({"comment_hook": "Would you have fired again"}) == "Would you have fired again?"
+    assert writer.comment_hook({"comment_hook": "Comment below what you think?"}) == "Would you have done the same?"
+    assert writer.comment_hook({}) == "Would you have done the same?"
 
 
 def test_volume_jump_check_ignores_speech_onsets_but_catches_bursts(tmp_path):
@@ -393,6 +427,7 @@ def test_every_model_role_is_taught_from_the_skill():
 
 def test_wikipedia_plus_one_outside_site_verifies_when_enabled(cfg):
     cfg["research"]["min_verified_claims"] = 1
+    cfg["research"]["min_readable_sources"] = 1
     pages = {"https://a.com/1": "Long page. " * 150 + "By 8 November the soldiers had fired 2,500 rounds at the emus."}
     claims = [{"text": "The soldiers fired 2,500 rounds by 8 November.", "role": "payoff", "wiki_quote": "The soldiers fired 2,500 rounds by 8 November."},
               {"text": "The emus scattered into small groups whenever the guns opened fire.", "role": "hook",

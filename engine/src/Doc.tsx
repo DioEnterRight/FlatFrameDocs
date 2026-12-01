@@ -47,7 +47,7 @@ const Overlay: React.FC<{ plan: Plan }> = ({ plan }) => {
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
       <Captions plan={plan} frame={f} />
-      {plan.brand?.corner && <CornerTag text={plan.brand.corner} />}
+      {plan.brand?.corner && !plan.shots.some((s) => s.kind === "outro" && f >= s.from) && <CornerTag text={plan.brand.corner} />}
     </svg>
   );
 };

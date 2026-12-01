@@ -219,3 +219,10 @@ def test_image_content_type_is_refused_before_download(cfg):
     with pytest.raises(ValueError, match="not a text page"):
         web.fetch_text("https://x.com/page")
     assert Resp.closed
+
+
+def test_unconfirmed_accuracy_flags_do_not_cap_the_score():
+    from flatframe import writer
+    review = {"overall": 5.0, "raw_overall": 7.6, "accuracy_flags": ["maybe wrong"], "fixes": []}
+    assert writer.confirm_flags(review, [])["overall"] == 7.6                     # code found no fact problem
+    assert writer.confirm_flags(review, ["line 3 has facts no cited claim supports: number 9"])["overall"] == 5.0

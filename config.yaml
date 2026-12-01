@@ -51,12 +51,12 @@ voice:
   edge_pause: 1.0
 
 # ------------------------------------------------------------
-#  BRAND — corner tag on every frame, captions, and the last-3-seconds follow outro
+#  BRAND — corner tag on every frame, captions, and the last-4-seconds outro (comment question + follow sign)
 # ------------------------------------------------------------
 brand:
   corner_handle: "@outrichguy"          # top-right on every frame
   captions: true                        # word-by-word captions in the lower third (not on black cards / the outro)
-  outro_seconds: 3                      # added AFTER the 40-50 s story
+  outro_seconds: 4                      # added AFTER the 40-50 s story: the story's comment question + the follow sign
   outro_text: "Follow FlatFrameDocs and @outrichguy"          # on screen
   outro_spoken: "Follow Flat Frame Docs, and at out rich guy!"  # what the main character says (TTS-friendly)
 
@@ -98,6 +98,8 @@ research:
   min_sources_per_claim: 2    # sources per claim, counting Wikipedia's own sentence when the next line is true
   wikipedia_counts_as_source: true   # true: Wikipedia + 1 outside site = verified; false: 2 outside sites (stricter, fewer videos)
   max_source_fetches: 24      # cited pages read per topic (no model cost; more pages = more claims verified)
+  archive_fallback: true      # a cited page that is blocked or dead is read from the Wayback Machine copy
+  min_readable_sources: 3     # fewer readable cited pages = topic dropped BEFORE any model call (saves free quota)
   max_source_chars: 60000
   request_timeout: 20
   user_agent: "FlatFrameDocsBot/1.0 (https://github.com/DioEnterRight/FlatFrameDocs; research for fact-checked documentaries)"

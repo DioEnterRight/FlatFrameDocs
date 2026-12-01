@@ -362,7 +362,7 @@ def add_outro(cfg, plan, timing, people, story_end, total):
         "actors": [{"id": hero, "x": 0.3, "expr": "happy", "pose": "pointing", "facing": "right",
                     "talk": {"start": max(0, fr(o["start"]) - story_end), "env": o.get("env", [])}}],
         "props": [{"kind": plan["hero"]["kind"], "x": 0.18, "layer": "mid", "glow": True}],
-        "outro": {"text": o["text"]},
+        "outro": {"text": o["text"], "question": o.get("question", "")},
         "camera": {"move": "push", "timing": "settle", "framing": "wide", "focus": [0.5, 0.5], "amount": 0.06}})
 
 

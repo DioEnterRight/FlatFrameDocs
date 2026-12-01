@@ -22,6 +22,10 @@ from .common import StageError, fill, log, prompt
 ROLES = ("hook", "mystery", "background", "escalation", "payoff", "detail")
 
 
+class Unreadable(StageError):
+    """the topic's cited pages cannot be read: dropped before any model call (does not use up a research attempt)"""
+
+
 def _trim_article(text, limit=16000):
     if len(text) <= limit:
         return text
@@ -190,8 +194,12 @@ def research(cfg, session, idea, web=None):
     if page is None or len(page["text"]) < 2500:
         raise StageError(f"no substantial Wikipedia article for '{idea['title']}'")
     log(f"research: '{page['title']}' ({len(page['text']):,} chars, {len(page['links'])} cited links)")
+    # sources first: a topic whose cited pages cannot be read can never be verified - drop it before any model call
+    srcs = sources.fetch_sources(web, page["links"], int(rc["max_source_fetches"]), bool(rc.get("archive_fallback", True)))
+    readable = len([s for s in srcs if s["ok"]])
+    if readable < int(rc.get("min_readable_sources", 3)):
+        raise Unreadable(f"only {readable} cited pages of '{page['title']}' could be read (need {rc.get('min_readable_sources', 3)})")
     claims, dropped, model = extract_claims(session, idea, page)
-    srcs = sources.fetch_sources(web, page["links"], int(rc["max_source_fetches"]))
     need = int(rc["min_sources_per_claim"])
     wiki_counts = bool(rc.get("wikipedia_counts_as_source", False))
     claims = corroborate(session, claims, srcs, need, wiki_counts)

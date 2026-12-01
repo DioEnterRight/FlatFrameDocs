@@ -5,6 +5,7 @@
   Drafts rank by fewest rule problems, then critic score; if the best one does not pass the topic is rejected.
 """
 import json
+import re
 
 from . import lessons, script_check
 from .common import StageError, fill, log, prompt
@@ -100,7 +101,18 @@ def tidy(script, claims):
         for l in spare[: 2 - len(cards)]:
             l["card"] = True
     script["lines"] = lines
+    script["comment_hook"] = comment_hook(script)
     return script
+
+
+def comment_hook(script):
+    """the outro question: 3-8 words ending in '?', else a safe question about the story (never empty)"""
+    q = re.sub(r"\s+", " ", str(script.get("comment_hook") or "")).strip().strip('"')
+    if q and not q.endswith("?"):
+        q = q.rstrip(".!") + "?"
+    if 3 <= len(q.split()) <= 8 and not re.search(r"comment|let me know|subscribe|like and", q, re.I):
+        return q
+    return "Would you have done the same?"
 
 
 def _critic_shape_error(obj):
@@ -127,12 +139,22 @@ def _critique(cfg, session, script, claims, avoid):
                       _critic_shape_error, 3000, avoid)
     keys = ("hook", "suspense", "progression", "clarity", "payoff", "ending", "visual")
     scores = {k: _num(obj["scores"].get(k)) for k in keys}
-    overall = round(sum(scores.values()) / len(keys), 2)
+    raw = round(sum(scores.values()) / len(keys), 2)
     flags = _texts(obj.get("accuracy_flags"))
-    if flags:
-        overall = min(overall, 5.0)
-    return {"scores": scores, "overall": overall, "fixes": _texts(obj.get("fixes"))[:8], "accuracy_flags": flags,
-            "by": model}
+    return {"scores": scores, "overall": min(raw, 5.0) if flags else raw, "raw_overall": raw,
+            "fixes": _texts(obj.get("fixes"))[:8], "accuracy_flags": flags, "by": model}
+
+
+FACT_RULES = ("facts no cited claim", "gives away the answer", "must cite", "not verified", "title must be about")
+
+
+def confirm_flags(review, probs):
+    """A free critic often flags 'accuracy' that is not there. The fact check in code (every number, name and claim
+    against the verified sources) decides: when it finds no fact problem, the critic's flags stay as rewrite advice
+    but do not cap the score."""
+    if review["accuracy_flags"] and not any(any(k in p for k in FACT_RULES) for p in probs):
+        review = dict(review, overall=review["raw_overall"], flags_unconfirmed=True)
+    return review
 
 
 def rank_key(probs, review):
@@ -149,7 +171,7 @@ def write(cfg, session, idea, claims, topic=""):
     for rnd in range(int(w["rewrite_rounds"]) + 1):
         draft = tidy(_draft(cfg, session, idea, claims, fixes, base, surgical=surgical), claims)
         probs = script_check.check(cfg, draft, claims, topic)
-        review = _critique(cfg, session, draft, claims, avoid=(draft["written_by"],))
+        review = confirm_flags(_critique(cfg, session, draft, claims, avoid=(draft["written_by"],)), probs)
         log(f"script round {rnd + 1}{' (patch)' if surgical else ''}: {script_check.word_count(draft)} words, "
             f"critic {review['overall']} ({review['by']}), {len(probs)} rule problem(s)")
         for p in probs[:6]:

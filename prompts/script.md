@@ -31,7 +31,10 @@ VOICE (from the house style):
 - Total {words_min}-{words_max} words (40-50 seconds at a natural pace).
 - Title: 5-10 words, the concrete subject + a superlative or contradiction, no colon, no question mark, honest.
 - hero_object: ONE drawable object that stands for the whole story (it appears in every section and ends the video).
+- comment_hook: the question the main character asks viewers in the outro, AFTER the story. 4-8 words, ends with "?",
+  about THIS story, answerable in one word or one opinion (a choice, a guess, a "would you"), never a fact quiz,
+  never "comment below" / "let me know". Example: "Would you have fired the second round?"
 
 Return JSON:
-{"title": "...", "hero_object": "...",
+{"title": "...", "hero_object": "...", "comment_hook": "...",
  "lines": [{"section": "hook", "speaker": "narrator", "text": "...", "claims": ["C1"], "card": false}]}

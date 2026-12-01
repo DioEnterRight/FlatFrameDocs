@@ -98,7 +98,7 @@ export type Shot = {
   from: number;
   dur: number;
   kind: "scene" | "skit" | "card" | "title" | "insert" | "map" | "tabletop" | "triptych" | "outro";
-  outro?: { text: string };
+  outro?: { text: string; question?: string };
   set?: SetSpec;
   actors?: Actor[];
   props?: PropItem[];

@@ -136,32 +136,58 @@ def pdf_text(raw):
     return "\n".join((p.extract_text() or "") for p in reader.pages[:40])
 
 
-def fetch_sources(web, links, limit):
-    """Fetch up to `limit` usable cited pages, at most 2 per site. -> [{id, url, site, ok, text|error}]"""
-    out, per_site, seen, urls = [], {}, set(), set()
+def archive_url(url):
+    """the Wayback Machine's raw copy of a page (id_ = the original bytes, no toolbar): paywalls, 403s and dead links
+    that Wikipedia cites usually have one"""
+    return f"https://web.archive.org/web/2024id_/{original_url(url)}"
+
+
+def fetch_sources(web, links, limit, archive=True):
+    """Fetch up to `limit` usable cited pages, at most 2 per site. Every page is tried live first, then through the
+    archive copies Wikipedia lists for it, then (archive=True) through the Wayback Machine.
+    -> [{id, url, site, ok, text|error}] (one entry per page)"""
+    groups, order = {}, []
     for url in links:
+        if not usable_source(url):
+            continue
+        k = canonical(url)
+        if k not in groups:
+            groups[k] = []
+            order.append(k)
+        if url not in groups[k]:
+            groups[k].append(url)
+    out, per_site, seen = [], {}, set()
+    for k in order:
         if len([s for s in out if s["ok"]]) >= limit or len(out) >= limit * 2:
             break
-        if not usable_source(url) or canonical(url) in urls:
-            continue
-        urls.add(canonical(url))
-        site = site_of(url)
+        variants = sorted(groups[k], key=lambda u: "web.archive.org" in u)   # live first, archive copies after
+        if archive and not any("web.archive.org" in u for u in variants):
+            variants.append(archive_url(variants[0]))
+        site = site_of(variants[0])
         if per_site.get(site, 0) >= 2:
             continue
         per_site[site] = per_site.get(site, 0) + 1
         sid = f"S{len(out) + 1}"
-        try:
-            text = web.fetch_text(url)
-            if len(text) < MIN_SOURCE_CHARS:
-                raise ValueError("page has almost no text")
-            digest = hashlib.sha1(text[:5000].encode("utf-8", "replace")).hexdigest()
-            if digest in seen:
-                raise ValueError("same text as another source")
-            seen.add(digest)
-            out.append({"id": sid, "url": url, "site": site, "ok": True, "text": text})
-            log(f"source {sid}: {site} ({len(text):,} chars)")
-        except Exception as e:  # noqa: BLE001  (a dead link is normal; it is recorded, not fatal)
-            out.append({"id": sid, "url": url, "site": site, "ok": False, "error": str(e)[:160]})
+        errors, got = [], False
+        for url in variants:
+            try:
+                text = web.fetch_text(url)
+                if len(text) < MIN_SOURCE_CHARS:
+                    raise ValueError("page has almost no text")
+                digest = hashlib.sha1(text[:5000].encode("utf-8", "replace")).hexdigest()
+                if digest in seen:
+                    raise ValueError("same text as another source")
+                seen.add(digest)
+                out.append({"id": sid, "url": url, "site": site, "ok": True, "text": text})
+                log(f"source {sid}: {site} ({len(text):,} chars{', archived copy' if 'web.archive.org' in url else ''})")
+                got = True
+                break
+            except Exception as e:  # noqa: BLE001  (a dead link is normal; it is recorded, not fatal)
+                errors.append(str(e)[:160])
+                if "same text as another source" in errors[-1]:
+                    break   # the archive copy would be the same text again
+        if not got:
+            out.append({"id": sid, "url": variants[0], "site": site, "ok": False, "error": errors[0] if errors else "no variant"})
     bad = [s for s in out if not s["ok"]]
     if bad:
         why = {}

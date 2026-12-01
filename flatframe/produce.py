@@ -133,12 +133,14 @@ def produce_real(cfg, args):
         candidates = [idea]
     else:
         try:
-            candidates = ideas.shortlist(cfg, session, history)[: int(cfg["ideas"]["research_attempts"])]
+            candidates = ideas.shortlist(cfg, session, history)[: 3 * int(cfg["ideas"]["research_attempts"])]
         except llm.LLMUnavailable as e:
             print(f"::warning::Idea stage stopped: {e}")
             return 0
-    model_failures = 0
+    model_failures, full_attempts = 0, 0
     for idea in candidates:
+        if full_attempts >= int(cfg["ideas"]["research_attempts"]):
+            break
         P = OUT / (args.resume or f"{now:%Y%m%d-%H%M%S}-{slugify(idea['title'], 32)}")
         P.mkdir(parents=True, exist_ok=True)
         write_json(P / "idea.json", idea)
@@ -162,6 +164,7 @@ def produce_real(cfg, args):
             log(f"DONE: {meta['title']} ({P.name})")
             return 0
         except StageError as e:
+            full_attempts += 0 if isinstance(e, research.Unreadable) else 1   # an unreadable topic cost no model call
             log(f"topic rejected: {idea['title']}: {e}", "WARN")
             ideas.reject_banked(idea["title"], str(e))
             history.setdefault("rejected", []).append({"title": idea["title"], "why": str(e)[:300], "at": now.isoformat(timespec="minutes")})
@@ -176,6 +179,7 @@ def produce_real(cfg, args):
             log(f"free models failed on '{idea['title']}' ({str(e)[:200]}); waiting 45 s, then the next topic", "WARN")
             time.sleep(45)
         except Exception as e:  # noqa: BLE001  (a bug or bad model output on one topic: log it, try the next topic)
+            full_attempts += 1
             import traceback
             log(f"topic failed with an error: {idea['title']}: {e!r}\n{traceback.format_exc()[-1500:]}", "ERROR")
             history.setdefault("rejected", []).append({"title": idea["title"], "why": f"error: {e!r}"[:300], "at": now.isoformat(timespec="minutes")})

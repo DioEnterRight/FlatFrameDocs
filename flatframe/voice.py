@@ -284,9 +284,16 @@ def synthesize(cfg, script, project_dir, test=False):
     After the story, the main character says the follow line (config `brand`) over a 3-second outro."""
     lines = [l for l in script["lines"] if l["text"].strip()]
     brand = cfg["brand"]
-    outro_line = {"speaker": "outro", "section": "outro", "card": False, "text": brand["outro_text"], "spoken": brand["outro_spoken"]}
+    hook = script.get("comment_hook", "")
+    outro_line = {"speaker": "outro", "section": "outro", "card": False, "text": brand["outro_text"],
+                  "spoken": (hook + " " if hook else "") + brand["outro_spoken"]}
     engine, rendered = render_lines(cfg, lines + [outro_line], test)
     outro_samples, _ = rendered.pop()
+    if hook and len(outro_samples) / SR > float(brand["outro_seconds"]) + 0.8:
+        log(f"outro question + follow line is {len(outro_samples) / SR:.1f} s: only the question is spoken (the sign shows the follow)")
+        outro_line["spoken"] = hook
+        _, (outro_render,) = render_lines(cfg, [outro_line], test)
+        outro_samples = outro_render[0]
     durations = [len(s) / SR for s, _ in rendered]
     gap, total = fit_gap(cfg, lines, durations)
     lo, hi = float(cfg["video"]["min_seconds"]), float(cfg["video"]["max_seconds"])
@@ -313,7 +320,7 @@ def synthesize(cfg, script, project_dir, test=False):
     outro_len = max(float(brand["outro_seconds"]), len(outro_samples) / SR + 0.6)
     pieces += [outro_samples.astype(np.float32), np.zeros(int((outro_len - len(outro_samples) / SR) * SR), dtype=np.float32)]
     outro = {"start": narration_end, "speech_end": round(narration_end + len(outro_samples) / SR, 3),
-             "end": round(narration_end + outro_len, 3), "text": brand["outro_text"], "env": envelope(outro_samples)}
+             "end": round(narration_end + outro_len, 3), "text": brand["outro_text"], "question": hook, "env": envelope(outro_samples)}
     audio = np.concatenate(pieces)
     audio = audio / (float(np.max(np.abs(audio))) or 1.0) * 0.89
     tmp = project_dir / "voice24k.wav"
