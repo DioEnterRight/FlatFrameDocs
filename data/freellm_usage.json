@@ -135,28 +135,29 @@
     }
   },
   "2026-12": {
-    "calls": 142,
-    "prompt_tokens": 479831,
-    "completion_tokens": 107571,
+    "calls": 180,
+    "prompt_tokens": 620542,
+    "completion_tokens": 135941,
     "by_model": {
-      "google/gemini-3-flash-preview": 8,
-      "google/gemini-3.1-flash-lite": 23,
-      "google/gemini-3.5-flash-lite": 22,
-      "nvidia/poolside/laguna-xs-2.1": 18,
+      "google/gemini-3-flash-preview": 10,
+      "google/gemini-3.1-flash-lite": 24,
+      "google/gemini-3.5-flash-lite": 38,
+      "nvidia/poolside/laguna-xs-2.1": 20,
       "nvidia/nvidia/nemotron-3-ultra-550b-a55b": 5,
       "google/gemini-3.1-flash-lite-preview": 24,
       "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": 1,
       "fusion(gemini-3.1-flash-lite-preview+nvidia/nemotron-3-ultra-550b-a55b:free+Qwen3.6-27B+gemini-3-flash-preview -> google/gemini-3.1-flash-lite-preview)": 1,
       "google/gemini-robotics-er-2-preview": 8,
-      "google/gemini-flash-lite-latest": 31,
-      "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)": 1
+      "google/gemini-flash-lite-latest": 47,
+      "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)": 1,
+      "fusion(poolside/laguna-xs-2.1+gemini-robotics-er-2-preview+gemini-3.5-flash-lite -> nvidia/poolside/laguna-xs-2.1)": 1
     },
     "by_role": {
-      "ideator": 5,
-      "critic": 46,
-      "research": 46,
-      "writer": 42,
-      "director": 2,
+      "ideator": 6,
+      "critic": 59,
+      "research": 56,
+      "writer": 55,
+      "director": 3,
       "judge": 1
     }
   }

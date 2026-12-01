@@ -1,96 +1,6 @@
 {
   "bank": [
     {
-      "title": "The Oil Rig That Swallowed an Entire Lake",
-      "question": "How did a small drilling error drain an entire lake into a salt mine?",
-      "hook": "A tiny drill hole swallowed an entire lake.",
-      "hook_pattern": "unexpected consequence",
-      "payoff": "A miscalculation caused a drill to puncture a salt mine underneath, creating a whirlpool that sucked in the entire lake.",
-      "category": "engineering failures and successes",
-      "wikipedia_title": "Lake Peigneur",
-      "search": "Lake Peigneur drilling disaster",
-      "why_visual": "A giant whirlpool in a shallow lake sucking down barges and trees like a bathtub drain.",
-      "visual_metaphors": [
-        "a lake being sucked through a tiny straw",
-        "a salt shaker turning into a giant vacuum"
-      ],
-      "pitched_by": "google/gemini-3-flash-preview",
-      "scores": {
-        "curiosity": 9.0,
-        "uniqueness": 8.0,
-        "hook": 9.0,
-        "suspense": 9.0,
-        "visual": 10.0,
-        "payoff": 9.0,
-        "reliability": 10.0,
-        "variety": 10.0
-      },
-      "critic_note": "The Lake Peigneur disaster offers the strongest visual potential, though the 'oil rig' was actually a small drilling barge.",
-      "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
-      "score": 9.23,
-      "banked_at": "2026-11-27T15:44:50+00:00"
-    },
-    {
-      "title": "The Man Who Sold a Country That Never Existed",
-      "question": "How did a con artist convince hundreds to move to a fake nation?",
-      "hook": "Settlers are arriving at a country that isn't there.",
-      "hook_pattern": "strange event",
-      "payoff": "Gregor MacGregor invented the nation of 'Poyais', printed its currency, and sold land to investors for a place that was just jungle.",
-      "category": "unusual economic events",
-      "wikipedia_title": "Gregor MacGregor",
-      "search": "Gregor MacGregor Poyais scam",
-      "why_visual": "A man pointing at a golden map while settlers step off a boat into a thick, empty swamp.",
-      "visual_metaphors": [
-        "a castle made of cardboard falling over",
-        "printing money with a child's crayon"
-      ],
-      "pitched_by": "google/gemini-3-flash-preview",
-      "scores": {
-        "curiosity": 9.0,
-        "uniqueness": 8.0,
-        "hook": 9.0,
-        "suspense": 10.0,
-        "visual": 8.0,
-        "payoff": 9.0,
-        "reliability": 10.0,
-        "variety": 7.0
-      },
-      "critic_note": "Explaining the mechanics of a complex land-grant fraud within 45 seconds requires extremely dense scripting.",
-      "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
-      "score": 8.89,
-      "banked_at": "2026-12-01T13:44:43+00:00"
-    },
-    {
-      "title": "The Four Year War Between Groups of Chimps",
-      "question": "Why did a community of chimpanzees engage in a civil war?",
-      "hook": "Two tribes of chimpanzees are fighting a civil war.",
-      "hook_pattern": "strange event",
-      "payoff": "The Gombe Chimpanzee War saw a peaceful community split into two factions that systematically hunted and eliminated each other.",
-      "category": "unusual human behaviour",
-      "wikipedia_title": "Gombe Chimpanzee War",
-      "search": "Gombe Chimpanzee War Jane Goodall",
-      "why_visual": "Chimpanzees hiding in tall grass and performing coordinated 'raids' on a rival group's territory.",
-      "visual_metaphors": [
-        "a jungle map divided by a red line",
-        "chimpanzees wearing tiny invisible soldier helmets"
-      ],
-      "pitched_by": "google/gemini-3-flash-preview",
-      "scores": {
-        "curiosity": 9.0,
-        "uniqueness": 9.0,
-        "hook": 9.0,
-        "suspense": 8.0,
-        "visual": 8.0,
-        "payoff": 9.0,
-        "reliability": 10.0,
-        "variety": 6.5
-      },
-      "critic_note": "The inherent violence of the chimp war may be too graphic for certain social media platform algorithms.",
-      "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
-      "score": 8.74,
-      "banked_at": "2026-12-01T13:44:43+00:00"
-    },
-    {
       "title": "The Most Chaotic Race in Human History",
       "question": "Why was the 1904 Olympic marathon a complete disaster?",
       "hook": "The marathon winner took a car to the finish.",
@@ -269,21 +179,219 @@
       "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
       "score": 7.09,
       "banked_at": "2026-12-01T13:44:43+00:00"
+    },
+    {
+      "title": "The Oil Rig That Swallowed an Entire Lake",
+      "question": "How did a small drilling error drain an entire lake into a salt mine?",
+      "hook": "A tiny drill hole swallowed an entire lake.",
+      "hook_pattern": "unexpected consequence",
+      "payoff": "A miscalculation caused a drill to puncture a salt mine underneath, creating a whirlpool that sucked in the entire lake.",
+      "category": "engineering failures and successes",
+      "wikipedia_title": "Lake Peigneur",
+      "search": "Lake Peigneur drilling disaster",
+      "why_visual": "A giant whirlpool in a shallow lake sucking down barges and trees like a bathtub drain.",
+      "visual_metaphors": [
+        "a lake being sucked through a tiny straw",
+        "a salt shaker turning into a giant vacuum"
+      ],
+      "pitched_by": "google/gemini-3-flash-preview",
+      "scores": {
+        "curiosity": 9.0,
+        "uniqueness": 8.0,
+        "hook": 9.0,
+        "suspense": 9.0,
+        "visual": 10.0,
+        "payoff": 9.0,
+        "reliability": 10.0,
+        "variety": 8.0
+      },
+      "critic_note": "The Lake Peigneur disaster offers the strongest visual potential, though the 'oil rig' was actually a small drilling barge.",
+      "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
+      "score": 9.06,
+      "banked_at": "2026-11-27T15:44:50+00:00"
+    },
+    {
+      "title": "The Man Who Sold a Country That Never Existed",
+      "question": "How did a con artist convince hundreds to move to a fake nation?",
+      "hook": "Settlers are arriving at a country that isn't there.",
+      "hook_pattern": "strange event",
+      "payoff": "Gregor MacGregor invented the nation of 'Poyais', printed its currency, and sold land to investors for a place that was just jungle.",
+      "category": "unusual economic events",
+      "wikipedia_title": "Gregor MacGregor",
+      "search": "Gregor MacGregor Poyais scam",
+      "why_visual": "A man pointing at a golden map while settlers step off a boat into a thick, empty swamp.",
+      "visual_metaphors": [
+        "a castle made of cardboard falling over",
+        "printing money with a child's crayon"
+      ],
+      "pitched_by": "google/gemini-3-flash-preview",
+      "scores": {
+        "curiosity": 9.0,
+        "uniqueness": 8.0,
+        "hook": 9.0,
+        "suspense": 10.0,
+        "visual": 8.0,
+        "payoff": 9.0,
+        "reliability": 10.0,
+        "variety": 7.0
+      },
+      "critic_note": "Explaining the mechanics of a complex land-grant fraud within 45 seconds requires extremely dense scripting.",
+      "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
+      "score": 8.89,
+      "banked_at": "2026-12-01T13:44:43+00:00"
+    },
+    {
+      "title": "The Million Balloon Launch That Caused Chaos",
+      "question": "Why did a charity event paralyze the city of Cleveland?",
+      "hook": "One point five million balloons are paralyzing Cleveland.",
+      "hook_pattern": "unexpected consequence",
+      "payoff": "The 1986 stunt backfired when a storm pushed the balloons back down, clogging the airport and stopping a Coast Guard rescue.",
+      "category": "weird business decisions and their consequences",
+      "wikipedia_title": "Balloonfest '86",
+      "search": "Cleveland Balloonfest 1986 disaster",
+      "why_visual": "The sky turns a solid, suffocating pink and red as a wall of balloons hits a rescue helicopter.",
+      "visual_metaphors": [
+        "a sky made of bubblegum",
+        "a Coast Guard boat drowning in a ball pit"
+      ],
+      "pitched_by": "google/gemini-3-flash-preview",
+      "scores": {
+        "curiosity": 8.0,
+        "uniqueness": 7.0,
+        "hook": 9.0,
+        "suspense": 8.0,
+        "visual": 10.0,
+        "payoff": 9.0,
+        "reliability": 10.0,
+        "variety": 10.0
+      },
+      "critic_note": "Visually spectacular for 2D animation and has a clear, ironic tragicomedy arc.",
+      "scored_by": "google/gemini-3-flash-preview",
+      "score": 8.85,
+      "banked_at": "2026-12-01T16:52:47+00:00"
+    },
+    {
+      "title": "The Time America Nearly Nuked North Carolina",
+      "question": "How close did the US come to accidentally detonating a nuclear bomb?",
+      "hook": "A nuclear bomb is falling on North Carolina.",
+      "hook_pattern": "strange event",
+      "payoff": "In 1961, a B-52 broke apart, dropping two hydrogen bombs; on one bomb, five of the six safety triggers failed to prevent a blast.",
+      "category": "engineering failures and successes",
+      "wikipedia_title": "1961 Goldsboro B-52 crash",
+      "search": "Goldsboro B-52 crash nuclear bomb",
+      "why_visual": "A giant nuclear weapon stuck nose-first in a muddy farmer's field like a misplaced carrot.",
+      "visual_metaphors": [
+        "a single tiny switch holding back a giant explosion",
+        "a bomb with a 'do not touch' sign in a cornfield"
+      ],
+      "pitched_by": "google/gemini-3-flash-preview",
+      "scores": {
+        "curiosity": 9.0,
+        "uniqueness": 7.0,
+        "hook": 9.0,
+        "suspense": 9.0,
+        "visual": 9.0,
+        "payoff": 10.0,
+        "reliability": 10.0,
+        "variety": 5.0
+      },
+      "critic_note": "The 'single switch' detail provides a terrifyingly concrete payoff for the suspense.",
+      "scored_by": "google/gemini-3-flash-preview",
+      "score": 8.72,
+      "banked_at": "2026-12-01T16:52:47+00:00"
+    },
+    {
+      "title": "The New York Skyscraper That Almost Toppled",
+      "question": "How did a secret design flaw nearly knock down a skyscraper?",
+      "hook": "A giant skyscraper might fall in the wind.",
+      "hook_pattern": "contradiction",
+      "payoff": "A student discovered that the Citicorp Center's joints were bolted instead of welded, making it vulnerable to high winds until it was secretly repaired at night.",
+      "category": "engineering failures and successes",
+      "wikipedia_title": "Citicorp Center",
+      "search": "Citicorp Center engineering flaw secret repair",
+      "why_visual": "A massive building on stilts swaying dangerously like a blade of grass while people sleep inside.",
+      "visual_metaphors": [
+        "a skyscraper held together by scotch tape",
+        "a giant ghost blowing on a tower"
+      ],
+      "pitched_by": "google/gemini-3-flash-preview",
+      "scores": {
+        "curiosity": 9.0,
+        "uniqueness": 8.0,
+        "hook": 8.0,
+        "suspense": 10.0,
+        "visual": 8.0,
+        "payoff": 9.0,
+        "reliability": 10.0,
+        "variety": 4.523809523809524
+      },
+      "critic_note": "Excellent suspense potential regarding the secret midnight repairs during hurricane season.",
+      "scored_by": "google/gemini-3-flash-preview",
+      "score": 8.55,
+      "banked_at": "2026-12-01T16:52:47+00:00"
+    },
+    {
+      "title": "The Luckiest Man to Survive Two Nukes",
+      "question": "How did one man survive both atomic bombings of Japan?",
+      "hook": "He survived the atomic bomb twice.",
+      "hook_pattern": "impossible situation",
+      "payoff": "Tsutomu Yamaguchi was in Hiroshima for work during the first blast, then traveled home to Nagasaki just in time for the second explosion.",
+      "category": "unusual survival and achievement stories",
+      "wikipedia_title": "Tsutomu Yamaguchi",
+      "search": "Tsutomu Yamaguchi double hibakusha",
+      "why_visual": "A man looking at a mushroom cloud in the distance, then boarding a train to find another one waiting for him.",
+      "visual_metaphors": [
+        "a man playing dodgeball with suns",
+        "a charred umbrella protecting a man from fire"
+      ],
+      "pitched_by": "google/gemini-3-flash-preview",
+      "scores": {
+        "curiosity": 9.0,
+        "uniqueness": 5.0,
+        "hook": 9.0,
+        "suspense": 7.0,
+        "visual": 8.0,
+        "payoff": 8.0,
+        "reliability": 10.0,
+        "variety": 10.0
+      },
+      "critic_note": "Incredible story but very well-known; needs a fresh visual angle to feel new.",
+      "scored_by": "google/gemini-3-flash-preview",
+      "score": 8.29,
+      "banked_at": "2026-12-01T16:52:47+00:00"
+    },
+    {
+      "title": "The American City That Rose Six Feet High",
+      "question": "How did 19th-century engineers lift the entire city of Chicago?",
+      "hook": "Engineers are lifting the entire city of Chicago.",
+      "hook_pattern": "impossible situation",
+      "payoff": "To install a modern sewer system, thousands of jackscrews raised entire blocks of buildings while businesses stayed open inside.",
+      "category": "engineering failures and successes",
+      "wikipedia_title": "Raising of Chicago",
+      "search": "Raising of Chicago 1850s",
+      "why_visual": "We see massive brick buildings resting on thousands of tiny spinning jackscrews while people walk into the front doors.",
+      "visual_metaphors": [
+        "a building wearing high heels",
+        "a waiter balancing a tray on a rising platform"
+      ],
+      "pitched_by": "google/gemini-3-flash-preview",
+      "scores": {
+        "curiosity": 8.0,
+        "uniqueness": 7.0,
+        "hook": 8.0,
+        "suspense": 7.0,
+        "visual": 9.0,
+        "payoff": 8.0,
+        "reliability": 10.0,
+        "variety": 8.0
+      },
+      "critic_note": "Strong engineering narrative with a highly satisfying visual of a city on jackscrews.",
+      "scored_by": "google/gemini-3-flash-preview",
+      "score": 8.2,
+      "banked_at": "2026-12-01T16:52:47+00:00"
     }
   ],
   "rejected": [
-    {
-      "title": "The Deadly Volcanic Winter That Erased Summer Worldwide",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Ship Found Sailing With Nobody Aboard",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Biggest Fraud In The History Of Money",
-      "why": "rejected: only 3 verified claims (need 4)"
-    },
     {
       "title": "The Army That Fought Itself By Mistake",
       "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
@@ -511,6 +619,18 @@
     {
       "title": "The Deadly Wave of Beer That Drowned London",
       "why": "script scored 6.71 (< 7.0) after rewrites"
+    },
+    {
+      "title": "The Oil Rig That Swallowed an Entire Lake",
+      "why": "script failed the rules after rewrites: 86 words; needs 100-138 for 40-50 seconds; the ending must call back to the opening image (reuse a word from the hook or the hero object)"
+    },
+    {
+      "title": "The Man Who Sold a Country That Never Existed",
+      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Million Balloon Launch That Caused Chaos",
+      "why": "script failed the rules after rewrites: section build needs at least 2 line(s); line 7 gives away the answer before the reveal"
     }
   ]
 }
