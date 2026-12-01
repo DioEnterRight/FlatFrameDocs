@@ -165,7 +165,7 @@
       "id": "20261201-190110-the-dead-pope-put-on-trial-by-hi",
       "tag": "doc-20261201-190110-the-dead-pope-put-on-trial-by-hi",
       "created": "2026-12-01T19:14+05:30",
-      "status": "queued",
+      "status": "published",
       "title": "The Pope Who Sued a Corpse",
       "question": "Why did a Pope exhume a nine-month-old corpse for a trial?",
       "category": "historical misunderstandings",
@@ -217,8 +217,10 @@
       },
       "words": 102,
       "slot": "2026-12-01 19:30",
-      "ig_attempts": 1,
-      "yt_state": "manual_notified"
+      "ig_attempts": 2,
+      "yt_state": "manual_notified",
+      "ig_state": "manual_notified",
+      "published_at": "2026-12-01T22:03+05:30"
     }
   ],
   "missed_slots": [
