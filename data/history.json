@@ -360,31 +360,6 @@
   ],
   "rejected": [
     {
-      "title": "The War That Started Over A Stray Dog",
-      "why": "rejected: only 2 verified claims (need 4)",
-      "at": "2026-11-29T22:37+05:30"
-    },
-    {
-      "title": "The Fake Skull That Fooled Science for Forty Years",
-      "why": "rejected: the payoff (the answer) is not verified",
-      "at": "2026-11-29T22:37+05:30"
-    },
-    {
-      "title": "The Man Who Survived Two Atomic Bombs",
-      "why": "script failed the rules after rewrites: 90 words; needs 100-138 for 40-50 seconds; line 2 has facts no cited claim supports: name 'tuesdays'",
-      "at": "2026-11-29T23:31+05:30"
-    },
-    {
-      "title": "The Three Hundred Troops Who Trimmed One Tree",
-      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified",
-      "at": "2026-11-29T23:31+05:30"
-    },
-    {
-      "title": "The Giant Mechanical Claw That Stole a Submarine",
-      "why": "rejected: only 3 verified claims (need 4)",
-      "at": "2026-11-29T23:31+05:30"
-    },
-    {
       "title": "The Most Chaotic Olympic Race in History",
       "why": "script failed the rules after rewrites: 96 words; needs 100-138 for 40-50 seconds; median sentence is 10 words; keep it near 6 (max 9); mark 2-4 lines as [CARD] black text cards (has 1); line 5 gives away the answer before the reveal",
       "at": "2026-11-29T23:31+05:30"
@@ -858,6 +833,31 @@
       "title": "The Million Balloon Launch That Caused Chaos",
       "why": "quality control failed: visual judge",
       "at": "2026-12-02T00:34+05:30"
+    },
+    {
+      "title": "The Oil Rig That Swallowed an Entire Lake",
+      "why": "rejected: the payoff (the answer) is not verified",
+      "at": "2026-12-02T02:44+05:30"
+    },
+    {
+      "title": "The Radioactive Medicine That Made Jaws Fall Off",
+      "why": "no substantial Wikipedia article for 'The Radioactive Medicine That Made Jaws Fall Off'",
+      "at": "2026-12-02T02:44+05:30"
+    },
+    {
+      "title": "The Time the Government Tried to Poison Alcohol",
+      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified",
+      "at": "2026-12-02T02:44+05:30"
+    },
+    {
+      "title": "The Time America Nearly Nuked North Carolina",
+      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified",
+      "at": "2026-12-02T02:44+05:30"
+    },
+    {
+      "title": "The Blast That Flattened a Forest With No Crater",
+      "why": "script failed the rules after rewrites: 85 words; needs 100-138 for 40-50 seconds",
+      "at": "2026-12-02T02:44+05:30"
     }
   ]
 }

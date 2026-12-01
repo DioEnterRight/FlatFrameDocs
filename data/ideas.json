@@ -181,66 +181,6 @@
       "banked_at": "2026-12-01T13:44:43+00:00"
     },
     {
-      "title": "The Oil Rig That Swallowed an Entire Lake",
-      "question": "How did a small drilling error drain an entire lake into a salt mine?",
-      "hook": "A tiny drill hole swallowed an entire lake.",
-      "hook_pattern": "unexpected consequence",
-      "payoff": "A miscalculation caused a drill to puncture a salt mine underneath, creating a whirlpool that sucked in the entire lake.",
-      "category": "engineering failures and successes",
-      "wikipedia_title": "Lake Peigneur",
-      "search": "Lake Peigneur drilling disaster",
-      "why_visual": "A giant whirlpool in a shallow lake sucking down barges and trees like a bathtub drain.",
-      "visual_metaphors": [
-        "a lake being sucked through a tiny straw",
-        "a salt shaker turning into a giant vacuum"
-      ],
-      "pitched_by": "google/gemini-3-flash-preview",
-      "scores": {
-        "curiosity": 9.0,
-        "uniqueness": 8.0,
-        "hook": 9.0,
-        "suspense": 9.0,
-        "visual": 10.0,
-        "payoff": 9.0,
-        "reliability": 10.0,
-        "variety": 8.0
-      },
-      "critic_note": "The Lake Peigneur disaster offers the strongest visual potential, though the 'oil rig' was actually a small drilling barge.",
-      "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
-      "score": 9.06,
-      "banked_at": "2026-11-27T15:44:50+00:00"
-    },
-    {
-      "title": "The Time America Nearly Nuked North Carolina",
-      "question": "How close did the US come to accidentally detonating a nuclear bomb?",
-      "hook": "A nuclear bomb is falling on North Carolina.",
-      "hook_pattern": "strange event",
-      "payoff": "In 1961, a B-52 broke apart, dropping two hydrogen bombs; on one bomb, five of the six safety triggers failed to prevent a blast.",
-      "category": "engineering failures and successes",
-      "wikipedia_title": "1961 Goldsboro B-52 crash",
-      "search": "Goldsboro B-52 crash nuclear bomb",
-      "why_visual": "A giant nuclear weapon stuck nose-first in a muddy farmer's field like a misplaced carrot.",
-      "visual_metaphors": [
-        "a single tiny switch holding back a giant explosion",
-        "a bomb with a 'do not touch' sign in a cornfield"
-      ],
-      "pitched_by": "google/gemini-3-flash-preview",
-      "scores": {
-        "curiosity": 9.0,
-        "uniqueness": 7.0,
-        "hook": 9.0,
-        "suspense": 9.0,
-        "visual": 9.0,
-        "payoff": 10.0,
-        "reliability": 10.0,
-        "variety": 5.0
-      },
-      "critic_note": "The 'single switch' detail provides a terrifyingly concrete payoff for the suspense.",
-      "scored_by": "google/gemini-3-flash-preview",
-      "score": 8.72,
-      "banked_at": "2026-12-01T16:52:47+00:00"
-    },
-    {
       "title": "The New York Skyscraper That Almost Toppled",
       "question": "How did a secret design flaw nearly knock down a skyscraper?",
       "hook": "A giant skyscraper might fall in the wind.",
@@ -332,26 +272,6 @@
     }
   ],
   "rejected": [
-    {
-      "title": "The Rain That Turned The Sky Red",
-      "why": "quality control failed: visual judge"
-    },
-    {
-      "title": "The Man Who Survived an Iron Rod Through His Head",
-      "why": "rejected: the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Wealthiest Man Who Never Existed",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
-      "title": "The Mapmaker Who Invented A Fake Town",
-      "why": "rejected: the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Tank That Escaped From A Museum",
-      "why": "script scored 6.29 (< 7.0) after rewrites"
-    },
     {
       "title": "The Scientist Who Drank Bacteria To Prove A Point",
       "why": "rejected: nothing verified for the hook"
@@ -571,6 +491,26 @@
     {
       "title": "The Million Balloon Launch That Caused Chaos",
       "why": "quality control failed: visual judge"
+    },
+    {
+      "title": "The Oil Rig That Swallowed an Entire Lake",
+      "why": "rejected: the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Radioactive Medicine That Made Jaws Fall Off",
+      "why": "no substantial Wikipedia article for 'The Radioactive Medicine That Made Jaws Fall Off'"
+    },
+    {
+      "title": "The Time the Government Tried to Poison Alcohol",
+      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Time America Nearly Nuked North Carolina",
+      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Blast That Flattened a Forest With No Crater",
+      "why": "script failed the rules after rewrites: 85 words; needs 100-138 for 40-50 seconds"
     }
   ]
 }
