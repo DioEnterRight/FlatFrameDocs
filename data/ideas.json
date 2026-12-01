@@ -33,26 +33,6 @@
   ],
   "rejected": [
     {
-      "title": "The Border War Triggered by a Shot Pig",
-      "why": "script failed the rules after rewrites: line 2 has facts no cited claim supports: number 2; line 3 has facts no cited claim supports: number 2; line 5 has facts no cited claim supports: name 'garden',"
-    },
-    {
-      "title": "The Day Sweden Changed Driving Sides Overnight",
-      "why": "script failed the rules after rewrites: 83 words; needs 100-138 for 40-50 seconds"
-    },
-    {
-      "title": "The Blast That Flattened a Forest With No Crater",
-      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
-      "title": "The Massive Balloon Disaster In Cleveland Ohio",
-      "why": "rejected: only 3 verified claims (need 4); nothing verified for the hook"
-    },
-    {
-      "title": "The Only Man Who Survived Two Atomic Blasts",
-      "why": "script failed the rules after rewrites: 92 words; needs 100-138 for 40-50 seconds; the skit's punchline (last line) should be its shortest; line 1 has facts no cited claim supports: number 0"
-    },
-    {
       "title": "The Great Emu War That Humans Lost",
       "why": "script failed the rules after rewrites: 82 words; needs 100-138 for 40-50 seconds"
     },
@@ -270,6 +250,26 @@
     },
     {
       "title": "The Explosion That Flattened a City Before the Bomb",
+      "why": "rejected: the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Most Chaotic Olympic Race in History",
+      "why": "rejected: nothing verified for the hook"
+    },
+    {
+      "title": "The Soda Company with the World's Sixth Largest Navy",
+      "why": "rejected: nothing verified for the hook"
+    },
+    {
+      "title": "The Giant Wave of Beer That Drowned London",
+      "why": "script failed the rules after rewrites: 82 words; needs 100-138 for 40-50 seconds; line 12 has facts no cited claim supports: number 300000"
+    },
+    {
+      "title": "The Most Radioactive Lake on the Planet",
+      "why": "rejected: only 2 verified claims (need 4); nothing verified for the hook"
+    },
+    {
+      "title": "The Fake Skull That Fooled Science for Forty Years",
       "why": "rejected: the payoff (the answer) is not verified"
     }
   ]
