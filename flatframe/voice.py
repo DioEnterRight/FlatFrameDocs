@@ -1,5 +1,6 @@
-"""VOICE: Microsoft edge-tts (free read-aloud service, real per-word timestamps) with Kokoro (free, offline,
-Apache-2.0) as the fallback. Reused from roblox-stories-bot/pipeline/voice.py (line-by-line synthesis, sequence
+"""VOICE: Gemini Flash TTS first (your own free Google AI Studio key, the WHOLE video in ONE request, voice.gemini;
+see gemini_tts.py), then Microsoft edge-tts (free read-aloud service, real per-word timestamps), then Kokoro (free,
+offline, Apache-2.0). Whichever engine works makes the whole video: voices are never mixed. Reused from roblox-stories-bot/pipeline/voice.py (line-by-line synthesis, sequence
 alignment of word marks, whole-video fallback so the voice never changes mid-video) and extended for documentaries:
 
   * narrator + skit voices (the skill: "skit lines flatter and slower")
@@ -11,6 +12,8 @@ alignment of word marks, whole-video fallback so the voice never changes mid-vid
 
 edge-tts uses Microsoft's public read-aloud endpoint without an official licence: it can rate-limit or stop at any
 time, which is why Kokoro stays wired in (models downloaded by flatframe.fetch_models, cached by Actions).
+Gemini gives no word timestamps, so (like Kokoro) word times are spread over each line by word length. Test mode,
+a missing key, or a project that already spent its one Gemini request (duration rewrite, --resume) skip Gemini.
 Output: voice.wav (48 kHz mono) + timing.json.
 """
 import asyncio
@@ -18,6 +21,7 @@ import difflib
 import re
 import subprocess
 import time
+from datetime import datetime, timezone
 
 import numpy as np
 import soundfile as sf
@@ -198,7 +202,7 @@ def kokoro_line(k, text, spoken, vp):
 
 def available_engines(cfg, test=False):
     order = []
-    if cfg["voice"]["engine"] == "edge":
+    if cfg["voice"]["engine"] in ("gemini", "edge"):    # Gemini itself is tried before this chain (synthesize)
         order.append("edge")
     if (MODELS / "kokoro.onnx").exists():
         order.append("kokoro")
@@ -238,6 +242,63 @@ def render_lines(cfg, lines, test=False):
             errors.append(f"{engine}: {str(e)[:160]}")
             log(f"voice engine {engine} failed ({str(e)[:160]}); trying the next one", "WARN")
     raise RuntimeError("no voice engine worked: " + " | ".join(errors) + " (run python -m flatframe.fetch_models for Kokoro)")
+
+
+GEMINI_MARK = "gemini_tts.json"   # in the project folder: this video's one Gemini request is spent
+
+
+def gemini_allowed(cfg, project_dir, test=False):
+    """Gemini is used only for real runs, with a key, and at most once per video (no request otherwise)"""
+    from . import gemini_tts
+    if cfg["voice"]["engine"] != "gemini" or test:
+        return False
+    if (project_dir / GEMINI_MARK).exists():
+        log("voice: this video already used its one Gemini TTS request; using edge-tts / Kokoro")
+        return False
+    if not gemini_tts.api_key():
+        log("voice: no Google AI Studio key (FREELLMAPI_KEYS / GEMINI_API_KEY); using edge-tts / Kokoro", "WARN")
+        return False
+    return True
+
+
+def gemini_render(cfg, lines, project_dir):
+    """-> [(samples, word spans)] like render_lines, from ONE Gemini request. A line with "parts" (the outro: comment
+    question + follow line) is sent as separate lines and joined; its first part alone is kept as line["hook_samples"]
+    so a too-long outro never needs a second request."""
+    from . import gemini_tts
+    g = cfg["voice"].get("gemini") or {}
+    model, gvoice = g.get("model", "gemini-3.1-flash-tts-preview"), g.get("voice", "Puck")
+    style = g.get("style") or "Narrate like a calm, thoughtful documentary narrator."
+    req, owner = [], []
+    for i, l in enumerate(lines):
+        for part in l.get("parts") or [l.get("spoken") or speak_numbers(l["text"])]:
+            req.append(" ".join(speak_numbers(part).split()))
+            owner.append(i)
+    mark = project_dir / GEMINI_MARK
+    record = {"model": model, "voice": gvoice, "lines": len(req), "status": "requested",
+              "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    write_json(mark, record)              # written BEFORE the request: a crash still counts as the one request
+    log(f"voice: Gemini {model} {gvoice}, {len(req)} lines in one request")
+    try:
+        segs = gemini_tts.speak_script(req, gvoice, model, style, gemini_tts.api_key())
+    except Exception as e:  # noqa: BLE001
+        write_json(mark, dict(record, status="failed", error=str(e)[:300]))
+        raise
+    write_json(mark, dict(record, status="ok"))
+    per_line = [[] for _ in lines]
+    for i, seg in zip(owner, segs):
+        samples = _trim(np.asarray(seg, dtype=np.float32))
+        if len(samples) < SR * 0.2:
+            raise RuntimeError(f"Gemini line came out empty: {lines[i]['text'][:60]}")
+        per_line[i].append(samples)
+    out = []
+    for l, parts in zip(lines, per_line):
+        if len(parts) > 1:
+            l["hook_samples"] = parts[0]
+        pause = np.zeros(int(0.25 * SR), dtype=np.float32)
+        samples = np.concatenate([x for p in parts for x in (p, pause)][:-1])
+        out.append((samples, spread_words(l["text"].split(), len(samples) / SR)))
+    return out
 
 
 def plan_gaps(cfg, lines, durations, gap):
@@ -285,20 +346,41 @@ def synthesize(cfg, script, project_dir, test=False):
     lines = [l for l in script["lines"] if l["text"].strip()]
     brand = cfg["brand"]
     hook = script.get("comment_hook", "")
-    outro_line = {"speaker": "outro", "section": "outro", "card": False, "text": brand["outro_text"],
-                  "spoken": (hook + " " if hook else "") + brand["outro_spoken"]}
-    engine, rendered = render_lines(cfg, lines + [outro_line], test)
-    outro_samples, _ = rendered.pop()
-    if hook and len(outro_samples) / SR > float(brand["outro_seconds"]) + 0.8:
-        log(f"outro question + follow line is {len(outro_samples) / SR:.1f} s: only the question is spoken (the sign shows the follow)")
-        outro_line["spoken"] = hook
-        _, (outro_render,) = render_lines(cfg, [outro_line], test)
-        outro_samples = outro_render[0]
-    durations = [len(s) / SR for s, _ in rendered]
-    gap, total = fit_gap(cfg, lines, durations)
+    def new_outro():
+        o = {"speaker": "outro", "section": "outro", "card": False, "text": brand["outro_text"],
+             "spoken": (hook + " " if hook else "") + brand["outro_spoken"]}
+        if hook:
+            o["parts"] = [hook, brand["outro_spoken"]]   # Gemini: two lines of the same request
+        return o
+    outro_line, rendered = new_outro(), None
+    if gemini_allowed(cfg, project_dir, test):
+        try:
+            engine, rendered = "gemini", gemini_render(cfg, lines + [outro_line], project_dir)
+        except Exception as e:  # noqa: BLE001 (quota used up / split failed: the WHOLE video uses the next engine)
+            log(f"Gemini TTS failed ({str(e)[:300]}); using edge-tts / Kokoro for this video", "WARN")
     lo, hi = float(cfg["video"]["min_seconds"]), float(cfg["video"]["max_seconds"])
-    if not lo <= total <= hi:
-        raise DurationError(total, lo, hi)
+    while True:
+        if rendered is None:
+            outro_line = new_outro()
+            engine, rendered = render_lines(cfg, lines + [outro_line], test)
+        outro_samples, _ = rendered.pop()
+        if hook and len(outro_samples) / SR > float(brand["outro_seconds"]) + 0.8:
+            log(f"outro question + follow line is {len(outro_samples) / SR:.1f} s: only the question is spoken (the sign shows the follow)")
+            outro_line["spoken"] = hook
+            if engine == "gemini":        # the question was its own line in the one request: no second request
+                outro_samples = outro_line["hook_samples"]
+            else:
+                _, (outro_render,) = render_lines(cfg, [outro_line], test)
+                outro_samples = outro_render[0]
+        durations = [len(s) / SR for s, _ in rendered]
+        gap, total = fit_gap(cfg, lines, durations)
+        if lo <= total <= hi:
+            break
+        if engine != "gemini":
+            raise DurationError(total, lo, hi)
+        # the writer's word counts are calibrated to edge-tts: try the same script there before asking for a rewrite
+        log(f"Gemini narration fits only {total:.1f}s (outside {lo}-{hi}s); the same script with edge-tts / Kokoro", "WARN")
+        rendered = None
     gaps = plan_gaps(cfg, lines, durations, gap)
     t = 0.15
     pieces = [np.zeros(int(t * SR), dtype=np.float32)]

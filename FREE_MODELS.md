@@ -3,6 +3,7 @@
 Production never calls Claude, Anthropic, OpenAI paid APIs or any paid service. All AI work goes through
 **FreeLLMAPI**, started *inside* each Make job (`tools/start_freellmapi.sh`) from the `FREELLMAPI_KEYS` secret. It only
 holds the free-tier keys you give it and fails over between them. Same architecture as roblox-stories-bot and shorts-bot.
+The one exception is the voice: `flatframe/gemini_tts.py` calls Gemini Flash TTS directly with the `google` key from the same secret (free tier, ONE request per video; a 429 or any failure = edge-tts/Kokoro for that video).
 
 ## Roles (config.yaml `freellm.roles`)
 

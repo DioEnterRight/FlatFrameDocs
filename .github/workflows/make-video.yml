@@ -105,6 +105,8 @@ jobs:
       - name: Make the documentary
         env:
           FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+          # Gemini TTS reads its Google AI Studio key from here (one request per video); test runs get no keys
+          FREELLMAPI_KEYS: ${{ env.TEST != 'true' && secrets.FREELLMAPI_KEYS || '' }}
         run: |
           if [ "$TEST" = "true" ]; then
             python -m flatframe.produce --test

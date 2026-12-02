@@ -12,7 +12,7 @@ queued, and posted on a 3-hour India-time schedule — with a YouTube safety con
   literally). Unverifiable topics are rejected.
 - **Branded.** `@outrichguy` in the top-right corner of every frame, word-by-word captions, and a 3-second outro where
   the main character says "Follow FlatFrameDocs and @outrichguy" (config `brand`).
-- **Voices like shorts-bot.** edge-tts `en-US-AndrewNeural` at natural pace, Kokoro `am_michael` as the fallback.
+- **Voices like shorts-bot.** Gemini Flash TTS `Puck` (one request per video, your free AI Studio key), then edge-tts `en-US-AndrewNeural`, then Kokoro `am_michael`.
 - **Quality over schedule.** A topic that fails research, the script gates, the storyboard rules or video QA is dropped and
   the slot is skipped.
 
@@ -26,7 +26,7 @@ queued, and posted on a 3-hour India-time schedule — with a YouTube safety con
 | [docs/REPO_REVIEW.md](docs/REPO_REVIEW.md) | Review of the three repositories and every engineering decision |
 
 ```
-idea engine ─► research (Wikipedia → cited sources, 2+ independent sites) ─► writer ⇄ critic ─► voice (edge-tts / Kokoro)
+idea engine ─► research (Wikipedia → cited sources, 2+ independent sites) ─► writer ⇄ critic ─► voice (Gemini TTS / edge-tts / Kokoro)
    ─► director (storyboard) ─► beat compiler (skill rules) ─► 2D engine (Remotion + SVG) ─► sound design ─► QA ─► Release queue
    ─► Post: Instagram slot every 3 h  +  YouTube via yt_guard (1 per rolling 24 h by default)
 ```

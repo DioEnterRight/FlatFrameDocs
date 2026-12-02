@@ -39,7 +39,7 @@ your shell history.
 
 | Secret | What | Needed for |
 |---|---|---|
-| `FREELLMAPI_KEYS` | JSON list of your **free-tier** provider keys, same format as your other bots: `[{"platform":"google","key":"AIza..."},{"platform":"groq","key":"gsk_..."}]` (the adder builds it for you) | ideas, research, script, storyboard, judge |
+| `FREELLMAPI_KEYS` | JSON list of your **free-tier** provider keys, same format as your other bots: `[{"platform":"google","key":"AIza..."},{"platform":"groq","key":"gsk_..."}]` (the adder builds it for you) | ideas, research, script, storyboard, judge, voice (Gemini TTS uses the `google` key) |
 | `IG_USER_ID` | Instagram professional account id | Instagram |
 | `IG_PAGE_TOKEN` | long-lived Facebook Page token | Instagram |
 | `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN` | `--youtube client_secret.json` signs in once and stores all three | YouTube |

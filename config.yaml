@@ -31,10 +31,15 @@ schedule:
   late_minutes: 90            # a slot can still be posted this long after its time; older slots are skipped, never bunched
 
 # ------------------------------------------------------------
-#  VOICE — edge-tts (free Microsoft read-aloud service) first, Kokoro (offline, Apache-2.0) as the fallback.
+#  VOICE — Gemini Flash TTS (your own free Google AI Studio key, ONE request per video) first, then edge-tts (free
+#  Microsoft read-aloud service), then Kokoro (offline, Apache-2.0). One engine makes the whole video (never mixed).
 # ------------------------------------------------------------
 voice:
-  engine: edge                # edge (falls back to Kokoro by itself) | kokoro
+  engine: gemini              # gemini (falls back to edge, then Kokoro) | edge (falls back to Kokoro) | kokoro
+  gemini:                     # key: the google item in FREELLMAPI_KEYS (or GEMINI_API_KEY); free tier ~10 requests/day,
+    model: gemini-3.1-flash-tts-preview   #  shared with other repos; a 429 is never retried (edge-tts makes that video)
+    voice: Puck               # one voice for every line (narrator, skit and outro); never used in test mode
+    style: "Narrate like a calm, thoughtful documentary narrator: clear, measured and warm, with a touch of dry wit."
   narrator:
     edge_voice: en-US-AndrewNeural
     edge_rate: "+0%"          # natural pace; the duration is fixed by the script, never by speeding up

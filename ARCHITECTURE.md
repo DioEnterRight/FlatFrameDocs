@@ -9,7 +9,7 @@ Make workflow (hourly gate)                                   out/<id>/  (every 
  3 research.py    Wikipedia (discovery) → claims with exact quotes → cited pages fetched →
                   verified when 2+ independent non-Wikipedia sites carry it → conflicts flagged → accept/reject  research.json
  4 writer.py      script from verified claims only ⇄ script_check.py (deterministic) + critic, up to 2 rewrites script.json
- 5 voice.py       edge-tts (word timestamps) → Kokoro fallback; pauses fitted to 40-50 s (never sped up)   voice.wav timing.json
+ 5 voice.py       Gemini TTS (1 request) → edge-tts (word timestamps) → Kokoro; pauses fitted to 40-50 s (never sped up)   voice.wav timing.json
  6 director.py    storyboard JSON (director) → beats.py compiles + repairs against the skill rules        board.json plan.json
  7 render.py      storyboard stills → contact sheet                                                   storyboard.jpg
  8 sound.py       procedural beds + SFX from plan events, ducking, loudnorm                           mix.wav

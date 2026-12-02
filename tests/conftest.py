@@ -22,6 +22,8 @@ def tmp_data(tmp_path, monkeypatch):
     monkeypatch.setattr(common, "DATA", data)
     monkeypatch.setattr(common, "HISTORY", data / "history.json")
     monkeypatch.setattr(common, "OUT", tmp_path / "out")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)   # no test can reach Gemini TTS (or any provider)
+    monkeypatch.delenv("FREELLMAPI_KEYS", raising=False)
     return data
 
 

@@ -27,7 +27,7 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 HISTORY_VERSION = 1
 
 SECRET_ENV = ("FREELLM_API_KEY", "FREELLMAPI_KEYS", "IG_PAGE_TOKEN", "IG_USER_ID", "YT_CLIENT_SECRET",
-              "YT_REFRESH_TOKEN", "YT_CLIENT_ID", "GH_TOKEN", "GITHUB_TOKEN")
+              "YT_REFRESH_TOKEN", "YT_CLIENT_ID", "GH_TOKEN", "GITHUB_TOKEN", "GEMINI_API_KEY")
 
 
 class StageError(RuntimeError):

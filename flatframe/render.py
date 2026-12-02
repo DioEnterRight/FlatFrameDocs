@@ -11,6 +11,8 @@ def _node(args, timeout):
     env = dict(os.environ)
     env.pop("GH_TOKEN", None)          # the renderer never needs a GitHub token
     env.pop("GITHUB_TOKEN", None)
+    env.pop("FREELLMAPI_KEYS", None)   # provider keys are only for the voice stage (Gemini TTS)
+    env.pop("GEMINI_API_KEY", None)
     return run(["node", ENGINE / "scripts" / "render.mjs", *args], timeout=timeout, cwd=ENGINE, env=env)
 
 

@@ -48,7 +48,11 @@ def validate(cfg):
     _need(_num(s, "late_minutes", 5, 180, "schedule") < every, "schedule.late_minutes must be shorter than every_minutes")
 
     vo = cfg["voice"]
-    _need(vo.get("engine") in ("edge", "kokoro"), "voice.engine must be edge or kokoro")
+    _need(vo.get("engine") in ("gemini", "edge", "kokoro"), "voice.engine must be gemini, edge or kokoro")
+    if vo.get("engine") == "gemini":
+        g = vo.get("gemini") or {}
+        _need(g.get("model") and g.get("voice"), "voice.gemini.model and voice.gemini.voice are required")
+        _need(isinstance(g.get("style", ""), str), "voice.gemini.style must be one line of text")
     for k in ("edge_voice", "kokoro_voice"):
         _need(vo.get("narrator", {}).get(k), f"voice.narrator.{k} is required")
     _need(isinstance(vo.get("skit_voices"), list) and len(vo["skit_voices"]) >= 2, "voice.skit_voices needs 2 voices")
