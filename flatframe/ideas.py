@@ -162,7 +162,7 @@ def curated(cfg, p, bank):
 def bank_unused(ranked, used_title):
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     bank = read_json(BANK, {"bank": []})
-    titles = {i["title"] for i in bank["bank"]}
+    titles = {i["title"] for i in bank["bank"]} | {r["title"] for r in bank.get("rejected", [])}   # rejected stay out
     for i in ranked:
         if i["title"] != used_title and i["title"] not in titles and not i.get("rejected") and i.get("pitched_by") != "curated":
             bank["bank"].append({**i, "banked_at": i.get("banked_at", now)})

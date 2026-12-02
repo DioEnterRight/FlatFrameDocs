@@ -19,8 +19,10 @@ def test_first_time_configurable(cfg):
 
 
 def test_due_window_and_midnight(cfg):
-    now = dt.datetime(2026, 11, 27, 0, 10, tzinfo=IST)
-    slot, missed = schedule.due(cfg, set(), now)
+    assert cfg["schedule"]["late_minutes"] == 170   # GitHub fires Post every 2-2.5 h: 90 min lost slots (Dec 1 22:30)
+    slot, missed = schedule.due(cfg, set(), dt.datetime(2026, 11, 27, 0, 10, tzinfo=IST))   # 100 min late, across midnight
+    assert slot == "2026-11-26 22:30"
+    slot, missed = schedule.due(cfg, set(), dt.datetime(2026, 11, 27, 1, 25, tzinfo=IST))   # 175 min late: missed
     assert slot is None and "2026-11-26 22:30" in missed
     slot, _ = schedule.due(cfg, set(), dt.datetime(2026, 11, 26, 22, 45, tzinfo=IST))
     assert slot == "2026-11-26 22:30"
@@ -414,6 +416,42 @@ def test_models_pitch_their_own_ideas_and_curated_is_only_the_last_try(cfg, monk
     k = int(cfg["ideas"]["research_attempts"])
     assert all(i["pitched_by"] == "model-a" for i in ranked[:k - 1])
     assert ranked[k - 1]["pitched_by"] == "curated"
+
+
+def test_topic_rejected_earlier_in_a_run_is_not_banked_again_when_a_later_one_succeeds(monkeypatch, tmp_path):
+    """Dec 1: 'The Oil Rig That Swallowed an Entire Lake' was rejected, the next topic was made, and bank_unused put the
+    rejected one back in the bank, so the next two Make runs researched it again."""
+    from flatframe import ideas
+    monkeypatch.setattr(ideas, "BANK", tmp_path / "ideas.json")
+    cands = [{"title": t, "scores": {}, "pitched_by": "model-a"} for t in ("Oil Rig", "Made One", "Spare")]
+    ideas.reject_banked("Oil Rig", "rejected: the payoff (the answer) is not verified")
+    ideas.bank_unused(cands, "Made One")
+    bank = json.loads((tmp_path / "ideas.json").read_text(encoding="utf-8"))
+    assert [i["title"] for i in bank["bank"]] == ["Spare"]
+    assert [r["title"] for r in bank["rejected"]] == ["Oil Rig"]
+
+
+def test_visual_judge_is_told_the_brand_captions_are_intended(cfg, tmp_path):
+    """Nov 30-Dec 1: five rendered videos failed QA because the judge called brand.captions 'a running subtitle at
+    the bottom centre' (the skill's rule, overridden by the channel owner in PRODUCTION_GUIDE.md)."""
+    from flatframe import qa
+
+    class Vision:
+        users = []
+
+        def has(self, role):
+            return role == "judge"
+
+        def json(self, role, system, user, **k):
+            self.users.append(user)
+            return {"scores": {"text": 9, "style": 9}, "note": "ok"}, "vision-model"
+    sheet = tmp_path / "sheet.jpg"
+    sheet.write_bytes(b"")
+    for on in (True, False):
+        cfg["brand"]["captions"] = on
+        s = Vision()
+        assert qa.make_judge(s, cfg)(sheet)["score"] == 9
+        assert ("deliberate brand captions" in s.users[-1]) is on
 
 
 def test_every_model_role_is_taught_from_the_skill():

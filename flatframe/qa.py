@@ -119,14 +119,22 @@ def check(cfg, plan, timing, mix_report, final, project_dir, story_audit, judge_
     return res
 
 
-def make_judge(session):
+# brand.captions overrides the skill's "no running subtitles" (PRODUCTION_GUIDE.md); without this note the judge failed
+# every video it saw for exactly those captions
+BRAND_CAPTIONS_NOTE = ("\nNote: the word-by-word captions in the lower third (1-3 words, white, the spoken word in colour) are this "
+                       "channel's deliberate brand captions. Do not count them as a running subtitle or as text at the bottom "
+                       "centre; only check that they are readable and cover no face. All other on-screen text follows the rules above.")
+
+
+def make_judge(session, cfg=None):
     """Vision judge on the contact sheet (skill 5.6 checks: blank frames, characters cut, captions, variety...)."""
     if session is None or not session.has("judge"):
         return None
+    user = prompt("judge.md") + (BRAND_CAPTIONS_NOTE if cfg and cfg["brand"]["captions"] else "")
 
     def judge(sheet):
         try:
-            obj, model = session.json("judge", lessons.system("judge_system.md", "judge"), prompt("judge.md"), images=[sheet], max_tokens=1500)
+            obj, model = session.json("judge", lessons.system("judge_system.md", "judge"), user, images=[sheet], max_tokens=1500)
             s = obj.get("scores") or {}
             vals = [max(0.0, min(10.0, float(x))) for x in s.values() if isinstance(x, (int, float))]
             return {"score": round(sum(vals) / len(vals), 2) if vals else 0.0, "scores": s,

@@ -75,7 +75,7 @@ def build_video(cfg, session, idea, rec, script, P, history, seed, test=False, b
     render.contact_sheet(stills, P / "storyboard.jpg", cols=6, labels=[f"{m / 30:.1f}s {s['kind']}" for m, s in zip(mids, plan["shots"])])
     mix_report = sound.mix(cfg, plan, timing, P, seed)
     final = render.video(cfg, plan, P)
-    result = qa.check(cfg, plan, timing, mix_report, final, P, report["violations"], qa.make_judge(session))
+    result = qa.check(cfg, plan, timing, mix_report, final, P, report["violations"], qa.make_judge(session, cfg))
     return result, timing, plan
 
 
