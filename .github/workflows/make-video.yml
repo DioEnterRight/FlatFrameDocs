@@ -61,7 +61,9 @@ jobs:
     timeout-minutes: 150
     permissions:
       contents: write          # Releases (the queue) + saving data/; used only by the Queue and Save steps
-      actions: write           # used only by the Chain step (starts the next Make while slots still need videos)
+    outputs:
+      before: ${{ steps.before.outputs.ids }}
+      test: ${{ steps.before.outputs.test }}
     env:
       TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.test && !inputs.chain }}
       CHROME: /usr/bin/google-chrome
@@ -109,7 +111,9 @@ jobs:
 
       - name: Count the ready videos before making
         id: before
-        run: echo "ready=$(python3 -c "from flatframe.common import load_history; from flatframe.schedule import ready_videos; print(len(ready_videos(load_history())))")" >> "$GITHUB_OUTPUT"
+        run: |
+          python3 -c "import json; print('ids=' + ' '.join(v['id'] for v in json.load(open('data/history.json'))['videos'] if v.get('status') == 'queued'))" >> "$GITHUB_OUTPUT"
+          echo "test=$TEST" >> "$GITHUB_OUTPUT"
 
       - name: Make the documentary
         env:
@@ -160,17 +164,36 @@ jobs:
         run: |
           bash tools/save_state.sh "bot: data $(date -u +%F)"
 
-      # GitHub's hourly cron often fires hours late (or pauses for hours): while the next slots still need videos, a Make
-      # that just queued one starts the next itself. Stops when the buffer is full, on any failure, or when this run queued
-      # nothing (a QA reject, so it can never loop).
+  # GitHub's hourly cron often fires hours late (or pauses for hours): a Make that queued a NEW video starts the next one
+  # while slots still need videos. Its own job: actions: write never sits on the runner that ran pip / npm / TTS / Chrome.
+  # Stops when the buffer is full, on any failure, or when the run queued nothing (a QA reject), so it can never loop.
+  chain:
+    needs: make
+    if: needs.make.result == 'success' && needs.make.outputs.test != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}   # the tip now: includes the data/ this Make just saved
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install the gate's one package (no token here)
+        run: pip install -q pyyaml==6.0.4
       - name: Chain the next Make while slots still need videos
-        if: success() && env.TEST != 'true' && needs.gate.outputs.make == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ needs.make.outputs.before }}
         run: |
-          now=$(python3 -c "from flatframe.common import load_history; from flatframe.schedule import ready_videos; print(len(ready_videos(load_history())))")
-          echo "ready before: ${{ steps.before.outputs.ready }}, now: $now"
-          if [ "$now" -gt "${{ steps.before.outputs.ready }}" ] && python -m flatframe.gate make | grep -q '^make=true'; then
-            gh workflow run make-video.yml --ref "$GITHUB_REF_NAME" -f chain=true -f test=false
-            echo "Started the next Make (chain)."
+          # a NEW queued id (not a count: a Post picking a slot during the Make changes the ready count)
+          new=$(python3 -c "import json, os; b = set(os.environ['BEFORE'].split()); print(sum(v.get('status') == 'queued' and v['id'] not in b for v in json.load(open('data/history.json'))['videos']))")
+          echo "new queued videos: $new"
+          [ "$new" -gt 0 ] || exit 0
+          if python -m flatframe.gate make | grep -q '^make=true'; then
+            gh workflow run make-video.yml --ref "$GITHUB_REF_NAME" -f chain=true -f test=false || echo "::warning::could not start the next Make (the cron will)"
           fi

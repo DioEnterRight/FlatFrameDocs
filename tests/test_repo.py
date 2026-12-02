@@ -109,18 +109,21 @@ def test_token_adder_covers_every_workflow_secret():
 
 
 def test_make_chains_itself_only_while_slots_need_videos():
-    """GitHub's cron fires hours late: a real Make that queued a video starts the next one while the gate still wants
-    one. A chained run is never a test, still passes the gate, and a run that queued nothing never chains."""
+    """GitHub's cron fires hours late: a real Make that queued a NEW video starts the next one while the gate still wants
+    one. A chained run is never a test and still passes the gate. The chain is its own job, so actions: write never
+    shares a runner with third-party code."""
     wf = workflows()["make-video.yml"]
     assert wf[True]["workflow_dispatch"]["inputs"]["chain"]["default"] is False
-    assert wf["jobs"]["make"]["permissions"] == {"contents": "write", "actions": "write"}
+    assert wf["jobs"]["make"]["permissions"] == {"contents": "write"}
     gate = wf["jobs"]["gate"]
     assert "!inputs.chain" in gate["outputs"]["make"] and "inputs.chain" in [s for s in gate["steps"] if s.get("id") == "gate"][0]["if"]
     assert "!inputs.chain" in wf["jobs"]["make"]["env"]["TEST"]
-    st = wf["jobs"]["make"]["steps"]
-    names = [s.get("name", "") for s in st]
-    chain = st[names.index("Chain the next Make while slots still need videos")]
-    assert names.index("Count the ready videos before making") < names.index("Make the documentary") < names.index(chain["name"])
-    assert names.index("Save memory (history, ideas, model usage)") < names.index(chain["name"])
-    assert chain["if"].startswith("success()") and "env.TEST != 'true'" in chain["if"]
-    assert '-gt "${{ steps.before.outputs.ready }}"' in chain["run"] and "-f chain=true -f test=false" in chain["run"]
+    names = [s.get("name", "") for s in wf["jobs"]["make"]["steps"]]
+    assert names.index("Count the ready videos before making") < names.index("Make the documentary")
+    chain = wf["jobs"]["chain"]
+    assert chain["needs"] == "make" and chain["permissions"] == {"contents": "read", "actions": "write"}
+    assert "needs.make.result == 'success'" in chain["if"] and "needs.make.outputs.test != 'true'" in chain["if"]
+    assert chain["steps"][0]["with"]["persist-credentials"] is False
+    run = chain["steps"][-1]["run"]
+    assert chain["steps"][-1]["env"]["BEFORE"] == "${{ needs.make.outputs.before }}" and "not in b" in run
+    assert "-f chain=true -f test=false" in run and "::warning::" in run and "pip install" not in run

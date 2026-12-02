@@ -19,10 +19,10 @@ def test_first_time_configurable(cfg):
 
 
 def test_due_window_and_midnight(cfg):
-    assert cfg["schedule"]["late_minutes"] == 170   # GitHub fires Post every 2-2.5 h: 90 min lost slots (Dec 1 22:30)
+    assert cfg["schedule"]["late_minutes"] == 150   # GitHub fires Post every 2-2.5 h: 90 min lost slots (Dec 1 22:30)
     slot, missed = schedule.due(cfg, set(), dt.datetime(2026, 11, 27, 0, 10, tzinfo=IST))   # 100 min late, across midnight
     assert slot == "2026-11-26 22:30"
-    slot, missed = schedule.due(cfg, set(), dt.datetime(2026, 11, 27, 1, 25, tzinfo=IST))   # 175 min late: missed
+    slot, missed = schedule.due(cfg, set(), dt.datetime(2026, 11, 27, 1, 5, tzinfo=IST))    # 155 min late: missed
     assert slot is None and "2026-11-26 22:30" in missed
     slot, _ = schedule.due(cfg, set(), dt.datetime(2026, 11, 26, 22, 45, tzinfo=IST))
     assert slot == "2026-11-26 22:30"
