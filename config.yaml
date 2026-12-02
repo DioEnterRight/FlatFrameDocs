@@ -38,7 +38,7 @@ voice:
   engine: gemini              # gemini (falls back to edge, then Kokoro) | edge (falls back to Kokoro) | kokoro
   gemini:                     # key: the google item in FREELLMAPI_KEYS (or GEMINI_API_KEY); free tier ~10 requests/day,
     model: gemini-3.1-flash-tts-preview   #  shared with other repos; a 429 is never retried (edge-tts makes that video)
-    voice: Puck               # one voice for every line (narrator, skit and outro); never used in test mode
+    voice: Puck               # narrator + outro; skit A/B keep their skit_voices (edge); never used in test mode
     style: "Narrate like a calm, thoughtful documentary narrator: clear, measured and warm, with a touch of dry wit."
   narrator:
     edge_voice: en-US-AndrewNeural

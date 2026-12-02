@@ -1,6 +1,7 @@
 """VOICE: Gemini Flash TTS first (your own free Google AI Studio key, the WHOLE video in ONE request, voice.gemini;
 see gemini_tts.py), then Microsoft edge-tts (free read-aloud service, real per-word timestamps), then Kokoro (free,
-offline, Apache-2.0). Whichever engine works makes the whole video: voices are never mixed. Reused from roblox-stories-bot/pipeline/voice.py (line-by-line synthesis, sequence
+offline, Apache-2.0). Whichever engine works makes the whole narration: the narrator never changes voice. Under Gemini
+the skit lines (A / B) still come from their own edge-tts voices (Gemini allows 2 voices per request; a video needs 3). Reused from roblox-stories-bot/pipeline/voice.py (line-by-line synthesis, sequence
 alignment of word marks, whole-video fallback so the voice never changes mid-video) and extended for documentaries:
 
   * narrator + skit voices (the skill: "skit lines flatter and slower")
@@ -261,16 +262,35 @@ def gemini_allowed(cfg, project_dir, test=False):
     return True
 
 
+def _speech_rms(x):
+    v = np.asarray(x, dtype=np.float32)
+    v = v[np.abs(v) > 0.01]
+    return float(np.sqrt(np.mean(v ** 2))) if len(v) else 0.0
+
+
 def gemini_render(cfg, lines, project_dir):
     """-> [(samples, word spans)] like render_lines, from ONE Gemini request. A line with "parts" (the outro: comment
     question + follow line) is sent as separate lines and joined; its first part alone is kept as line["hook_samples"]
-    so a too-long outro never needs a second request."""
+    so a too-long outro never needs a second request.
+    Skit lines (speakers A / B) keep their own two edge-tts voices (config skit_voices): Gemini allows at most 2 voices
+    per request and a video needs 3 (narrator, A, B). They are made FIRST, so an edge failure costs no Gemini request,
+    and their loudness is matched to the Gemini narrator."""
     from . import gemini_tts
     g = cfg["voice"].get("gemini") or {}
     model, gvoice = g.get("model", "gemini-3.1-flash-tts-preview"), g.get("voice", "Puck")
     style = g.get("style") or "Narrate like a calm, thoughtful documentary narrator."
+    cast_order = [s for s in dict.fromkeys(l.get("speaker", "narrator") for l in lines) if s not in ("narrator", "outro")]
+    skit = {}
+    for i, l in enumerate(lines):
+        if l.get("speaker", "narrator") not in ("narrator", "outro"):
+            if skit:
+                time.sleep(float(cfg["voice"].get("edge_pause", 1.0)))
+            skit[i] = edge_line(l["text"], l.get("spoken") or speak_numbers(l["text"]),
+                                _voice_for(cfg, l["speaker"], cast_order), cfg["voice"])
     req, owner = [], []
     for i, l in enumerate(lines):
+        if i in skit:
+            continue
         for part in l.get("parts") or [l.get("spoken") or speak_numbers(l["text"])]:
             req.append(" ".join(speak_numbers(part).split()))
             owner.append(i)
@@ -278,7 +298,7 @@ def gemini_render(cfg, lines, project_dir):
     record = {"model": model, "voice": gvoice, "lines": len(req), "status": "requested",
               "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     write_json(mark, record)              # written BEFORE the request: a crash still counts as the one request
-    log(f"voice: Gemini {model} {gvoice}, {len(req)} lines in one request")
+    log(f"voice: Gemini {model} {gvoice}, {len(req)} lines in one request" + (f" (+{len(skit)} skit lines on edge-tts)" if skit else ""))
     try:
         segs = gemini_tts.speak_script(req, gvoice, model, style, gemini_tts.api_key())
     except Exception as e:  # noqa: BLE001
@@ -291,8 +311,16 @@ def gemini_render(cfg, lines, project_dir):
         if len(samples) < SR * 0.2:
             raise RuntimeError(f"Gemini line came out empty: {lines[i]['text'][:60]}")
         per_line[i].append(samples)
+    target = _speech_rms(np.concatenate([p for parts in per_line for p in parts]))
     out = []
-    for l, parts in zip(lines, per_line):
+    for i, (l, parts) in enumerate(zip(lines, per_line)):
+        if i in skit:
+            samples, spans = skit[i]
+            have = _speech_rms(samples)
+            if target > 0 and have > 0:
+                samples = np.clip(samples * min(4.0, target / have), -1.0, 1.0).astype(np.float32)
+            out.append((samples, spans))
+            continue
         if len(parts) > 1:
             l["hook_samples"] = parts[0]
         pause = np.zeros(int(0.25 * SR), dtype=np.float32)
