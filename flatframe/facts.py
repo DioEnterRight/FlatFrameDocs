@@ -210,7 +210,7 @@ def script_violations(line_text, backing_text, allowed_names=(), allowed_numbers
     have = numbers(backing_text) | set(allowed_numbers)
     for n in numbers(line_text):
         if n not in have and n != 1.0:   # every number except a plain "one" must be in a verified claim
-            bad.append(f"number {n:g}")
+            bad.append(f"number {n:.15g}")   # 50000000 not 5e+07: the writer must find it in its line
     allowed = {a.lower() for a in allowed_names} | {w.lower() for w in re.findall(r"[A-Za-z'-]+", backing_text)}
     stems = {a[:6] for a in allowed if len(a) >= 6}
     for n in names(line_text):

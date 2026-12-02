@@ -31,8 +31,8 @@ gitleaks on every push/PR; enable GitHub secret scanning + push protection (SETU
 Audits: `pip-audit` (hash-locked requirements) and `npm audit --omit=dev --audit-level=high` run in CI and fail the build.
 At commit time both reported **no known vulnerabilities**.
 
-**Not yet pinned:** the FreeLLMAPI digest. The build environment could not reach `ghcr.io`, and web pages gave
-conflicting version/digest listings, so no digest was written from them. Run the Pin workflow once (SETUP.md step 4).
+**FreeLLMAPI image:** pinned by digest in `freellmapi.lock` (2026-11-26, tag v0.16.46, by `tools/pin_freellmapi.sh`).
+To update, run the 'Pin FreeLLMAPI' workflow with a newer release tag and review its pull request.
 
 ## YouTube upload safety (`flatframe/yt_guard.py`)
 
