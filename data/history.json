@@ -226,7 +226,7 @@
       "id": "20261201-215447-the-four-year-war-between-groups",
       "tag": "doc-20261201-215447-the-four-year-war-between-groups",
       "created": "2026-12-01T22:22+05:30",
-      "status": "queued",
+      "status": "published",
       "title": "The Brutal Four Year War Between Chimpanzees",
       "question": "Why did a community of chimpanzees engage in a civil war?",
       "category": "unusual human behaviour",
@@ -307,7 +307,10 @@
       },
       "words": 115,
       "slot": "2026-12-02 01:30",
-      "ig_attempts": 1
+      "ig_attempts": 2,
+      "ig_state": "manual_notified",
+      "yt_state": "manual_notified",
+      "published_at": "2026-12-02T22:16+05:30"
     }
   ],
   "missed_slots": [
