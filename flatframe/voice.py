@@ -268,6 +268,30 @@ def _speech_rms(x):
     return float(np.sqrt(np.mean(v ** 2))) if len(v) else 0.0
 
 
+def _skit_lines(cfg, lines):
+    """{line index: (samples, spans)} for the skit lines (A / B) next to a Gemini narrator: their edge-tts voices, or, when
+    edge-tts is down (it fails in bursts: "No audio was received"), ALL of them on Kokoro's skit voices (a character never
+    switches engine mid-skit). Raises only when neither works."""
+    cast_order = [s for s in dict.fromkeys(l.get("speaker", "narrator") for l in lines) if s not in ("narrator", "outro")]
+    idx = [i for i, l in enumerate(lines) if l.get("speaker", "narrator") not in ("narrator", "outro")]
+    vps = {i: _voice_for(cfg, lines[i]["speaker"], cast_order) for i in idx}
+    spoken = {i: lines[i].get("spoken") or speak_numbers(lines[i]["text"]) for i in idx}
+    try:
+        out = {}
+        for n, i in enumerate(idx):
+            if n:
+                time.sleep(float(cfg["voice"].get("edge_pause", 1.0)))
+            out[i] = edge_line(lines[i]["text"], spoken[i], vps[i], dict(cfg["voice"], edge_retries=2))
+        return out
+    except Exception as e:  # noqa: BLE001
+        if not (MODELS / "kokoro.onnx").exists():
+            raise
+        log(f"skit voices: edge-tts failed ({str(e)[:120]}); the skit uses Kokoro's skit voices", "WARN")
+    from kokoro_onnx import Kokoro
+    k = Kokoro(str(MODELS / "kokoro.onnx"), str(MODELS / "voices.bin"))
+    return {i: kokoro_line(k, lines[i]["text"], spoken[i], vps[i]) for i in idx}
+
+
 def gemini_render(cfg, lines, project_dir):
     """-> [(samples, word spans)] like render_lines, from ONE Gemini request. A line with "parts" (the outro: comment
     question + follow line) is sent as separate lines and joined; its first part alone is kept as line["hook_samples"]
@@ -279,14 +303,7 @@ def gemini_render(cfg, lines, project_dir):
     g = cfg["voice"].get("gemini") or {}
     model, gvoice = g.get("model", "gemini-3.1-flash-tts-preview"), g.get("voice", "Puck")
     style = g.get("style") or "Narrate like a calm, thoughtful documentary narrator."
-    cast_order = [s for s in dict.fromkeys(l.get("speaker", "narrator") for l in lines) if s not in ("narrator", "outro")]
-    skit = {}
-    for i, l in enumerate(lines):
-        if l.get("speaker", "narrator") not in ("narrator", "outro"):
-            if skit:
-                time.sleep(float(cfg["voice"].get("edge_pause", 1.0)))
-            skit[i] = edge_line(l["text"], l.get("spoken") or speak_numbers(l["text"]),
-                                _voice_for(cfg, l["speaker"], cast_order), cfg["voice"])
+    skit = _skit_lines(cfg, lines)
     req, owner = [], []
     for i, l in enumerate(lines):
         if i in skit:

@@ -165,7 +165,9 @@ def test_skit_lines_keep_their_edge_voices_matched_to_the_gemini_narrator(cfg, t
 
 
 def test_edge_failure_on_a_skit_line_spends_no_gemini_request(cfg, tmp_path, monkeypatch, no_ffmpeg):
+    """edge-tts down and no Kokoro model: nothing can voice the skit, so the Gemini request is not spent"""
     monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setattr(voice, "MODELS", tmp_path / "no_models")
     calls = []
     monkeypatch.setattr(gemini_tts, "_request", lambda *a, **k: calls.append(1))
 
@@ -176,3 +178,32 @@ def test_edge_failure_on_a_skit_line_spends_no_gemini_request(cfg, tmp_path, mon
         "kokoro", [(np.full(int(SR * 2.2), 0.1, dtype=np.float32), [(0.0, 0.1)] * len(l["text"].split())) for l in lines]))
     t = voice.synthesize(cfg, _script(), tmp_path)
     assert t["engine"] == "kokoro" and calls == [] and not (tmp_path / voice.GEMINI_MARK).exists()
+
+
+def test_edge_down_moves_the_whole_skit_to_kokoro_and_keeps_the_gemini_narrator(cfg, tmp_path, monkeypatch, no_ffmpeg):
+    """edge-tts fails in bursts ("No audio was received", Dec 1): the skit goes to Kokoro's skit voices, all of it, and the
+    narration still comes from the one Gemini request"""
+    import sys
+    import types
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    models = tmp_path / "models"
+    models.mkdir()
+    (models / "kokoro.onnx").write_bytes(b"")
+    monkeypatch.setattr(voice, "MODELS", models)
+    monkeypatch.setitem(sys.modules, "kokoro_onnx", types.SimpleNamespace(Kokoro=lambda *a: "k"))
+    edge_calls = []
+
+    def edge_down(text, spoken, vp, vcfg):
+        edge_calls.append(vcfg["edge_retries"])
+        raise RuntimeError("No audio was received")
+    monkeypatch.setattr(voice, "edge_line", edge_down)
+    kv = []
+    monkeypatch.setattr(voice, "kokoro_line", lambda k, text, spoken, vp: kv.append(vp["kokoro_voice"]) or (_tone(2.0), [(0.0, 0.1)] * len(text.split())))
+    sent = []
+    monkeypatch.setattr(gemini_tts, "speak_script", lambda lines, *a: sent.append(lines) or [_tone(2.2) for _ in lines])
+    script = _script()
+    script["lines"][6]["speaker"] = "B"
+    t = voice.synthesize(cfg, script, tmp_path)
+    assert t["engine"] == "gemini" and len(sent) == 1 and len(sent[0]) == 17   # 16 narrator lines + the follow line
+    assert edge_calls == [2]                                                   # a short try, then the whole skit moves
+    assert kv == [v["kokoro_voice"] for v in cfg["voice"]["skit_voices"][:2]]
