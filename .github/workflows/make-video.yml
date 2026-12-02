@@ -16,6 +16,10 @@ on:
         description: "Make one video even if the queue is full (never affects posting limits)"
         type: boolean
         default: false
+      chain:
+        description: "Internal (set by a finished Make while slots still need videos): real run, the gate still decides"
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -30,7 +34,7 @@ jobs:
     permissions:
       contents: read
     outputs:
-      make: ${{ github.event_name == 'workflow_dispatch' || steps.gate.outputs.make == 'true' }}
+      make: ${{ (github.event_name == 'workflow_dispatch' && !inputs.chain) || steps.gate.outputs.make == 'true' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -40,7 +44,7 @@ jobs:
         with:
           python-version: "3.12"
       - id: gate
-        if: github.event_name != 'workflow_dispatch'
+        if: github.event_name != 'workflow_dispatch' || inputs.chain
         env:
           HAS_KEYS: ${{ secrets.FREELLMAPI_KEYS != '' }}
         run: |
@@ -57,8 +61,9 @@ jobs:
     timeout-minutes: 150
     permissions:
       contents: write          # Releases (the queue) + saving data/; used only by the Queue and Save steps
+      actions: write           # used only by the Chain step (starts the next Make while slots still need videos)
     env:
-      TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.test }}
+      TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.test && !inputs.chain }}
       CHROME: /usr/bin/google-chrome
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -101,6 +106,10 @@ jobs:
         env:
           FREELLMAPI_KEYS: ${{ secrets.FREELLMAPI_KEYS }}
         run: bash tools/start_freellmapi.sh
+
+      - name: Count the ready videos before making
+        id: before
+        run: echo "ready=$(python3 -c "from flatframe.common import load_history; from flatframe.schedule import ready_videos; print(len(ready_videos(load_history())))")" >> "$GITHUB_OUTPUT"
 
       - name: Make the documentary
         env:
@@ -150,3 +159,18 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           bash tools/save_state.sh "bot: data $(date -u +%F)"
+
+      # GitHub's hourly cron often fires hours late (or pauses for hours): while the next slots still need videos, a Make
+      # that just queued one starts the next itself. Stops when the buffer is full, on any failure, or when this run queued
+      # nothing (a QA reject, so it can never loop).
+      - name: Chain the next Make while slots still need videos
+        if: success() && env.TEST != 'true' && needs.gate.outputs.make == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          now=$(python3 -c "from flatframe.common import load_history; from flatframe.schedule import ready_videos; print(len(ready_videos(load_history())))")
+          echo "ready before: ${{ steps.before.outputs.ready }}, now: $now"
+          if [ "$now" -gt "${{ steps.before.outputs.ready }}" ] && python -m flatframe.gate make | grep -q '^make=true'; then
+            gh workflow run make-video.yml --ref "$GITHUB_REF_NAME" -f chain=true -f test=false
+            echo "Started the next Make (chain)."
+          fi
