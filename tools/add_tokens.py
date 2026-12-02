@@ -59,6 +59,50 @@ def ask_freellm_keys():
     return json.dumps(keys)
 
 
+def _graph_get(url):
+    import urllib.error
+    import urllib.request
+    try:
+        with urllib.request.urlopen(url, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:     # Meta answers 400 + a JSON error for a dead token
+        return json.load(e)
+
+
+def ig_token_problem(token, get=_graph_get):
+    """Why this IG_PAGE_TOKEN will stop working, or None. Meta's debug_token tells the token's type and expiry: the bot
+    needs a Page token that never expires (a Graph API Explorer user token dies within ~2 hours)."""
+    import urllib.parse
+    q = urllib.parse.urlencode({"input_token": token, "access_token": token})
+    try:
+        reply = get(f"https://graph.facebook.com/v26.0/debug_token?{q}")
+    except (OSError, ValueError) as e:
+        print(f"  note: could not check the token with Meta ({e}); saving it unchecked")
+        return None
+    err = reply.get("error") if isinstance(reply.get("error"), dict) else None
+    if err:
+        if err.get("code") == 190:                 # the token itself is expired or invalid
+            return f"Meta rejects it: {err.get('message', err)}"
+        print(f"  note: Meta could not inspect the token ({err.get('message', err)}); saving it unchecked")
+        return None
+    d = reply.get("data", {})
+    kind = f"{d.get('type', 'unknown')} token"
+    if not d.get("is_valid"):
+        return f"Meta says this {kind} is not valid"
+    if d.get("expires_at", 0):
+        return (f"this {kind} expires at unix time {d['expires_at']} "
+                "(a Page token made from a long-lived user token never expires)")
+    return None
+
+
+IG_TOKEN_HOWTO = """  How to get a Page token that never expires:
+    1. Graph API Explorer: your app; permissions pages_show_list, pages_read_engagement, instagram_basic,
+       instagram_content_publish, business_management; Generate Access Token.
+    2. Long-lived user token: https://graph.facebook.com/v26.0/oauth/access_token?grant_type=fb_exchange_token
+       &client_id=APP_ID&client_secret=APP_SECRET&fb_exchange_token=TOKEN_FROM_STEP_1
+    3. With that token: GET me/accounts -> your Page -> access_token (Access Token Debugger: Expires = Never)."""
+
+
 def youtube(client_secret):
     from google_auth_oauthlib.flow import InstalledAppFlow
     print("\nYouTube: a browser opens. Pick the FlatFrameDocs channel.")
@@ -95,6 +139,12 @@ def main():
     print("\nInstagram (Enter skips):")
     for n in ("IG_USER_ID", "IG_PAGE_TOKEN"):
         v = (input if n == "IG_USER_ID" else getpass.getpass)(f"  {n}: ").strip()
+        if v and n == "IG_PAGE_TOKEN":
+            problem = ig_token_problem(v)
+            if problem:
+                print(f"  IG_PAGE_TOKEN will not keep working: {problem}\n{IG_TOKEN_HOWTO}")
+                if input("  Save it anyway? [y/N] ").strip().lower() != "y":
+                    continue
         if v:
             values[n] = v
 

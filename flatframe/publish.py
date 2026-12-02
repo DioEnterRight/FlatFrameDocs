@@ -97,6 +97,10 @@ def instagram_step(cfg, history, now, force):
         v["ig_posted_at"] = now.isoformat(timespec="minutes")
         return None
     except Exception as e:  # noqa: BLE001
+        if isinstance(e, instagram.TokenError):
+            open_issue_once("⛔ Instagram token expired: replace IG_PAGE_TOKEN",
+                            "Instagram rejects the `IG_PAGE_TOKEN` secret, so no Reel can be posted until it is "
+                            f"replaced.\n\n```\n{instagram.TOKEN_FIX}\n```\n\nMeta's answer:\n```\n{str(e)[:600]}\n```")
         v["ig_attempts"] = v.get("ig_attempts", 0) + 1
         if v["ig_attempts"] >= int(p["instagram_max_attempts"]):
             instagram.notify_manual(meta, v["tag"])

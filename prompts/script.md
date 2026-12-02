@@ -28,7 +28,7 @@ VOICE (from the house style):
 - One sentence, one picture: every sentence names something that can be drawn.
 - Write numbers and years as digits exactly as in the claims (1932, 20,000, $2.3 million). Every number must come from a claim you cite.
 - Mark 2-4 lines as "card": true: the twist, the complication, the hardest line (max 9 words; they become black text cards).
-- Total {words_min}-{words_max} words (40-50 seconds at a natural pace).
+- Total {words_min}-{words_max} words (40-50 seconds at a natural pace). Count before you answer: about 17-22 lines of about 6 words; fewer than 16 lines is almost always too short.
 - Title: 5-10 words, the concrete subject + a superlative or contradiction, no colon, no question mark, honest.
 - hero_object: ONE drawable object that stands for the whole story (it appears in every section and ends the video).
 - comment_hook: the question the main character asks viewers in the outro, AFTER the story. 4-8 words, ends with "?",

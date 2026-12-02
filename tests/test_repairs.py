@@ -226,3 +226,20 @@ def test_unconfirmed_accuracy_flags_do_not_cap_the_score():
     review = {"overall": 5.0, "raw_overall": 7.6, "accuracy_flags": ["maybe wrong"], "fixes": []}
     assert writer.confirm_flags(review, [])["overall"] == 7.6                     # code found no fact problem
     assert writer.confirm_flags(review, ["line 3 has facts no cited claim supports: number 9"])["overall"] == 5.0
+
+
+def test_a_too_short_draft_is_rewritten_whole_with_a_length_target(cfg, monkeypatch):
+    calls = []
+
+    def draft(cfg, session, idea, claims, fixes=None, previous=None, avoid=(), surgical=False):
+        calls.append({"surgical": surgical, "fixes": fixes})
+        return {"n": len(calls), "lines": [], "written_by": "w"}
+    monkeypatch.setattr(writer, "_draft", draft)
+    monkeypatch.setattr(writer, "tidy", lambda s, c: s)
+    monkeypatch.setattr(script_check, "check", lambda cfg, s, c, t="": ["80 words; needs 100-138 for 40-50 seconds"])
+    monkeypatch.setattr(writer, "_critique", lambda cfg, ses, s, c, avoid: {
+        "overall": 8.0, "fixes": [], "accuracy_flags": [], "by": "c"})
+    with pytest.raises(StageError):
+        writer.write(cfg, None, IDEA, [])
+    assert calls[1]["surgical"] is False                                     # one length problem is NOT a line patch
+    assert any(f.startswith("LENGTH:") for f in calls[1]["fixes"])

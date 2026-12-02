@@ -14,6 +14,20 @@ from .common import env, log, norm_text, run
 VER = "v26.0"
 GRAPH = f"https://graph.facebook.com/{VER}"
 
+TOKEN_FIX = ("IG_PAGE_TOKEN is expired or invalid (Meta error 190). Every way of posting uses it, so nothing can be "
+             "posted until it is replaced with a NON-EXPIRING Page token:\n"
+             "  1. Graph API Explorer: pick your app, add pages_show_list, pages_read_engagement, instagram_basic,\n"
+             "     instagram_content_publish, business_management; Generate Access Token (a 1-2 h user token).\n"
+             "  2. Make it long-lived: GET https://graph.facebook.com/" + VER + "/oauth/access_token?grant_type=fb_exchange_token\n"
+             "     &client_id=APP_ID&client_secret=APP_SECRET&fb_exchange_token=SHORT_TOKEN\n"
+             "  3. With that long-lived token: GET me/accounts -> the Page linked to Instagram -> its access_token.\n"
+             "  4. Access Token Debugger (developers.facebook.com/tools/debug/accesstoken): Type = Page, Expires = Never.\n"
+             "  5. python tools/add_tokens.py (it re-checks the token) or gh secret set IG_PAGE_TOKEN.")
+
+
+class TokenError(RuntimeError):
+    """IG_PAGE_TOKEN itself is rejected (OAuthException code 190): retrying another upload way cannot help."""
+
 
 def _check(r, what):
     try:
@@ -22,6 +36,9 @@ def _check(r, what):
         data = {"raw": r.text[:500]}
     if r.status_code >= 400 or "error" in data:
         msg = str(data)
+        err = data.get("error") if isinstance(data.get("error"), dict) else {}
+        if err.get("code") == 190:
+            raise TokenError(f"Instagram {what} failed ({r.status_code}): {msg[:500]}\nHINT: {TOKEN_FIX}")
         hint = ""
         if "Cannot call API for app" in msg or "on behalf of user" in msg:
             hint = ("\nHINT: Your Meta app can't act for your account yet. Fix (one time):\n"
@@ -31,8 +48,6 @@ def _check(r, what):
                     "  3. Re-generate IG_PAGE_TOKEN (Graph API Explorer -> me/accounts) and update the secret.")
         elif "does not exist" in msg or "nonexisting field" in msg or "Unsupported" in msg:
             hint = "\nHINT: Check IG_USER_ID is your Instagram account id (from PAGE_ID?fields=instagram_business_account)."
-        elif "expired" in msg or "session has been invalidated" in msg or r.status_code == 190:
-            hint = "\nHINT: IG_PAGE_TOKEN expired. Re-make a long-lived token and update the secret."
         raise RuntimeError(f"Instagram {what} failed ({r.status_code}): {msg[:500]}{hint}")
     return data
 
@@ -195,6 +210,13 @@ def find_existing(caption):
 def publish(video_path, caption, video_url=None, ai_label=True):
     ig_id = env("IG_USER_ID", required=True)
     token = env("IG_PAGE_TOKEN", required=True)
+    # a dead token fails every way below: find out before re-encoding, pushing a media branch or uploading anywhere
+    try:
+        _check(requests.get(f"{GRAPH}/{ig_id}", params={"fields": "id", "access_token": token}, timeout=60), "token check")
+    except TokenError:
+        raise
+    except Exception as e:  # noqa: BLE001  (any other hiccup: the real attempts below decide)
+        log(f"Instagram token check inconclusive: {str(e)[:200]}", "WARN")
     try:
         ig_file = _ig_copy(video_path)
     except Exception as e:  # noqa: BLE001  (no ffmpeg etc. -> just use the original file)
@@ -221,6 +243,9 @@ def publish(video_path, caption, video_url=None, ai_label=True):
             _wait(token, c)
             cid = c
             break
+        except TokenError:
+            _delete_media_branch()
+            raise
         except Exception as e:  # noqa: BLE001
             errs.append(f"{name}: {e}")
             log(f"Instagram {name} failed: {str(e)[:400]}")

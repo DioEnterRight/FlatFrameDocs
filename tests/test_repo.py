@@ -70,7 +70,7 @@ def test_lockfiles_are_hashed_and_engine_locked():
     lock = (ROOT / "requirements.lock").read_text()
     assert "--hash=sha256:" in lock
     pkg = json.loads((ROOT / "engine" / "package.json").read_text())
-    for dep, ver in {**pkg["dependencies"], **pkg["devDependencies"]}.items():
+    for dep, ver in {**pkg["dependencies"], **pkg["devDependencies"], **pkg.get("overrides", {})}.items():
         assert re.fullmatch(r"\d+\.\d+\.\d+", ver), f"{dep} is not pinned exactly ({ver})"
     assert (ROOT / "engine" / "package-lock.json").exists()
 

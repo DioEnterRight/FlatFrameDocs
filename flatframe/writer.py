@@ -162,6 +162,17 @@ def rank_key(probs, review):
     return (-len(probs), review["overall"])
 
 
+def length_fix(w, script):
+    """None, or the concrete instruction for a script under words_min: how many words and lines to add"""
+    n, lo = script_check.word_count(script), int(w["words_min"])
+    if n >= lo:
+        return None
+    need = lo - n + 6                 # land inside the range, not on its edge
+    return (f"LENGTH: the script is {n} words; it needs {lo}-{w['words_max']}. Write the FULL script again with about "
+            f"{need} more words = about {-(-need // 6)} more short lines (about 6 words each), spread over suspense, build "
+            "and escalation, using only the claims given. Keep the hook, the reveal and every fact.")
+
+
 def write(cfg, session, idea, claims, topic=""):
     """-> (script, review) or raises StageError. Every rewrite starts from the best draft so far (a worse rewrite never
     replaces it); a draft with 1-2 rule problems and a good critic score is patched line by line, not rewritten."""
@@ -184,9 +195,11 @@ def write(cfg, session, idea, claims, topic=""):
         _, base, b_review, b_probs = best
         if not b_probs and b_review["overall"] >= float(w["good_enough"]):
             break
-        surgical = (0 < len(b_probs) <= 2 and not b_review["accuracy_flags"]
+        # too short (script_check's "N words; needs" rule) = a full rewrite with more lines; a line patch can't add 20+ words
+        short = length_fix(w, base) if any("words; needs" in p for p in b_probs) else None
+        surgical = (not short and 0 < len(b_probs) <= 2 and not b_review["accuracy_flags"]
                     and b_review["overall"] >= float(cfg["quality"]["min_script_score"]))
-        fixes = list(b_probs) if surgical else (b_probs + b_review["fixes"] +
+        fixes = list(b_probs) if surgical else (b_probs + b_review["fixes"] + ([short] if short else []) +
                                                 [f"ACCURACY: {a}" for a in b_review["accuracy_flags"]])
     _, draft, review, probs = best
     review["rule_problems"] = probs
