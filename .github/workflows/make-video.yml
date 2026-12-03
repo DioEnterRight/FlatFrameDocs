@@ -197,3 +197,5 @@ jobs:
           if python -m flatframe.gate make | grep -q '^make=true'; then
             gh workflow run make-video.yml --ref "$GITHUB_REF_NAME" -f chain=true -f test=false || echo "::warning::could not start the next Make (the cron will)"
           fi
+          # a slot may have come due while this video rendered and the cron is late: let Post check (it posts only if due)
+          gh workflow run post-video.yml --ref "$GITHUB_REF_NAME" -f scheduled=true || echo "::warning::could not start Post"

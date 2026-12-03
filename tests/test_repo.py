@@ -127,3 +127,17 @@ def test_make_chains_itself_only_while_slots_need_videos():
     run = chain["steps"][-1]["run"]
     assert chain["steps"][-1]["env"]["BEFORE"] == "${{ needs.make.outputs.before }}" and "not in b" in run
     assert "-f chain=true -f test=false" in run and "::warning::" in run and "pip install" not in run
+
+
+def test_post_has_a_timer_like_dispatch_and_make_nudges_it():
+    """`scheduled=true` = behave like the cron (post only if flatframe.gate says due, no --now): Claude covers a stalled
+    GitHub timer with it, and a Make that queued a NEW video nudges it. The plain button still posts now."""
+    wf = workflows()["post-video.yml"]
+    assert wf[True]["workflow_dispatch"]["inputs"]["scheduled"]["default"] is False
+    steps = wf["jobs"]["post"]["steps"]
+    gate = [s for s in steps if s.get("id") == "gate"][0]["run"]
+    assert 'inputs.scheduled }}" != "true"' in gate and "python -m flatframe.gate post" in gate
+    post = [s for s in steps if s.get("name", "").startswith("Post")][0]["run"]
+    assert "!inputs.scheduled && '--now'" in post
+    run = workflows()["make-video.yml"]["jobs"]["chain"]["steps"][-1]["run"]
+    assert "gh workflow run post-video.yml" in run and "-f scheduled=true" in run
