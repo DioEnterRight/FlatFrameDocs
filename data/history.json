@@ -311,6 +311,62 @@
       "ig_state": "manual_notified",
       "yt_state": "manual_notified",
       "published_at": "2026-12-02T22:16+05:30"
+    },
+    {
+      "id": "20261203-165540-the-new-york-skyscraper-that-alm",
+      "tag": "doc-20261203-165540-the-new-york-skyscraper-that-alm",
+      "created": "2026-12-03T17:17+05:30",
+      "status": "queued",
+      "title": "The Secret Flaw That Nearly Destroyed A Skyscraper",
+      "question": "How did a secret design flaw nearly knock down a skyscraper?",
+      "category": "engineering failures and successes",
+      "hook_pattern": "contradiction",
+      "article": "Citicorp Center engineering crisis",
+      "hero": "tower",
+      "locations": [
+        "bank",
+        "office",
+        "street",
+        "workshop"
+      ],
+      "qa": {
+        "passed": true,
+        "score": 8.91
+      },
+      "verified_claims": 11,
+      "models": {
+        "used": {
+          "ideator": [
+            "google/gemini-3.6-flash"
+          ],
+          "critic": [
+            "google/gemini-3.6-flash",
+            "google/gemini-3.6-flash",
+            "fusion(gemini-robotics-er-2-preview+gemini-3.5-flash-lite+gemini-flash-lite-latest -> google/gemini-3.5-flash-lite)"
+          ],
+          "research": [
+            "google/gemini-3.6-flash",
+            "nvidia/z-ai/glm-5.3-flash"
+          ],
+          "writer": [
+            "google/gemini-3.6-flash",
+            "google/gemini-3.5-flash"
+          ],
+          "judge": [
+            "google/gemini-3.1-flash-lite-preview"
+          ]
+        },
+        "tokens": {
+          "ideator": 3759,
+          "critic": 24717,
+          "research": 6346,
+          "writer": 10638,
+          "judge": 2442
+        },
+        "calls_left": 32,
+        "tokens_left": 352098
+      },
+      "words": 109
     }
   ],
   "missed_slots": [

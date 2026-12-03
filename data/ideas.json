@@ -181,36 +181,6 @@
       "banked_at": "2026-12-01T13:44:43+00:00"
     },
     {
-      "title": "The New York Skyscraper That Almost Toppled",
-      "question": "How did a secret design flaw nearly knock down a skyscraper?",
-      "hook": "A giant skyscraper might fall in the wind.",
-      "hook_pattern": "contradiction",
-      "payoff": "A student discovered that the Citicorp Center's joints were bolted instead of welded, making it vulnerable to high winds until it was secretly repaired at night.",
-      "category": "engineering failures and successes",
-      "wikipedia_title": "Citicorp Center",
-      "search": "Citicorp Center engineering flaw secret repair",
-      "why_visual": "A massive building on stilts swaying dangerously like a blade of grass while people sleep inside.",
-      "visual_metaphors": [
-        "a skyscraper held together by scotch tape",
-        "a giant ghost blowing on a tower"
-      ],
-      "pitched_by": "google/gemini-3-flash-preview",
-      "scores": {
-        "curiosity": 9.0,
-        "uniqueness": 8.0,
-        "hook": 8.0,
-        "suspense": 10.0,
-        "visual": 8.0,
-        "payoff": 9.0,
-        "reliability": 10.0,
-        "variety": 4.523809523809524
-      },
-      "critic_note": "Excellent suspense potential regarding the secret midnight repairs during hurricane season.",
-      "scored_by": "google/gemini-3-flash-preview",
-      "score": 8.55,
-      "banked_at": "2026-12-01T16:52:47+00:00"
-    },
-    {
       "title": "The Luckiest Man to Survive Two Nukes",
       "question": "How did one man survive both atomic bombings of Japan?",
       "hook": "He survived the atomic bomb twice.",
@@ -269,6 +239,96 @@
       "scored_by": "google/gemini-3-flash-preview",
       "score": 8.2,
       "banked_at": "2026-12-01T16:52:47+00:00"
+    },
+    {
+      "title": "The Cleveland Fundraiser That Accidentally Paralyzed an Entire City",
+      "question": "How did a stunt involving balloons paralyze a major metropolitan city?",
+      "hook": "A million colorful balloons paralyze a city and airport.",
+      "hook_pattern": "unexpected consequence",
+      "payoff": "A sudden cold front pushed 1.5 million released balloons downward, shutting down runways, roads, and Coast Guard search operations.",
+      "category": "weird business decisions and their consequences",
+      "wikipedia_title": "Balloonfest '86",
+      "search": "Balloonfest 86",
+      "why_visual": "A towering wall of vibrant latex balloons swallowing high-rise buildings and hovering over Coast Guard search boats.",
+      "visual_metaphors": [
+        "a giant monster made of balloons eating an airplane",
+        "clouds wearing party hats"
+      ],
+      "pitched_by": "google/gemini-3.6-flash",
+      "scores": {
+        "curiosity": 8.0,
+        "uniqueness": 6.0,
+        "hook": 8.0,
+        "suspense": 8.0,
+        "visual": 9.0,
+        "payoff": 8.0,
+        "reliability": 9.0,
+        "variety": 10.0
+      },
+      "critic_note": "Escalates brilliantly from a bright charity spectacle to a severe municipal disaster with strong visual beats.",
+      "scored_by": "google/gemini-3.6-flash",
+      "score": 8.19,
+      "banked_at": "2026-12-03T11:47:19+00:00"
+    },
+    {
+      "title": "The Island Lighthouse Where Three Keepers Vanished Without Trace",
+      "question": "What happened to the three lighthouse keepers of Flannan Isles?",
+      "hook": "Three lighthouse keepers vanish leaving a half-eaten meal behind.",
+      "hook_pattern": "strange event",
+      "payoff": "An unexpected freak storm wave struck an unsecured cliff platform, sweeping all three men into the ocean simultaneously.",
+      "category": "events that seemed impossible but have a factual explanation",
+      "wikipedia_title": "Flannan Isles Lighthouse",
+      "search": "Flannan Isles Lighthouse disappearances",
+      "why_visual": "An empty dining table with warm food inside a stormy lighthouse on a jagged island cliff.",
+      "visual_metaphors": [
+        "a massive watery hand reaching onto a cliff",
+        "an empty chair ticking next to a grandfather clock"
+      ],
+      "pitched_by": "google/gemini-3.6-flash",
+      "scores": {
+        "curiosity": 8.0,
+        "uniqueness": 6.0,
+        "hook": 8.0,
+        "suspense": 8.0,
+        "visual": 8.0,
+        "payoff": 7.0,
+        "reliability": 7.0,
+        "variety": 7.0
+      },
+      "critic_note": "The 'half-eaten meal' detail is a disproven myth from early urban legends that undermines factual accuracy.",
+      "scored_by": "google/gemini-3.6-flash",
+      "score": 7.37,
+      "banked_at": "2026-12-03T11:47:19+00:00"
+    },
+    {
+      "title": "The Uncontrollable Laughter Outbreak That Closed Dozens of Schools",
+      "question": "How did a contagious wave of laughter spread through entire villages?",
+      "hook": "A sudden laughing outbreak forces ninety schools to close.",
+      "hook_pattern": "unexpected consequence",
+      "payoff": "Mass psychogenic illness triggered by school-related stress spread through social networks, causing symptoms that lasted for weeks.",
+      "category": "scientific mysteries with surprising explanations",
+      "wikipedia_title": "Tanganyika laughter epidemic",
+      "search": "Tanganyika laughter epidemic",
+      "why_visual": "Schoolchildren giggling uncontrollably as the laughing epidemic spreads visually like a green cloud across neighboring villages.",
+      "visual_metaphors": [
+        "giggling speech bubbles lifting pupils off the ground",
+        "a wooden school chalkboard cracking into a giant smile"
+      ],
+      "pitched_by": "google/gemini-3.6-flash",
+      "scores": {
+        "curiosity": 7.0,
+        "uniqueness": 6.0,
+        "hook": 7.0,
+        "suspense": 6.0,
+        "visual": 7.0,
+        "payoff": 6.0,
+        "reliability": 8.0,
+        "variety": 9.523809523809524
+      },
+      "critic_note": "Resolving the mystery as mass psychogenic illness feels somewhat abstract and visually underwhelming at the end.",
+      "scored_by": "google/gemini-3.6-flash",
+      "score": 7.0,
+      "banked_at": "2026-12-03T11:47:19+00:00"
     }
   ],
   "rejected": [
