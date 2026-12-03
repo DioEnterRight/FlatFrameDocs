@@ -31,36 +31,6 @@
       "banked_at": "2026-12-01T13:44:43+00:00"
     },
     {
-      "title": "The Dead Body That Fooled the Nazi Army",
-      "question": "How did a single corpse change the course of World War II?",
-      "hook": "A dead man is carrying Britain's most secret plans.",
-      "hook_pattern": "bizarre fact",
-      "payoff": "British intelligence used a homeless man's corpse and fake ID to trick Hitler into defending the wrong island.",
-      "category": "forgotten stories that changed the world",
-      "wikipedia_title": "Operation Mincemeat",
-      "search": "Operation Mincemeat WWII",
-      "why_visual": "A body in a life jacket floating toward a beach with a briefcase handcuffed to its wrist.",
-      "visual_metaphors": [
-        "a corpse as a Trojan horse",
-        "a map of Europe being swapped by a skeleton"
-      ],
-      "pitched_by": "google/gemini-3-flash-preview",
-      "scores": {
-        "curiosity": 8.0,
-        "uniqueness": 5.0,
-        "hook": 9.0,
-        "suspense": 9.0,
-        "visual": 7.0,
-        "payoff": 9.0,
-        "reliability": 10.0,
-        "variety": 9.047619047619047
-      },
-      "critic_note": "This story is extremely well-documented but lacks surprise for anyone with a basic interest in WWII history.",
-      "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
-      "score": 8.32,
-      "banked_at": "2026-12-01T13:44:43+00:00"
-    },
-    {
       "title": "The Silent Paper Bombs That Crossed the Pacific",
       "question": "How did Japan attack America using only wind and paper?",
       "hook": "Paper balloons are dropping bombs across the United States.",
@@ -149,36 +119,6 @@
       "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
       "score": 7.09,
       "banked_at": "2026-12-01T13:44:43+00:00"
-    },
-    {
-      "title": "The Luckiest Man to Survive Two Nukes",
-      "question": "How did one man survive both atomic bombings of Japan?",
-      "hook": "He survived the atomic bomb twice.",
-      "hook_pattern": "impossible situation",
-      "payoff": "Tsutomu Yamaguchi was in Hiroshima for work during the first blast, then traveled home to Nagasaki just in time for the second explosion.",
-      "category": "unusual survival and achievement stories",
-      "wikipedia_title": "Tsutomu Yamaguchi",
-      "search": "Tsutomu Yamaguchi double hibakusha",
-      "why_visual": "A man looking at a mushroom cloud in the distance, then boarding a train to find another one waiting for him.",
-      "visual_metaphors": [
-        "a man playing dodgeball with suns",
-        "a charred umbrella protecting a man from fire"
-      ],
-      "pitched_by": "google/gemini-3-flash-preview",
-      "scores": {
-        "curiosity": 9.0,
-        "uniqueness": 5.0,
-        "hook": 9.0,
-        "suspense": 7.0,
-        "visual": 8.0,
-        "payoff": 8.0,
-        "reliability": 10.0,
-        "variety": 10.0
-      },
-      "critic_note": "Incredible story but very well-known; needs a fresh visual angle to feel new.",
-      "scored_by": "google/gemini-3-flash-preview",
-      "score": 8.29,
-      "banked_at": "2026-12-01T16:52:47+00:00"
     },
     {
       "title": "The American City That Rose Six Feet High",
@@ -302,22 +242,6 @@
     }
   ],
   "rejected": [
-    {
-      "title": "The Trial of a Dead Pope's Corpse",
-      "why": "rejected: the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The World War Two Missiles Guided by Pigeons",
-      "why": "script scored 6.0 (< 7.0) after rewrites"
-    },
-    {
-      "title": "The Trial of a Dead Pope's Corpse",
-      "why": "rejected: only 3 verified claims (need 4); nothing verified for the hook"
-    },
-    {
-      "title": "The World War Two Missiles Guided by Pigeons",
-      "why": "script failed the rules after rewrites: the skit's punchline (last line) should be its shortest"
-    },
     {
       "title": "The World's Largest Hedge Built to Collect Taxes",
       "why": "rejected: only 3 verified claims (need 4)"
@@ -541,6 +465,22 @@
     {
       "title": "The Year Summer Never Came",
       "why": "script failed the rules after rewrites: line 5 has facts no cited claim supports: number 34; line 16 has facts no cited claim supports: number 33"
+    },
+    {
+      "title": "The Most Chaotic Olympic Race in Human History",
+      "why": "rejected: nothing verified for the hook"
+    },
+    {
+      "title": "The Dead Body That Fooled the Nazi Army",
+      "why": "script scored 0.0 (< 7.0) after rewrites"
+    },
+    {
+      "title": "The Luckiest Man to Survive Two Nukes",
+      "why": "script failed the rules after rewrites: line 1 has facts no cited claim supports: number 2; line 13 has facts no cited claim supports: number 2"
+    },
+    {
+      "title": "The Glowing Paint That Poisoned Its Painters",
+      "why": "rejected: nothing verified for the hook"
     }
   ]
 }
