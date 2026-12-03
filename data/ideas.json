@@ -121,71 +121,67 @@
       "banked_at": "2026-12-03T11:47:19+00:00"
     },
     {
-      "title": "The Pigeon Pilots That Guided American Missiles",
-      "question": "How did live birds control the flight of high-tech bombs?",
-      "hook": "Pigeons are steering these high tech missiles.",
-      "hook_pattern": "impossible situation",
-      "payoff": "B.F. Skinner developed a system where pigeons inside a missile pecked at a screen to keep the weapon on target.",
-      "category": "unbelievable inventions and discoveries",
-      "wikipedia_title": "Project Pigeon",
-      "search": "BF Skinner Project Pigeon",
-      "why_visual": "Three pigeons wearing tiny pilot helmets inside the nose cone of a metal rocket.",
+      "title": "How a Single Error Deleted the Internet",
+      "question": "What happens when a routing mistake goes global?",
+      "hook": "A tiny mistake breaks the entire internet.",
+      "hook_pattern": "unexpected consequence",
+      "payoff": "BGP routing errors can cause massive outages, where large chunks of the web become unreachable due to incorrect path instructions.",
+      "category": "hidden systems behind everyday objects",
+      "wikipedia_title": "Border Gateway Protocol",
+      "search": "BGP routing error outage",
+      "why_visual": "A digital map of the world where glowing lines suddenly snap and go dark.",
       "visual_metaphors": [
-        "a birdhouse with wings",
-        "a pigeon playing a high-stakes video game"
+        "data packets hitting a brick wall",
+        "the internet as a collapsing web of light"
       ],
-      "pitched_by": "google/gemini-3-flash-preview",
+      "pitched_by": "google/gemma-4-26b-a4b-it",
+      "scores": {
+        "curiosity": 7.0,
+        "uniqueness": 6.0,
+        "hook": 8.0,
+        "suspense": 7.0,
+        "visual": 8.0,
+        "payoff": 7.0,
+        "reliability": 8.0,
+        "variety": 8.947368421052632
+      },
+      "critic_note": "BGP hijacks are real, visual, and explainable in 45 seconds; risk is technical jargon alienating viewers if not simplified ruthlessly.",
+      "scored_by": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "score": 7.44,
+      "banked_at": "2026-12-03T22:45:44+00:00"
+    },
+    {
+      "title": "The War That Lasted 335 Years Without Fighting",
+      "question": "Why was there a three-century war with zero casualties?",
+      "hook": "A war rages for three hundred years without fighting.",
+      "hook_pattern": "contradiction",
+      "payoff": "The Three Hundred and Thirty Five Years' War was a state of war between the Netherlands and the Isles of Scilly that was simply forgotten.",
+      "category": "historical misunderstandings",
+      "wikipedia_title": "Three Hundred and Thirty Five Years' War",
+      "search": "Three Hundred and Thirty Five Years' War",
+      "why_visual": "Old soldiers sitting around a table for centuries while dust piles up on their muskets.",
+      "visual_metaphors": [
+        "a war drum gathering thick cobwebs",
+        "a peace treaty being used as a coaster"
+      ],
+      "pitched_by": "google/gemma-4-26b-a4b-it",
       "scores": {
         "curiosity": 8.0,
         "uniqueness": 7.0,
         "hook": 8.0,
-        "suspense": 7.0,
-        "visual": 9.0,
+        "suspense": 6.0,
+        "visual": 8.0,
         "payoff": 7.0,
-        "reliability": 9.0,
-        "variety": 10.0
+        "reliability": 8.0,
+        "variety": 4.375
       },
-      "critic_note": "The system was cancelled and never used in combat, so the payoff must handle the deflating ending or it feels like a cheat.",
-      "scored_by": "nvidia/z-ai/glm-5.3-flash",
-      "score": 8.06,
-      "banked_at": "2026-12-03T21:10:07+00:00"
-    },
-    {
-      "title": "The Air Force Operation To Parachute Cats",
-      "question": "Why did the British military drop 14,000 cats into Borneo?",
-      "hook": "The Air Force is dropping cats by parachute.",
-      "hook_pattern": "bizarre fact",
-      "payoff": "After pesticide use killed the local cat population, rats overran villages, forcing the RAF to parachute cats in to fix the ecosystem.",
-      "category": "events that seemed impossible",
-      "wikipedia_title": "Operation Cat Drop",
-      "search": "Operation Cat Drop Borneo",
-      "why_visual": "Crates opening in mid-air to reveal thousands of cats drifting down to a jungle on tiny parachutes.",
-      "visual_metaphors": [
-        "a rain of fur and claws",
-        "a feline paratrooper squad"
-      ],
-      "pitched_by": "google/gemini-3-flash-preview",
-      "scores": {
-        "curiosity": 8.0,
-        "uniqueness": 8.0,
-        "hook": 9.0,
-        "suspense": 7.0,
-        "visual": 10.0,
-        "payoff": 7.0,
-        "reliability": 5.0,
-        "variety": 10.0
-      },
-      "critic_note": "The 14,000-cat figure is widely disputed; Operation Cat Drop happened but its details and numbers vary sharply between sources.",
-      "scored_by": "nvidia/z-ai/glm-5.3-flash",
-      "score": 7.76,
-      "banked_at": "2026-12-03T21:10:07+00:00"
+      "critic_note": "The bureaucratic absurdity is a strong visual metaphor; risk is the payoff feels like a paperwork joke rather than a story.",
+      "scored_by": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+      "score": 7.22,
+      "banked_at": "2026-12-03T22:45:44+00:00"
     }
   ],
   "rejected": [
-    {
-      "title": "The Unsinkable Ship That Sank Twice",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified"
-    },
     {
       "title": "The Soda Company That Changed Its Recipe and Panicked",
       "why": "script scored 5.0 (< 7.0) after rewrites"
@@ -421,6 +417,10 @@
     {
       "title": "The Massive Living Wall That Divided India",
       "why": "script failed the rules after rewrites: line 5 gives away the answer before the reveal; line 1 has facts no cited claim supports: number 1200"
+    },
+    {
+      "title": "The Pigeon Pilots That Guided American Missiles",
+      "why": "script failed the rules after rewrites: line 10 gives away the answer before the reveal; line 12 gives away the answer before the reveal; line 13 gives away the answer before the reveal; line 5 has fa"
     }
   ]
 }

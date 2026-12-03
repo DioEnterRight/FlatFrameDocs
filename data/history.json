@@ -448,6 +448,83 @@
         "tokens_left": 251868
       },
       "words": 96
+    },
+    {
+      "id": "20261204-035910-the-air-force-operation-to-parac",
+      "tag": "doc-20261204-035910-the-air-force-operation-to-parac",
+      "created": "2026-12-04T04:15+05:30",
+      "status": "queued",
+      "title": "The Royal Air Force Parachuting Thousands Of Cats",
+      "question": "Why did the British military drop 14,000 cats into Borneo?",
+      "category": "events that seemed impossible",
+      "hook_pattern": "bizarre fact",
+      "article": "Operation Cat Drop",
+      "hero": "lightbulb",
+      "locations": [
+        "archive",
+        "hall",
+        "office",
+        "street"
+      ],
+      "qa": {
+        "passed": true,
+        "score": 8.91
+      },
+      "verified_claims": 7,
+      "models": {
+        "used": {
+          "ideator": [
+            "google/gemma-4-26b-a4b-it"
+          ],
+          "critic": [
+            "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
+            "nvidia/poolside/laguna-xs-2.1",
+            "nvidia/poolside/laguna-xs-2.1",
+            "nvidia/poolside/laguna-xs-2.1",
+            "nvidia/poolside/laguna-xs-2.1",
+            "google/gemini-3.1-flash-lite",
+            "nvidia/poolside/laguna-xs-2.1",
+            "google/gemini-3.5-flash-lite",
+            "nvidia/poolside/laguna-xs-2.1"
+          ],
+          "research": [
+            "google/gemini-robotics-er-2-preview",
+            "google/gemini-flash-lite-latest",
+            "nvidia/poolside/laguna-xs-2.1",
+            "google/gemini-3.1-flash-lite-preview",
+            "nvidia/poolside/laguna-xs-2.1",
+            "nvidia/poolside/laguna-xs-2.1"
+          ],
+          "writer": [
+            "ovh/Qwen3.5-397B-A17B",
+            "nvidia/poolside/laguna-xs-2.1",
+            "nvidia/poolside/laguna-xs-2.1",
+            "nvidia/poolside/laguna-xs-2.1",
+            "nvidia/poolside/laguna-xs-2.1",
+            "google/gemini-3.1-flash-lite",
+            "nvidia/poolside/laguna-xs-2.1",
+            "nvidia/poolside/laguna-xs-2.1",
+            "nvidia/poolside/laguna-xs-2.1"
+          ],
+          "director": [
+            "nvidia/poolside/laguna-xs-2.1"
+          ],
+          "judge": [
+            "google/gemini-3.1-flash-lite-preview"
+          ]
+        },
+        "tokens": {
+          "ideator": 3553,
+          "critic": 38357,
+          "research": 8524,
+          "writer": 52114,
+          "director": 12249,
+          "judge": 2439
+        },
+        "calls_left": 10,
+        "tokens_left": 282764
+      },
+      "words": 96
     }
   ],
   "missed_slots": [
@@ -509,11 +586,6 @@
     "2026-12-04 01:30"
   ],
   "rejected": [
-    {
-      "title": "The Kingdom Built Entirely Out Of Salt",
-      "why": "script failed the rules after rewrites: 80 words; needs 100-138 for 40-50 seconds; line 7 gives away the answer before the reveal",
-      "at": "2026-11-30T07:12+05:30"
-    },
     {
       "title": "The Man Who Sold The Eiffel Tower Twice",
       "why": "script scored 5.0 (< 7.0) after rewrites",
@@ -1008,6 +1080,11 @@
       "title": "The Massive Living Wall That Divided India",
       "why": "script failed the rules after rewrites: line 5 gives away the answer before the reveal; line 1 has facts no cited claim supports: number 1200",
       "at": "2026-12-04T03:05+05:30"
+    },
+    {
+      "title": "The Pigeon Pilots That Guided American Missiles",
+      "why": "script failed the rules after rewrites: line 10 gives away the answer before the reveal; line 12 gives away the answer before the reveal; line 13 gives away the answer before the reveal; line 5 has facts no cited claim supports: name 'army', number 62",
+      "at": "2026-12-04T03:59+05:30"
     }
   ]
 }
