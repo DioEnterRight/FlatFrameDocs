@@ -153,18 +153,6 @@
   ],
   "rejected": [
     {
-      "title": "The Radioactive Medicine That Killed A Socialite",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
-      "title": "The Unbeatable Chess Computer That Was Actually Human",
-      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Deadliest Flood of Cold Beer",
-      "why": "narration is 38.4s, outside 40.0-50.0s even with the pauses adjusted"
-    },
-    {
       "title": "When One Flower Bulb Cost a House",
       "why": "rejected: only 2 verified claims (need 4)"
     },
@@ -391,6 +379,18 @@
     {
       "title": "The Cleveland Fundraiser That Accidentally Paralyzed an Entire City",
       "why": "rejected: the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Only Time Germans and Americans Fought Together",
+      "why": "script failed the rules after rewrites: line 8 gives away the answer before the reveal; line 13 gives away the answer before the reveal; line 10 has facts no cited claim supports: number 10"
+    },
+    {
+      "title": "The Man Who Singlehandedly Stopped World War Three",
+      "why": "script failed the rules after rewrites: hook is 16 words; max 9 (it must land in 2 seconds); line 3 has facts no cited claim supports: name 'union'"
+    },
+    {
+      "title": "The Dead Homeless Man Who Tricked Hitler",
+      "why": "script failed the rules after rewrites: line 11 has facts no cited claim supports: name 'spain'"
     }
   ]
 }

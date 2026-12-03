@@ -434,21 +434,6 @@
   ],
   "rejected": [
     {
-      "title": "The Missile Guided by Trained Pigeons Inside",
-      "why": "rejected: the payoff (the answer) is not verified",
-      "at": "2026-11-30T04:34+05:30"
-    },
-    {
-      "title": "The Homeless Man Who Fooled the Nazi Army",
-      "why": "script scored 5.0 (< 7.0) after rewrites",
-      "at": "2026-11-30T04:34+05:30"
-    },
-    {
-      "title": "The Border War Triggered by a Shot Pig",
-      "why": "script failed the rules after rewrites: line 2 has facts no cited claim supports: number 2; line 3 has facts no cited claim supports: number 2; line 5 has facts no cited claim supports: name 'garden', name 'incident'; line 7 has facts no cited claim supports: number 4",
-      "at": "2026-11-30T04:34+05:30"
-    },
-    {
       "title": "The Day Sweden Changed Driving Sides Overnight",
       "why": "script failed the rules after rewrites: 83 words; needs 100-138 for 40-50 seconds",
       "at": "2026-11-30T04:34+05:30"
@@ -932,6 +917,21 @@
       "title": "The Cleveland Fundraiser That Accidentally Paralyzed an Entire City",
       "why": "rejected: the payoff (the answer) is not verified",
       "at": "2026-12-03T23:59+05:30"
+    },
+    {
+      "title": "The Only Time Germans and Americans Fought Together",
+      "why": "script failed the rules after rewrites: line 8 gives away the answer before the reveal; line 13 gives away the answer before the reveal; line 10 has facts no cited claim supports: number 10",
+      "at": "2026-12-04T01:29+05:30"
+    },
+    {
+      "title": "The Man Who Singlehandedly Stopped World War Three",
+      "why": "script failed the rules after rewrites: hook is 16 words; max 9 (it must land in 2 seconds); line 3 has facts no cited claim supports: name 'union'",
+      "at": "2026-12-04T01:29+05:30"
+    },
+    {
+      "title": "The Dead Homeless Man Who Tricked Hitler",
+      "why": "script failed the rules after rewrites: line 11 has facts no cited claim supports: name 'spain'",
+      "at": "2026-12-04T01:29+05:30"
     }
   ]
 }
