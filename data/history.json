@@ -510,36 +510,6 @@
   ],
   "rejected": [
     {
-      "title": "The Massive Balloon Disaster In Cleveland Ohio",
-      "why": "rejected: only 3 verified claims (need 4); nothing verified for the hook",
-      "at": "2026-11-30T05:31+05:30"
-    },
-    {
-      "title": "The Only Man Who Survived Two Atomic Blasts",
-      "why": "script failed the rules after rewrites: 92 words; needs 100-138 for 40-50 seconds; the skit's punchline (last line) should be its shortest; line 1 has facts no cited claim supports: number 0",
-      "at": "2026-11-30T05:31+05:30"
-    },
-    {
-      "title": "The Great Emu War That Humans Lost",
-      "why": "script failed the rules after rewrites: 82 words; needs 100-138 for 40-50 seconds",
-      "at": "2026-11-30T05:31+05:30"
-    },
-    {
-      "title": "The War Fought Over A Missing Wooden Bucket",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-30T05:31+05:30"
-    },
-    {
-      "title": "The Year Summer Never Came",
-      "why": "rejected: only 3 verified claims (need 4)",
-      "at": "2026-11-30T05:31+05:30"
-    },
-    {
-      "title": "The Island That Disappeared From Every Map",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified",
-      "at": "2026-11-30T07:12+05:30"
-    },
-    {
       "title": "The Kingdom Built Entirely Out Of Salt",
       "why": "script failed the rules after rewrites: 80 words; needs 100-138 for 40-50 seconds; line 7 gives away the answer before the reveal",
       "at": "2026-11-30T07:12+05:30"
@@ -1008,6 +978,36 @@
       "title": "The Dead Jockey Who Won a Major Race",
       "why": "no substantial Wikipedia article for 'The Dead Jockey Who Won a Major Race'",
       "at": "2026-12-04T02:14+05:30"
+    },
+    {
+      "title": "The Most Chaotic Race in Human History",
+      "why": "rejected: nothing verified for the hook",
+      "at": "2026-12-04T03:05+05:30"
+    },
+    {
+      "title": "The Forgotten War Over a Bucket",
+      "why": "only 1 cited pages of 'War of the Bucket' could be read (need 3)",
+      "at": "2026-12-04T03:05+05:30"
+    },
+    {
+      "title": "The Most Successful Pirate in History Was a Woman",
+      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
+      "at": "2026-12-04T03:05+05:30"
+    },
+    {
+      "title": "The Silent Balloon Bombs That Hit America",
+      "why": "script failed the rules after rewrites: 77 words; needs 100-138 for 40-50 seconds",
+      "at": "2026-12-04T03:05+05:30"
+    },
+    {
+      "title": "The Smell That Forced London to Rebuild",
+      "why": "rejected: the payoff (the answer) is not verified; nothing verified for the hook",
+      "at": "2026-12-04T03:05+05:30"
+    },
+    {
+      "title": "The Massive Living Wall That Divided India",
+      "why": "script failed the rules after rewrites: line 5 gives away the answer before the reveal; line 1 has facts no cited claim supports: number 1200",
+      "at": "2026-12-04T03:05+05:30"
     }
   ]
 }

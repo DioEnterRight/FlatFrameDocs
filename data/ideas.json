@@ -1,36 +1,6 @@
 {
   "bank": [
     {
-      "title": "The Most Chaotic Race in Human History",
-      "question": "Why was the 1904 Olympic marathon a complete disaster?",
-      "hook": "The marathon winner took a car to the finish.",
-      "hook_pattern": "unexpected consequence",
-      "payoff": "The race featured a winner who hitched a ride, a runner chased by wild dogs, and rat poison used as a stimulant.",
-      "category": "unusual human behaviour",
-      "wikipedia_title": "Athletics at the 1904 Summer Olympics – Men's marathon",
-      "search": "1904 Olympic marathon chaos",
-      "why_visual": "Runners in dusty 1900s gear being chased by stray dogs while someone drinks from a bottle labeled 'Rat Poison'.",
-      "visual_metaphors": [
-        "a race track that turns into a circus ring",
-        "a runner being powered by glowing green venom"
-      ],
-      "pitched_by": "google/gemini-3-flash-preview",
-      "scores": {
-        "curiosity": 8.0,
-        "uniqueness": 6.0,
-        "hook": 9.0,
-        "suspense": 9.0,
-        "visual": 9.0,
-        "payoff": 10.0,
-        "reliability": 9.0,
-        "variety": 10.0
-      },
-      "critic_note": "The topic is highly engaging but risks being perceived as unoriginal due to its popularity on trivia channels.",
-      "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
-      "score": 8.7,
-      "banked_at": "2026-12-01T13:44:43+00:00"
-    },
-    {
       "title": "The Soda Company with the Sixth Largest Navy",
       "question": "How did a soda brand acquire 17 submarines and a cruiser?",
       "hook": "Pepsi owns the sixth largest navy on Earth.",
@@ -151,36 +121,6 @@
       "banked_at": "2026-12-03T11:47:19+00:00"
     },
     {
-      "title": "The Silent Balloon Bombs That Hit America",
-      "question": "How did Japan attack the US mainland using only paper and gas?",
-      "hook": "High altitude balloons are attacking the United States.",
-      "hook_pattern": "bizarre fact",
-      "payoff": "Japan launched over 9,000 hydrogen balloons carrying incendiary bombs to ride the jet stream and start fires across North America.",
-      "category": "strange but documented historical events",
-      "wikipedia_title": "Fu-Go balloon bomb",
-      "search": "Fugo Japanese balloon bombs US",
-      "why_visual": "Elegant paper balloons floating over the Pacific Ocean, silently dropping metal bombs into forests.",
-      "visual_metaphors": [
-        "a birthday party from hell",
-        "a giant jellyfish floating through the sky"
-      ],
-      "pitched_by": "google/gemini-3-flash-preview",
-      "scores": {
-        "curiosity": 8.0,
-        "uniqueness": 7.0,
-        "hook": 8.0,
-        "suspense": 8.0,
-        "visual": 8.0,
-        "payoff": 7.0,
-        "reliability": 9.0,
-        "variety": 10.0
-      },
-      "critic_note": "The payoff stops at launch statistics; omitting the six American deaths leaves the story without its sharpest, most human beat.",
-      "scored_by": "nvidia/z-ai/glm-5.3-flash",
-      "score": 8.07,
-      "banked_at": "2026-12-03T21:10:07+00:00"
-    },
-    {
       "title": "The Pigeon Pilots That Guided American Missiles",
       "question": "How did live birds control the flight of high-tech bombs?",
       "hook": "Pigeons are steering these high tech missiles.",
@@ -208,36 +148,6 @@
       "critic_note": "The system was cancelled and never used in combat, so the payoff must handle the deflating ending or it feels like a cheat.",
       "scored_by": "nvidia/z-ai/glm-5.3-flash",
       "score": 8.06,
-      "banked_at": "2026-12-03T21:10:07+00:00"
-    },
-    {
-      "title": "The Massive Living Wall That Divided India",
-      "question": "Why did the British Empire grow a 1,200 mile hedge across India?",
-      "hook": "Britain built a twelve hundred mile living fence.",
-      "hook_pattern": "bizarre fact",
-      "payoff": "The British colonial government maintained the Great Hedge of India to enforce a massive salt tax and prevent smuggling.",
-      "category": "unusual economic events",
-      "wikipedia_title": "Inland Customs Line",
-      "search": "Great Hedge of India salt tax",
-      "why_visual": "A dense wall of thorny trees stretching across a map while guards search travelers' pockets.",
-      "visual_metaphors": [
-        "a thorny green monster eating coins",
-        "a wall made of giant prickly pears"
-      ],
-      "pitched_by": "google/gemini-3-flash-preview",
-      "scores": {
-        "curiosity": 8.0,
-        "uniqueness": 8.0,
-        "hook": 8.0,
-        "suspense": 7.0,
-        "visual": 8.0,
-        "payoff": 8.0,
-        "reliability": 8.0,
-        "variety": 10.0
-      },
-      "critic_note": "The hedge's exact length and continuity vary across sources, so numbers must be hedged to stay honest.",
-      "scored_by": "nvidia/z-ai/glm-5.3-flash",
-      "score": 8.05,
       "banked_at": "2026-12-03T21:10:07+00:00"
     },
     {
@@ -272,30 +182,6 @@
     }
   ],
   "rejected": [
-    {
-      "title": "The Most Chaotic Olympic Race in History",
-      "why": "script scored 5.0 (< 7.0) after rewrites"
-    },
-    {
-      "title": "The Soda Company That Owned a Soviet Navy",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified"
-    },
-    {
-      "title": "The Giant Paper Balloons Flying Bombs Across Oceans",
-      "why": "rejected: only 3 verified claims (need 4)"
-    },
-    {
-      "title": "The Fake Country That Printed Millions in Stamps",
-      "why": "script scored 5.57 (< 7.0) after rewrites"
-    },
-    {
-      "title": "The Mass Hysteria That Caused People to Dance to Death",
-      "why": "quality control failed: visual judge"
-    },
-    {
-      "title": "The Fake Military Battalion Made of Inflatable Tanks",
-      "why": "rejected: the payoff (the answer) is not verified"
-    },
     {
       "title": "The Unsinkable Ship That Sank Twice",
       "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified"
@@ -511,6 +397,30 @@
     {
       "title": "The Dead Jockey Who Won a Major Race",
       "why": "no substantial Wikipedia article for 'The Dead Jockey Who Won a Major Race'"
+    },
+    {
+      "title": "The Most Chaotic Race in Human History",
+      "why": "rejected: nothing verified for the hook"
+    },
+    {
+      "title": "The Forgotten War Over a Bucket",
+      "why": "only 1 cited pages of 'War of the Bucket' could be read (need 3)"
+    },
+    {
+      "title": "The Most Successful Pirate in History Was a Woman",
+      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Silent Balloon Bombs That Hit America",
+      "why": "script failed the rules after rewrites: 77 words; needs 100-138 for 40-50 seconds"
+    },
+    {
+      "title": "The Smell That Forced London to Rebuild",
+      "why": "rejected: the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Massive Living Wall That Divided India",
+      "why": "script failed the rules after rewrites: line 5 gives away the answer before the reveal; line 1 has facts no cited claim supports: number 1200"
     }
   ]
 }
