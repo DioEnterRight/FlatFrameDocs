@@ -135,11 +135,11 @@
     }
   },
   "2026-12": {
-    "calls": 271,
-    "prompt_tokens": 978825,
-    "completion_tokens": 245506,
+    "calls": 272,
+    "prompt_tokens": 980544,
+    "completion_tokens": 247537,
     "by_model": {
-      "google/gemini-3-flash-preview": 10,
+      "google/gemini-3-flash-preview": 11,
       "google/gemini-3.1-flash-lite": 25,
       "google/gemini-3.5-flash-lite": 51,
       "nvidia/poolside/laguna-xs-2.1": 37,
@@ -162,7 +162,7 @@
       "google/gemma-4-26b-a4b-it": 1
     },
     "by_role": {
-      "ideator": 10,
+      "ideator": 11,
       "critic": 88,
       "research": 87,
       "writer": 79,
