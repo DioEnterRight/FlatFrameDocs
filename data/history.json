@@ -428,31 +428,6 @@
   ],
   "rejected": [
     {
-      "title": "The Most Chaotic Olympic Race in History",
-      "why": "script failed the rules after rewrites: 96 words; needs 100-138 for 40-50 seconds; median sentence is 10 words; keep it near 6 (max 9); mark 2-4 lines as [CARD] black text cards (has 1); line 5 gives away the answer before the reveal",
-      "at": "2026-11-29T23:31+05:30"
-    },
-    {
-      "title": "The War Named After a Sailor's Ear",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-29T23:31+05:30"
-    },
-    {
-      "title": "The Floor That Dropped Sixty Nobles into Sewage",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-30T00:44+05:30"
-    },
-    {
-      "title": "The Most Chaotic Olympic Race in History",
-      "why": "script failed the rules after rewrites: 75 words; needs 100-138 for 40-50 seconds; line 8 gives away the answer before the reveal; line 9 gives away the answer before the reveal; line 10 gives away the answer before the reveal",
-      "at": "2026-11-30T00:44+05:30"
-    },
-    {
-      "title": "The Man Who Decided Not to End the World",
-      "why": "script failed the rules after rewrites: hook is 10 words; max 9 (it must land in 2 seconds); line 9 gives away the answer before the reveal; line 1 has facts no cited claim supports: number 5",
-      "at": "2026-11-30T00:44+05:30"
-    },
-    {
       "title": "The Summer When People Danced Until They Collapsed",
       "why": "script scored 5.0 (< 7.0) after rewrites",
       "at": "2026-11-30T00:44+05:30"
@@ -926,6 +901,31 @@
       "title": "The Blast That Flattened a Forest With No Crater",
       "why": "script failed the rules after rewrites: 85 words; needs 100-138 for 40-50 seconds",
       "at": "2026-12-02T02:44+05:30"
+    },
+    {
+      "title": "The Con Man Who Sold a Fake Country",
+      "why": "script scored 3.43 (< 7.0) after rewrites",
+      "at": "2026-12-03T17:19+05:30"
+    },
+    {
+      "title": "The Cavalry Charge That Captured a Navy",
+      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified",
+      "at": "2026-12-03T17:19+05:30"
+    },
+    {
+      "title": "The Industrial Wave of Beer That Killed Eight People",
+      "why": "rejected: the payoff (the answer) is not verified",
+      "at": "2026-12-03T17:19+05:30"
+    },
+    {
+      "title": "The Train Line Built for the Dead",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
+      "at": "2026-12-03T17:19+05:30"
+    },
+    {
+      "title": "The Year Summer Never Came",
+      "why": "script failed the rules after rewrites: line 5 has facts no cited claim supports: number 34; line 16 has facts no cited claim supports: number 33",
+      "at": "2026-12-03T17:19+05:30"
     }
   ]
 }

@@ -31,36 +31,6 @@
       "banked_at": "2026-12-01T13:44:43+00:00"
     },
     {
-      "title": "The Industrial Wave of Beer That Killed Eight People",
-      "question": "How did a brewery create a deadly tsunami of porter?",
-      "hook": "A tidal wave of beer is destroying London streets.",
-      "hook_pattern": "strange event",
-      "payoff": "A massive iron vat containing 135,000 gallons of beer ruptured, triggering a domino effect that leveled nearby buildings.",
-      "category": "strange but documented historical events",
-      "wikipedia_title": "London Beer Flood",
-      "search": "London Beer Flood 1814",
-      "why_visual": "A 15-foot high dark brown wave of foam smashing through brick walls and carrying away furniture.",
-      "visual_metaphors": [
-        "a giant beer mug exploding like a bomb",
-        "people swimming in a river of black stout"
-      ],
-      "pitched_by": "google/gemini-3-flash-preview",
-      "scores": {
-        "curiosity": 8.0,
-        "uniqueness": 8.0,
-        "hook": 9.0,
-        "suspense": 7.0,
-        "visual": 10.0,
-        "payoff": 8.0,
-        "reliability": 10.0,
-        "variety": 6.523809523809524
-      },
-      "critic_note": "Balancing the visual comedy of a beer wave with the reality of eight deaths is a difficult tonal challenge.",
-      "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
-      "score": 8.43,
-      "banked_at": "2026-12-01T13:44:43+00:00"
-    },
-    {
       "title": "The Dead Body That Fooled the Nazi Army",
       "question": "How did a single corpse change the course of World War II?",
       "hook": "A dead man is carrying Britain's most secret plans.",
@@ -333,26 +303,6 @@
   ],
   "rejected": [
     {
-      "title": "The Scientist Who Drank Bacteria To Prove A Point",
-      "why": "rejected: nothing verified for the hook"
-    },
-    {
-      "title": "The Massive Military Operation to Cut Down One Tree",
-      "why": "rejected: only 3 verified claims (need 4); nothing verified for the hook"
-    },
-    {
-      "title": "The Secret Plan to Guide Missiles With Pigeons",
-      "why": "rejected: nothing verified for the hook"
-    },
-    {
-      "title": "The War That Started Over a Stray Dog",
-      "why": "script failed the rules after rewrites: 87 words; needs 100-138 for 40-50 seconds"
-    },
-    {
-      "title": "The Glowing Paint That Poisoned Its Painters",
-      "why": "script scored 5.0 (< 7.0) after rewrites"
-    },
-    {
       "title": "The Trial of a Dead Pope's Corpse",
       "why": "rejected: the payoff (the answer) is not verified"
     },
@@ -571,6 +521,26 @@
     {
       "title": "The Blast That Flattened a Forest With No Crater",
       "why": "script failed the rules after rewrites: 85 words; needs 100-138 for 40-50 seconds"
+    },
+    {
+      "title": "The Con Man Who Sold a Fake Country",
+      "why": "script scored 3.43 (< 7.0) after rewrites"
+    },
+    {
+      "title": "The Cavalry Charge That Captured a Navy",
+      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Industrial Wave of Beer That Killed Eight People",
+      "why": "rejected: the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Train Line Built for the Dead",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Year Summer Never Came",
+      "why": "script failed the rules after rewrites: line 5 has facts no cited claim supports: number 34; line 16 has facts no cited claim supports: number 33"
     }
   ]
 }
