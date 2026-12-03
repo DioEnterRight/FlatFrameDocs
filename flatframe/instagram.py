@@ -283,13 +283,15 @@ def insights(media_id):
 
     try:
         raw = ask(METRICS)
-    except RuntimeError:
+    except RuntimeError as first:
         raw = {}
         for m in METRICS:  # some metrics may be unavailable; ask one by one
             try:
                 raw.update(ask([m]))
             except RuntimeError:
                 pass
+        if not raw:   # the token may read no metric at all: say so, never store a row of zeros
+            raise RuntimeError(f"no Instagram metric readable: {first}") from None
     return {"ig_views": raw.get("views", 0), "ig_reach": raw.get("reach", 0), "ig_likes": raw.get("likes", 0),
             "ig_comments": raw.get("comments", 0), "ig_shares": raw.get("shares", 0),
             "ig_saves": raw.get("saved", 0), "ig_avg_watch_ms": raw.get("ig_reels_avg_watch_time", 0)}
