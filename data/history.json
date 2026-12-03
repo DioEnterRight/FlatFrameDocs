@@ -316,7 +316,7 @@
       "id": "20261203-165540-the-new-york-skyscraper-that-alm",
       "tag": "doc-20261203-165540-the-new-york-skyscraper-that-alm",
       "created": "2026-12-03T17:17+05:30",
-      "status": "queued",
+      "status": "published",
       "title": "The Secret Flaw That Nearly Destroyed A Skyscraper",
       "question": "How did a secret design flaw nearly knock down a skyscraper?",
       "category": "engineering failures and successes",
@@ -369,7 +369,9 @@
       "words": 109,
       "slot": "2026-12-03 16:30",
       "ig_attempts": 2,
-      "ig_state": "manual_notified"
+      "ig_state": "manual_notified",
+      "yt_state": "manual_notified",
+      "published_at": "2026-12-03T22:19+05:30"
     }
   ],
   "missed_slots": [
