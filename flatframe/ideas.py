@@ -73,9 +73,19 @@ def weighted(cfg, scores):
     return round(sum(float(scores.get(k, 0)) * w[k] for k in CRITERIA) / sum(w.values()), 2)
 
 
+NICHE = re.compile(r"<!-- packet:niche -->\n(.*?)<!-- /packet -->", re.S)
+
+
+def categories(cfg):
+    """the topic categories: the `niche` packet of the channel skill's NICHE.md (languages.<lang>.niche), one per line"""
+    rel = cfg["languages"][cfg["channel"]["language"]]["niche"]
+    block = NICHE.search((ROOT / rel).read_text(encoding="utf-8"))
+    return [l[2:].strip() for l in block.group(1).splitlines() if l.startswith("- ") and l[2:].strip()]
+
+
 def generate(cfg, session, history, avoid_titles):
     ic = cfg["ideas"]
-    user = fill(prompt("ideas.md"), n=str(ic["candidates"]), categories="\n".join(f"- {c}" for c in ic["categories"]),
+    user = fill(prompt("ideas.md"), n=str(ic["candidates"]), categories="\n".join(f"- {c}" for c in categories(cfg)),
                 avoid="\n".join(f"- {t}" for t in avoid_titles[-40:]) or "- (none yet)",
                 patterns=", ".join(PATTERNS), hook_words=str(cfg["writing"]["hook_max_words"]))
     obj, model = session.json("ideator", lessons.system("ideas_system.md", "ideator", getattr(session, "seed", 0)), user, max_tokens=6000)

@@ -141,3 +141,20 @@ def test_post_has_a_timer_like_dispatch_and_make_nudges_it():
     assert "!inputs.scheduled && '--now'" in post
     run = workflows()["make-video.yml"]["jobs"]["chain"]["steps"][-1]["run"]
     assert "gh workflow run post-video.yml" in run and "-f scheduled=true" in run
+
+def test_niche_lives_in_the_english_channel_skill():
+    """the repo config has no niche: languages.en.niche points at the channel skill's NICHE.md (same key as the other bots)"""
+    from flatframe import config_check, ideas
+    from flatframe.common import load_config
+    cfg = load_config()
+    assert "categories" not in cfg["ideas"]
+    cats = ideas.categories(cfg)
+    assert cats[0] == "strange but documented historical events" and len(cats) == 15
+    assert cfg["languages"]["en"]["niche"].startswith(".claude/skills/")
+    import copy
+
+    import pytest
+    bad = copy.deepcopy(cfg)
+    bad["languages"]["en"]["niche"] = "nope/NICHE.md"
+    with pytest.raises(config_check.ConfigError):
+        config_check.validate(bad)

@@ -5,6 +5,8 @@ description: "Make a 16:9 stick-figure documentary video in code, start to finis
 
 # 2D Documentary Video Engine
 
+FlatFrameDocs bot: the channel's topic categories (its niche) live in `channels/english/NICHE.md`, not in config.yaml.
+
 You produce a finished documentary video in one fixed house style: round-headed 2D stick-figure characters in flat, lit, layered sets, with a few showpiece 3D shots, filmed by a camera that is rarely still. Deadpan skits, big ideas turned into physical objects, a new thing to look at every few seconds. Everything on screen is built and animated in code. No AI image generation, no stock footage, no screenshots.
 
 The style was reverse-engineered from a 14-minute reference documentary (860 s, 245 hard cuts, median shot 2.6 s), refined over four test renders of one video, then re-measured against three target videos (the first 120 seconds of each) and checked with a side-by-side rebuild test. Where a rule below gives numbers, they are measurements from those targets. The rules below that mention a test render are there because the first attempt got them wrong.

@@ -1,6 +1,8 @@
 """Validate config.yaml before anything runs. Errors name the exact key and what is allowed."""
+import pathlib
 import re
 
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 TIME = re.compile(r"([01]\d|2[0-3]):[0-5]\d")
 ROLES = ("ideator", "critic", "research", "writer", "director", "judge")
 
@@ -71,7 +73,15 @@ def validate(cfg):
     _need(i.get("curated", "fallback") in ("fallback", "first", "off"), "ideas.curated must be fallback, first or off")
     _num(i, "min_score", 1, 10, "ideas")
     _num(i, "similarity_threshold", 0.1, 0.9, "ideas")
-    _need(isinstance(i.get("categories"), list) and len(i["categories"]) >= 3, "ideas.categories needs 3 or more")
+    langs = cfg.get("languages") or {}
+    lang = cfg["channel"]["language"]
+    _need(lang in (langs.get("enabled") or []), f"languages.enabled must list channel.language {lang!r}")
+    rel = (langs.get(lang) or {}).get("niche")
+    f = ROOT / str(rel or "")
+    _need(isinstance(rel, str) and rel and f.is_file(), f"languages.{lang}.niche must point at the channel skill's NICHE.md (got {rel!r})")
+    block = re.search(r"<!-- packet:niche -->\n(.*?)<!-- /packet -->", f.read_text(encoding="utf-8"), re.S)
+    _need(block and sum(x.startswith("- ") for x in block.group(1).splitlines()) >= 3,
+          f"{rel}: needs a <!-- packet:niche --> block with 3 or more '- category' lines")
     _need(set(i.get("weights", {})) == {"curiosity", "uniqueness", "hook", "suspense", "visual", "payoff", "reliability", "variety"},
           "ideas.weights needs exactly the 8 criteria")
 

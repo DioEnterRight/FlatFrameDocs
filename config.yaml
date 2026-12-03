@@ -9,6 +9,12 @@ channel:
   name: FlatFrameDocs
   language: en                # narration + metadata language (only "en" ships prompts today: prompts/*.md)
 
+# What the videos are about lives in the channel skill, not here (same key as the other bots).
+languages:
+  enabled: [en]
+  en:
+    niche: .claude/skills/2d-documentory-skill/channels/english/NICHE.md   # the topic categories (edit them there)
+
 # ------------------------------------------------------------
 #  VIDEO — vertical Shorts / Reels
 # ------------------------------------------------------------
@@ -77,22 +83,7 @@ ideas:
   similarity_threshold: 0.42  # 0-1 word overlap with past titles/questions above which an idea counts as a repeat
   recent_categories_blocked: 2  # do not reuse the category of the last N videos
   weights: {curiosity: 1.4, uniqueness: 1.2, hook: 1.3, suspense: 1.1, visual: 1.0, payoff: 1.3, reliability: 1.6, variety: 0.8}
-  categories:
-    - strange but documented historical events
-    - unbelievable inventions and discoveries
-    - forgotten stories that changed the world
-    - weird business decisions and their consequences
-    - unusual economic events
-    - scientific mysteries with surprising explanations
-    - strange real-world coincidences
-    - engineering failures and successes
-    - hidden systems behind everyday objects
-    - unusual human behaviour
-    - unexpected origins of familiar things
-    - historical misunderstandings
-    - strange laws and documented incidents
-    - unusual survival and achievement stories
-    - events that seemed impossible but have a factual explanation
+  # categories: in the channel skill (languages.en.niche above)
 
 # ------------------------------------------------------------
 #  RESEARCH — every fact on screen or in the narration comes from here
