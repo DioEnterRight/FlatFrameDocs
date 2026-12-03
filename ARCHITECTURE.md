@@ -20,6 +20,8 @@ Make workflow (hourly gate)                                   out/<id>/  (every 
 Post workflow (every 30 min)
 13 publish.py     Instagram: due slot → oldest ready video (daily cap, no catch-up)
                   YouTube: yt_guard.pick_candidate → reconcile with channel → clearance → ONE insert → ledger
+Ticker workflow (always on, ~5.75 h per run, queues its successor)
+   tools/ticker.py  when GitHub's cron stalls: starts Make (chain) / Post (scheduled) at their cron times; idle otherwise
 ```
 
 A failure in 3, 4, 5, 6 or 10 raises `StageError`: the next shortlisted idea is tried (`ideas.research_attempts`), and

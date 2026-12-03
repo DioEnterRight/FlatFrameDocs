@@ -1,0 +1,61 @@
+name: Ticker
+
+# Stand-in for GitHub's own cron, which stalls for hours (2026-12-01: 19 h; from 2026-12-02 16:45 UTC: a day+ on every
+# repo of this account, while dispatched runs kept working). tools/ticker.py runs ~5.75 h: when a Make / Post cron time
+# passes and nothing started that workflow, it starts it the way the cron would (Make chain=true, Post scheduled=true;
+# their own gates decide). While the cron works it starts nothing. It first queues its successor, which waits on the
+# concurrency group and takes over when this run ends, so the chain never stops by itself.
+# Stop it: gh workflow disable ticker.yml, then cancel the running + pending Ticker runs.
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "How long this ticker runs before its queued successor takes over"
+        type: string
+        default: "345"
+  schedule:
+    - cron: "41 */6 * * *"   # restarts the chain if it ever broke (only fires while GitHub's cron works)
+
+permissions: {}
+
+concurrency:
+  group: ticker
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    permissions:
+      contents: read
+      actions: write   # gh workflow run (Make, Post, the next ticker)
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}   # the branch tip now: a queued successor runs today's code, not the code it was queued on
+          persist-credentials: false
+
+      - name: Queue the next ticker (it waits until this run ends)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 1 2 3; do gh workflow run ticker.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" && exit 0; sleep 20; done
+          echo "::warning::could not queue the next ticker (the last step tries again)"
+
+      - name: Stand in for the cron
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MINUTES: ${{ inputs.minutes || '345' }}
+        run: python3 tools/ticker.py "$MINUTES"
+
+      - name: Make sure a next ticker is queued
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          waiting=$(gh run list -R "$GITHUB_REPOSITORY" -w ticker.yml -L 20 --json databaseId,status \
+            --jq "[.[] | select(.databaseId != $GITHUB_RUN_ID and (.status == \"queued\" or .status == \"pending\" or .status == \"waiting\" or .status == \"requested\"))] | length")
+          echo "tickers waiting: $waiting"
+          if [ "$waiting" = "0" ]; then
+            gh workflow run ticker.yml -R "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" || echo "::warning::no next ticker: start Ticker by hand"
+          fi
