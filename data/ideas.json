@@ -149,17 +149,129 @@
       "scored_by": "google/gemini-3.6-flash",
       "score": 7.0,
       "banked_at": "2026-12-03T11:47:19+00:00"
+    },
+    {
+      "title": "The Silent Balloon Bombs That Hit America",
+      "question": "How did Japan attack the US mainland using only paper and gas?",
+      "hook": "High altitude balloons are attacking the United States.",
+      "hook_pattern": "bizarre fact",
+      "payoff": "Japan launched over 9,000 hydrogen balloons carrying incendiary bombs to ride the jet stream and start fires across North America.",
+      "category": "strange but documented historical events",
+      "wikipedia_title": "Fu-Go balloon bomb",
+      "search": "Fugo Japanese balloon bombs US",
+      "why_visual": "Elegant paper balloons floating over the Pacific Ocean, silently dropping metal bombs into forests.",
+      "visual_metaphors": [
+        "a birthday party from hell",
+        "a giant jellyfish floating through the sky"
+      ],
+      "pitched_by": "google/gemini-3-flash-preview",
+      "scores": {
+        "curiosity": 8.0,
+        "uniqueness": 7.0,
+        "hook": 8.0,
+        "suspense": 8.0,
+        "visual": 8.0,
+        "payoff": 7.0,
+        "reliability": 9.0,
+        "variety": 10.0
+      },
+      "critic_note": "The payoff stops at launch statistics; omitting the six American deaths leaves the story without its sharpest, most human beat.",
+      "scored_by": "nvidia/z-ai/glm-5.3-flash",
+      "score": 8.07,
+      "banked_at": "2026-12-03T21:10:07+00:00"
+    },
+    {
+      "title": "The Pigeon Pilots That Guided American Missiles",
+      "question": "How did live birds control the flight of high-tech bombs?",
+      "hook": "Pigeons are steering these high tech missiles.",
+      "hook_pattern": "impossible situation",
+      "payoff": "B.F. Skinner developed a system where pigeons inside a missile pecked at a screen to keep the weapon on target.",
+      "category": "unbelievable inventions and discoveries",
+      "wikipedia_title": "Project Pigeon",
+      "search": "BF Skinner Project Pigeon",
+      "why_visual": "Three pigeons wearing tiny pilot helmets inside the nose cone of a metal rocket.",
+      "visual_metaphors": [
+        "a birdhouse with wings",
+        "a pigeon playing a high-stakes video game"
+      ],
+      "pitched_by": "google/gemini-3-flash-preview",
+      "scores": {
+        "curiosity": 8.0,
+        "uniqueness": 7.0,
+        "hook": 8.0,
+        "suspense": 7.0,
+        "visual": 9.0,
+        "payoff": 7.0,
+        "reliability": 9.0,
+        "variety": 10.0
+      },
+      "critic_note": "The system was cancelled and never used in combat, so the payoff must handle the deflating ending or it feels like a cheat.",
+      "scored_by": "nvidia/z-ai/glm-5.3-flash",
+      "score": 8.06,
+      "banked_at": "2026-12-03T21:10:07+00:00"
+    },
+    {
+      "title": "The Massive Living Wall That Divided India",
+      "question": "Why did the British Empire grow a 1,200 mile hedge across India?",
+      "hook": "Britain built a twelve hundred mile living fence.",
+      "hook_pattern": "bizarre fact",
+      "payoff": "The British colonial government maintained the Great Hedge of India to enforce a massive salt tax and prevent smuggling.",
+      "category": "unusual economic events",
+      "wikipedia_title": "Inland Customs Line",
+      "search": "Great Hedge of India salt tax",
+      "why_visual": "A dense wall of thorny trees stretching across a map while guards search travelers' pockets.",
+      "visual_metaphors": [
+        "a thorny green monster eating coins",
+        "a wall made of giant prickly pears"
+      ],
+      "pitched_by": "google/gemini-3-flash-preview",
+      "scores": {
+        "curiosity": 8.0,
+        "uniqueness": 8.0,
+        "hook": 8.0,
+        "suspense": 7.0,
+        "visual": 8.0,
+        "payoff": 8.0,
+        "reliability": 8.0,
+        "variety": 10.0
+      },
+      "critic_note": "The hedge's exact length and continuity vary across sources, so numbers must be hedged to stay honest.",
+      "scored_by": "nvidia/z-ai/glm-5.3-flash",
+      "score": 8.05,
+      "banked_at": "2026-12-03T21:10:07+00:00"
+    },
+    {
+      "title": "The Air Force Operation To Parachute Cats",
+      "question": "Why did the British military drop 14,000 cats into Borneo?",
+      "hook": "The Air Force is dropping cats by parachute.",
+      "hook_pattern": "bizarre fact",
+      "payoff": "After pesticide use killed the local cat population, rats overran villages, forcing the RAF to parachute cats in to fix the ecosystem.",
+      "category": "events that seemed impossible",
+      "wikipedia_title": "Operation Cat Drop",
+      "search": "Operation Cat Drop Borneo",
+      "why_visual": "Crates opening in mid-air to reveal thousands of cats drifting down to a jungle on tiny parachutes.",
+      "visual_metaphors": [
+        "a rain of fur and claws",
+        "a feline paratrooper squad"
+      ],
+      "pitched_by": "google/gemini-3-flash-preview",
+      "scores": {
+        "curiosity": 8.0,
+        "uniqueness": 8.0,
+        "hook": 9.0,
+        "suspense": 7.0,
+        "visual": 10.0,
+        "payoff": 7.0,
+        "reliability": 5.0,
+        "variety": 10.0
+      },
+      "critic_note": "The 14,000-cat figure is widely disputed; Operation Cat Drop happened but its details and numbers vary sharply between sources.",
+      "scored_by": "nvidia/z-ai/glm-5.3-flash",
+      "score": 7.76,
+      "banked_at": "2026-12-03T21:10:07+00:00"
     }
   ],
   "rejected": [
-    {
-      "title": "When One Flower Bulb Cost a House",
-      "why": "rejected: only 2 verified claims (need 4)"
-    },
-    {
-      "title": "The Most Dangerous Inventor in Human History",
-      "why": "quality control failed: visual judge"
-    },
     {
       "title": "The Most Chaotic Olympic Race in History",
       "why": "script scored 5.0 (< 7.0) after rewrites"
@@ -391,6 +503,14 @@
     {
       "title": "The Dead Homeless Man Who Tricked Hitler",
       "why": "script failed the rules after rewrites: line 11 has facts no cited claim supports: name 'spain'"
+    },
+    {
+      "title": "The African Lake That Killed While Sleeping",
+      "why": "script failed the rules after rewrites: 90 words; needs 100-138 for 40-50 seconds; line 13 gives away the answer before the reveal; line 5 has facts no cited claim supports: number 105, number 1986"
+    },
+    {
+      "title": "The Dead Jockey Who Won a Major Race",
+      "why": "no substantial Wikipedia article for 'The Dead Jockey Who Won a Major Race'"
     }
   ]
 }
