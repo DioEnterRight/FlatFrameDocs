@@ -433,26 +433,6 @@
   ],
   "rejected": [
     {
-      "title": "The Explosion That Flattened a City Before the Bomb",
-      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified",
-      "at": "2026-11-30T02:34+05:30"
-    },
-    {
-      "title": "The Girl Who Survived a Two-Mile Fall",
-      "why": "script failed the rules after rewrites: section build needs at least 2 line(s); 62 words; needs 100-138 for 40-50 seconds; line 1 has facts no cited claim supports: number 2",
-      "at": "2026-11-30T03:33+05:30"
-    },
-    {
-      "title": "The Man Who Survived Two Atomic Bombs",
-      "why": "script failed the rules after rewrites: 89 words; needs 100-138 for 40-50 seconds; line 1 has facts no cited claim supports: number 2; line 2 has facts no cited claim supports: number 2000; line 13 has facts no cited claim supports: number 2",
-      "at": "2026-11-30T03:33+05:30"
-    },
-    {
-      "title": "The Medieval War Fought Over a Stolen Bucket",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-30T03:33+05:30"
-    },
-    {
       "title": "The Missile Guided by Trained Pigeons Inside",
       "why": "rejected: the payoff (the answer) is not verified",
       "at": "2026-11-30T04:34+05:30"
@@ -931,6 +911,26 @@
       "title": "The Glowing Paint That Poisoned Its Painters",
       "why": "rejected: nothing verified for the hook",
       "at": "2026-12-03T20:59+05:30"
+    },
+    {
+      "title": "The Massive Arctic Town Moving Two Miles East",
+      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified",
+      "at": "2026-12-03T23:59+05:30"
+    },
+    {
+      "title": "The Solar Storm That Set Telegraph Machines on Fire",
+      "why": "script failed the rules after rewrites: the reveal comes too late (the answer needs time to land)",
+      "at": "2026-12-03T23:59+05:30"
+    },
+    {
+      "title": "The Silent Paper Bombs That Crossed the Pacific",
+      "why": "script failed the rules after rewrites: 85 words; needs 100-138 for 40-50 seconds; line 12 gives away the answer before the reveal; line 11 has facts no cited claim supports: number 69",
+      "at": "2026-12-03T23:59+05:30"
+    },
+    {
+      "title": "The Cleveland Fundraiser That Accidentally Paralyzed an Entire City",
+      "why": "rejected: the payoff (the answer) is not verified",
+      "at": "2026-12-03T23:59+05:30"
     }
   ]
 }

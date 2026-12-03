@@ -31,66 +31,6 @@
       "banked_at": "2026-12-01T13:44:43+00:00"
     },
     {
-      "title": "The Silent Paper Bombs That Crossed the Pacific",
-      "question": "How did Japan attack America using only wind and paper?",
-      "hook": "Paper balloons are dropping bombs across the United States.",
-      "hook_pattern": "strange event",
-      "payoff": "Japan launched over 9,000 hydrogen balloons into the jet stream to carry firebombs 5,000 miles to the American mainland.",
-      "category": "unbelievable inventions and discoveries",
-      "wikipedia_title": "Fu-Go balloon bomb",
-      "search": "Japanese balloon bombs WWII",
-      "why_visual": "Glowing white orbs floating over American forests, dropping small metal canisters.",
-      "visual_metaphors": [
-        "a paper lantern carrying a ticking clock",
-        "the jet stream as a giant conveyor belt"
-      ],
-      "pitched_by": "google/gemini-3-flash-preview",
-      "scores": {
-        "curiosity": 7.0,
-        "uniqueness": 8.0,
-        "hook": 8.0,
-        "suspense": 8.0,
-        "visual": 9.0,
-        "payoff": 8.0,
-        "reliability": 10.0,
-        "variety": 7.0
-      },
-      "critic_note": "The slow-moving nature of balloons makes building high-stakes suspense difficult for a 45-second format.",
-      "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
-      "score": 8.21,
-      "banked_at": "2026-12-01T13:44:43+00:00"
-    },
-    {
-      "title": "The Solar Storm That Set Telegraph Machines on Fire",
-      "question": "What happens to a low-tech world during a massive solar flare?",
-      "hook": "Telegraph machines are operating without any battery power.",
-      "hook_pattern": "impossible situation",
-      "payoff": "The 1859 Carrington Event hit Earth with so much solar energy that telegraph wires sparked and set offices on fire.",
-      "category": "scientific mysteries with surprising explanations",
-      "wikipedia_title": "Carrington Event",
-      "search": "Carrington Event 1859",
-      "why_visual": "Purple and red auroras covering the sky while 19th-century telegraph machines spray sparks like fireworks.",
-      "visual_metaphors": [
-        "the sun throwing a lightning bolt at Earth",
-        "a telegraph wire turning into a glowing heater coil"
-      ],
-      "pitched_by": "google/gemini-3-flash-preview",
-      "scores": {
-        "curiosity": 7.0,
-        "uniqueness": 7.0,
-        "hook": 8.0,
-        "suspense": 7.0,
-        "visual": 9.0,
-        "payoff": 8.0,
-        "reliability": 10.0,
-        "variety": 7.0
-      },
-      "critic_note": "The story risks feeling like a standard educational science video rather than a compelling narrative.",
-      "scored_by": "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)",
-      "score": 7.97,
-      "banked_at": "2026-12-01T13:44:43+00:00"
-    },
-    {
       "title": "The Soda Company with the Sixth Largest Navy",
       "question": "How did a soda brand acquire 17 submarines and a cruiser?",
       "hook": "Pepsi owns the sixth largest navy on Earth.",
@@ -149,36 +89,6 @@
       "scored_by": "google/gemini-3-flash-preview",
       "score": 8.2,
       "banked_at": "2026-12-01T16:52:47+00:00"
-    },
-    {
-      "title": "The Cleveland Fundraiser That Accidentally Paralyzed an Entire City",
-      "question": "How did a stunt involving balloons paralyze a major metropolitan city?",
-      "hook": "A million colorful balloons paralyze a city and airport.",
-      "hook_pattern": "unexpected consequence",
-      "payoff": "A sudden cold front pushed 1.5 million released balloons downward, shutting down runways, roads, and Coast Guard search operations.",
-      "category": "weird business decisions and their consequences",
-      "wikipedia_title": "Balloonfest '86",
-      "search": "Balloonfest 86",
-      "why_visual": "A towering wall of vibrant latex balloons swallowing high-rise buildings and hovering over Coast Guard search boats.",
-      "visual_metaphors": [
-        "a giant monster made of balloons eating an airplane",
-        "clouds wearing party hats"
-      ],
-      "pitched_by": "google/gemini-3.6-flash",
-      "scores": {
-        "curiosity": 8.0,
-        "uniqueness": 6.0,
-        "hook": 8.0,
-        "suspense": 8.0,
-        "visual": 9.0,
-        "payoff": 8.0,
-        "reliability": 9.0,
-        "variety": 10.0
-      },
-      "critic_note": "Escalates brilliantly from a bright charity spectacle to a severe municipal disaster with strong visual beats.",
-      "scored_by": "google/gemini-3.6-flash",
-      "score": 8.19,
-      "banked_at": "2026-12-03T11:47:19+00:00"
     },
     {
       "title": "The Island Lighthouse Where Three Keepers Vanished Without Trace",
@@ -242,22 +152,6 @@
     }
   ],
   "rejected": [
-    {
-      "title": "The World's Largest Hedge Built to Collect Taxes",
-      "why": "rejected: only 3 verified claims (need 4)"
-    },
-    {
-      "title": "The Artist Army That Used Inflatable Tanks",
-      "why": "script failed the rules after rewrites: 86 words; needs 100-138 for 40-50 seconds"
-    },
-    {
-      "title": "The Smell That Forced London to Rebuild",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
-      "title": "The Most Dangerous Chemical That Feels Cold",
-      "why": "script scored 5.0 (< 7.0) after rewrites"
-    },
     {
       "title": "The Radioactive Medicine That Killed A Socialite",
       "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
@@ -481,6 +375,22 @@
     {
       "title": "The Glowing Paint That Poisoned Its Painters",
       "why": "rejected: nothing verified for the hook"
+    },
+    {
+      "title": "The Massive Arctic Town Moving Two Miles East",
+      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Solar Storm That Set Telegraph Machines on Fire",
+      "why": "script failed the rules after rewrites: the reveal comes too late (the answer needs time to land)"
+    },
+    {
+      "title": "The Silent Paper Bombs That Crossed the Pacific",
+      "why": "script failed the rules after rewrites: 85 words; needs 100-138 for 40-50 seconds; line 12 gives away the answer before the reveal; line 11 has facts no cited claim supports: number 69"
+    },
+    {
+      "title": "The Cleveland Fundraiser That Accidentally Paralyzed an Entire City",
+      "why": "rejected: the payoff (the answer) is not verified"
     }
   ]
 }
