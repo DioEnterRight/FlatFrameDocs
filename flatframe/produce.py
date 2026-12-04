@@ -131,7 +131,7 @@ def mark_ready(P, idea, meta, rec, result, session, script, plan):
 def produce_real(cfg, args):
     history = load_history()
     now = now_ist()
-    if not args.resume and schedule.to_make(cfg, len(schedule.ready_videos(history)), now) == 0 and not args.force:
+    if not args.resume and schedule.make_count(cfg, history, now) == 0 and not args.force:
         log("Enough videos are ready for the next slots; nothing to make.")
         return 0
     seed = stable_seed(now.isoformat())

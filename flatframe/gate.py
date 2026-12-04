@@ -15,7 +15,7 @@ IG_DONE = {"posted", "manual_notified", "skipped"}
 
 
 def make_gate(cfg, hist, now):
-    return not cfg.get("paused") and schedule.to_make(cfg, len(schedule.ready_videos(hist)), now) > 0
+    return not cfg.get("paused") and schedule.make_count(cfg, hist, now) > 0
 
 
 def post_gate(cfg, hist, now):

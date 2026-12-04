@@ -87,11 +87,17 @@ def waiting(cfg, history, sid, now):
     return now - slot_start(sid, now.tzinfo) < min(WAIT_FOR_MAKE, late)
 
 
-def to_make(cfg, ready_count, now):
-    """how many videos the Make run should produce now"""
+def to_make(cfg, ready_count, now, due_now=False):
+    """how many videos the Make run should produce now. due_now: a slot is due and not used yet, so the ready video about
+    to be posted there does not also cover a later slot."""
     s = cfg["schedule"]
-    need = max(0, int(s["make_ahead"]) - int(ready_count))
+    need = max(0, int(s["make_ahead"]) + int(due_now) - int(ready_count))
     return min(need, int(s["make_per_run"]))
+
+
+def make_count(cfg, history, now):
+    """to_make on the history (Make gate and produce): ready videos are the cover, a due unused slot takes one first"""
+    return to_make(cfg, len(ready_videos(history)), now, due(cfg, used_slots(history), now)[0] is not None)
 
 
 def used_slots(history):
