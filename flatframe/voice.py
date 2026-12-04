@@ -177,7 +177,7 @@ def edge_line(text, spoken, vp, vcfg):
             data, marks = asyncio.run(_edge_stream(spoken, vp["edge_voice"], vp.get("edge_rate", "+0%")))
             raw = _decode(data)
             break
-        except Exception as e:  # noqa: BLE001
+        except Exception as e:
             if attempt == retries:
                 raise
             w = waits[min(attempt, len(waits)) - 1]
@@ -287,7 +287,7 @@ def _skit_lines(cfg, lines):
                 time.sleep(float(cfg["voice"].get("edge_pause", 1.0)))
             out[i] = edge_line(lines[i]["text"], spoken[i], vps[i], dict(cfg["voice"], edge_retries=2))
         return out
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         if not (MODELS / "kokoro.onnx").exists():
             raise
         log(f"skit voices: edge-tts failed ({str(e)[:120]}); the skit uses Kokoro's skit voices", "WARN")
@@ -323,7 +323,7 @@ def gemini_render(cfg, lines, project_dir):
     log(f"voice: Gemini {model} {gvoice}, {len(req)} lines in one request" + (f" (+{len(skit)} skit lines on edge-tts)" if skit else ""))
     try:
         segs = gemini_tts.speak_script(req, gvoice, model, style, gemini_tts.api_key())
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         write_json(mark, dict(record, status="failed", error=str(e)[:300]))
         raise
     write_json(mark, dict(record, status="ok"))

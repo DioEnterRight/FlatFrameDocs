@@ -18,6 +18,7 @@ what it can and reporting the rest:
 
 import copy
 import re
+from itertools import pairwise
 
 from . import catalog as K
 from .common import norm_text, words_of
@@ -29,7 +30,7 @@ ZOOM = {"wide": 1.0, "medium": 1.5, "close": 2.8}  # vertical frame: medium puts
 
 
 def fr(sec):
-    return int(round(sec * FPS))
+    return round(sec * FPS)
 
 
 # ------------------------------------------------------------------ words -> frames
@@ -442,7 +443,7 @@ def captions(timing, max_words=3):
                 chunk = []
         if chunk:
             out.append({"from": chunk[0]["s"], "to": chunk[-1]["e"], "words": chunk})
-    for a, b in zip(out, out[1:]):  # hold each chunk until the next one starts (no flicker in short gaps)
+    for a, b in pairwise(out):  # hold each chunk until the next one starts (no flicker in short gaps)
         if b["from"] - a["to"] < 12:
             a["to"] = b["from"]
     return out

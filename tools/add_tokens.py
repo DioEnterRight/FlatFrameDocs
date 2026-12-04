@@ -25,7 +25,7 @@ YT_SCOPES = [
 
 
 def gh(*args, value=None):
-    r = subprocess.run(["gh", *args], input=value, text=True, capture_output=True)
+    r = subprocess.run(["gh", *args], input=value, text=True, capture_output=True, check=False)
     if r.returncode != 0:
         sys.exit(f"gh {args[0]} {args[1]} failed: {r.stderr.strip()}")
     return r.stdout
@@ -110,7 +110,8 @@ def youtube(client_secret):
 
     print("\nYouTube: a browser opens. Pick the FlatFrameDocs channel.")
     creds = InstalledAppFlow.from_client_secrets_file(client_secret, YT_SCOPES).run_local_server(port=0, prompt="consent", access_type="offline")
-    info = json.load(open(client_secret, encoding="utf-8"))
+    with open(client_secret, encoding="utf-8") as f:
+        info = json.load(f)
     info = info.get("installed") or info.get("web")
     if not creds.refresh_token:
         sys.exit("Google returned no refresh token. Remove the app at myaccount.google.com/permissions and run again.")

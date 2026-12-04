@@ -115,7 +115,7 @@ def check(cfg, plan, timing, mix_report, final, project_dir, story_audit, judge_
     add("vignette", vig > 4, f"centre brighter than corners by {vig:.0f}")
     add("storyboard rules", not story_audit, "; ".join(story_audit[:3]) or "all rules hold")
 
-    sheet = render.contact_sheet(frames[::2], project_dir / "sheet.jpg", cols=8, labels=[f"{i:.0f}s" for i in range(0, len(frames[::2]))])
+    sheet = render.contact_sheet(frames[::2], project_dir / "sheet.jpg", cols=8, labels=[f"{i:.0f}s" for i in range(len(frames[::2]))])
     judge = judge_fn(sheet) if judge_fn else None
     if judge is not None:
         add("visual judge", judge["score"] >= float(q["min_story_score"]), f"{judge['score']} by {judge['by']}: {judge['note'][:120]}")

@@ -53,7 +53,7 @@ def section(heading):
         raise ValueError(f"skill heading not found: {heading!r}")
     level = len(heading) - len(heading.lstrip("#"))
     rest = text[i + len(heading) + 1 :]
-    m = re.search(r"(?m)^#{1,%d} " % level, rest)
+    m = re.search(rf"(?m)^#{{1,{level}}} ", rest)
     return heading + "\n" + (rest[: m.start()] if m else rest).strip()
 
 

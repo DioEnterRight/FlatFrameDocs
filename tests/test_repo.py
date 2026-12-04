@@ -63,7 +63,7 @@ def test_publishing_workflows_never_run_on_pull_requests():
 def test_no_force_flag_reaches_youtube():
     src = (ROOT / "flatframe" / "publish.py").read_text()
     assert "--force" not in src
-    yt = re.search(r"def youtube_step.*?\n(?=def )", src, re.S).group(0)
+    yt = re.search(r"def youtube_step.*?\n(?=def )", src, re.DOTALL).group(0)
     assert "force" not in yt
 
 
@@ -118,7 +118,7 @@ def test_make_chains_itself_only_while_slots_need_videos():
     assert wf[True]["workflow_dispatch"]["inputs"]["chain"]["default"] is False
     assert wf["jobs"]["make"]["permissions"] == {"contents": "write"}
     gate = wf["jobs"]["gate"]
-    assert "!inputs.chain" in gate["outputs"]["make"] and "inputs.chain" in [s for s in gate["steps"] if s.get("id") == "gate"][0]["if"]
+    assert "!inputs.chain" in gate["outputs"]["make"] and "inputs.chain" in next(s for s in gate["steps"] if s.get("id") == "gate")["if"]
     assert "!inputs.chain" in wf["jobs"]["make"]["env"]["TEST"]
     names = [s.get("name", "") for s in wf["jobs"]["make"]["steps"]]
     assert names.index("Count the ready videos before making") < names.index("Make the documentary")
@@ -137,9 +137,9 @@ def test_post_has_a_timer_like_dispatch_and_make_nudges_it():
     wf = workflows()["post-video.yml"]
     assert wf[True]["workflow_dispatch"]["inputs"]["scheduled"]["default"] is False
     steps = wf["jobs"]["post"]["steps"]
-    gate = [s for s in steps if s.get("id") == "gate"][0]["run"]
+    gate = next(s for s in steps if s.get("id") == "gate")["run"]
     assert 'inputs.scheduled }}" != "true"' in gate and "python -m flatframe.gate post" in gate
-    post = [s for s in steps if s.get("name", "").startswith("Post")][0]["run"]
+    post = next(s for s in steps if s.get("name", "").startswith("Post"))["run"]
     assert "!inputs.scheduled && '--now'" in post
     run = workflows()["make-video.yml"]["jobs"]["chain"]["steps"][-1]["run"]
     assert "gh workflow run post-video.yml" in run and "-f scheduled=true" in run

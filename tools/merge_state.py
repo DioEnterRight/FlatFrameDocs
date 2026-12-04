@@ -7,6 +7,7 @@ Usage (set by tools/save_state.sh): merge_state.py %O %A %B   -> result written 
 
 import json
 import sys
+from pathlib import Path
 
 GONE = object()
 
@@ -45,7 +46,7 @@ def merge(o, a, b):
 
 
 def main(base, ours, theirs):
-    load = lambda p: json.loads(open(p, encoding="utf-8").read() or "null")
+    load = lambda p: json.loads(Path(p).read_text(encoding="utf-8") or "null")
     out = merge(load(base), load(ours), load(theirs))
     with open(ours, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2, ensure_ascii=False)

@@ -1,7 +1,8 @@
 """Schedule, research verification, script gates, voice helpers, the beat compiler, ideas."""
 
-import json
 import datetime as dt
+import json
+from typing import ClassVar
 
 import pytest
 
@@ -278,7 +279,7 @@ def test_offline_director_still_valid(cfg, sample):
     sc = sample["script"]["script"]
     t = fake_timing(sc)
     board = director.offline_board(sc, t, [])
-    plan, rep = beats.compile_plan(cfg, sc, t, board, research.verified_claims(sample["research"]), 2, "t")
+    _plan, rep = beats.compile_plan(cfg, sc, t, board, research.verified_claims(sample["research"]), 2, "t")
     assert rep["violations"] == []
 
 
@@ -389,6 +390,7 @@ def test_volume_jump_check_ignores_speech_onsets_but_catches_bursts(tmp_path):
     import wave
 
     import numpy as np
+
     from flatframe import qa
 
     def wav(path, x):
@@ -420,7 +422,7 @@ def test_html_served_as_pdf_is_not_parsed_as_pdf(cfg, monkeypatch):
     from flatframe import sources
 
     class R:
-        headers = {"Content-Type": "application/pdf"}
+        headers: ClassVar[dict] = {"Content-Type": "application/pdf"}
         encoding = "utf-8"
 
         def raise_for_status(self):
@@ -538,7 +540,7 @@ def test_visual_judge_is_told_the_brand_captions_are_intended(cfg, tmp_path):
     from flatframe import qa
 
     class Vision:
-        users = []
+        users: ClassVar[list] = []
 
         def has(self, role):
             return role == "judge"
@@ -618,12 +620,13 @@ def test_garbage_storyboard_from_a_model_falls_back_to_the_offline_director(cfg,
         def json(self, *a, **k):
             return {"cast": "not a list", "locations": 7, "beats": [{"nonsense": True}]}, "bad-model"
 
-    plan, board, rep = director.direct(cfg, Garbage(), sc, t, research.verified_claims(sample["research"]), {"videos": []}, 3, "t")
+    _plan, board, rep = director.direct(cfg, Garbage(), sc, t, research.verified_claims(sample["research"]), {"videos": []}, 3, "t")
     assert board.get("offline") and rep["violations"] == []
 
 
 def test_tidy_fixes_only_mechanics(sample):
     import copy
+
     from flatframe import writer
 
     claims = research.verified_claims(sample["research"])

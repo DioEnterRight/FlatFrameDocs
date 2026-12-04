@@ -23,7 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # exactly what the cron does: a plain dispatch would make / post NOW
 WORKFLOWS = {"make-video.yml": ("-f", "chain=true", "-f", "test=false"), "post-video.yml": ("-f", "scheduled=true")}
 GRACE = dt.timedelta(minutes=10)  # GitHub's cron is often a few minutes late: give it this long first
-CRON = re.compile(r"""^\s*-\s*cron:\s*["']([^"']+)["']""", re.M)
+CRON = re.compile(r"""^\s*-\s*cron:\s*["']([^"']+)["']""", re.MULTILINE)
 
 
 def minutes(workflow):
@@ -47,7 +47,7 @@ def last_due(now, mins):
 
 
 def gh(*args):
-    return subprocess.run(["gh", *args], capture_output=True, text=True, timeout=90)
+    return subprocess.run(["gh", *args], capture_output=True, text=True, timeout=90, check=False)
 
 
 def last_start(repo, workflow):

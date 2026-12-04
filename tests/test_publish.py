@@ -103,7 +103,7 @@ def test_one_upload_per_rolling_day(cfg, fakes, monkeypatch):
         publish.youtube, "upload", lambda yt, p, m: (fakes.__setitem__("upload", fakes["upload"] + 1), ("vid" + str(fakes["upload"]), "public"))[1]
     )
     now = dt.datetime(2026, 11, 26, 10, 0, tzinfo=IST)
-    for k in range(0, 40):
+    for k in range(40):
         publish.youtube_step(cfg, h, now + dt.timedelta(minutes=30 * k))
     assert fakes["upload"] == 1
     best = max(h["videos"], key=lambda v: v["qa"]["score"])
