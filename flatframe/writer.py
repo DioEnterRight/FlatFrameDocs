@@ -134,7 +134,7 @@ def comment_hook(script):
     q = re.sub(r"\s+", " ", str(script.get("comment_hook") or "")).strip().strip('"')
     if q and not q.endswith("?"):
         q = q.rstrip(".!") + "?"
-    if 3 <= len(q.split()) <= 8 and not re.search(r"comment|let me know|subscribe|like and", q, re.I):
+    if 3 <= len(q.split()) <= 8 and not re.search(r"comment|let me know|subscribe|like and", q, re.IGNORECASE):
         return q
     return "Would you have done the same?"
 

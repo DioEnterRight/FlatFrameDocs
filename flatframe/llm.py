@@ -303,7 +303,7 @@ class Session:
 
 def extract_json(text):
     """The first complete top-level JSON object in a reply, after dropping <think> blocks and ``` fences."""
-    text = re.sub(r"<think>.*?</think>", "", text or "", flags=re.S)
+    text = re.sub(r"<think>.*?</think>", "", text or "", flags=re.DOTALL)
     text = re.sub(r"```(?:json)?", "", text)
     start = text.find("{")
     if start < 0:

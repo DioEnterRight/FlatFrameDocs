@@ -2,5 +2,8 @@
 line-length = 160
 extend-exclude = ["node_modules", ".claude", "*.md"]
 
+[lint]
+ignore = ["SIM905"]  # word lists read better as one "a b c".split() string than as a 100-item list literal
+
 [format]
 quote-style = "preserve"

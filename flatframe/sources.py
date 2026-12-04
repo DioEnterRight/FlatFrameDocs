@@ -109,7 +109,7 @@ def is_wiki(url):
     return any(m in host for m in WIKI_MIRRORS)
 
 
-MEDIA = re.compile(r"\.(jpe?g|png|gif|webp|svg|tiff?|bmp|mp[34]|m4a|wav|ogg|webm|mov|avi|zip|gz|djvu)$", re.I)
+MEDIA = re.compile(r"\.(jpe?g|png|gif|webp|svg|tiff?|bmp|mp[34]|m4a|wav|ogg|webm|mov|avi|zip|gz|djvu)$", re.IGNORECASE)
 
 
 def canonical(url):

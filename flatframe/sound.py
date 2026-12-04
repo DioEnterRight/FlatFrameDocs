@@ -31,7 +31,9 @@ def _load(path, channels=2):
 
 
 def lufs(path):
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True)
+    r = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True, check=False
+    )
     i = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
     tp = re.findall(r"Peak:\s+(-?[\d.]+) dBFS", r.stderr)
     return (float(i[-1]) if i else None), (float(tp[-1]) if tp else None)
@@ -146,8 +148,9 @@ def _loudnorm(src, dst, target):
         ["ffmpeg", "-hide_banner", "-i", str(src), "-af", f"loudnorm=I={target}:TP=-1.5:LRA=9:print_format=json", "-f", "null", "-"],
         capture_output=True,
         text=True,
+        check=False,
     )
-    m = json.loads(re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr, re.S).group(0))
+    m = json.loads(re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr, re.DOTALL).group(0))
     af = (
         f"loudnorm=I={target}:TP=-1.5:LRA=9:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
         f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"

@@ -96,7 +96,7 @@ def validate(cfg):
     rel = (langs.get(lang) or {}).get("niche")
     f = ROOT / str(rel or "")
     _need(isinstance(rel, str) and rel and f.is_file(), f"languages.{lang}.niche must point at the channel skill's NICHE.md (got {rel!r})")
-    block = re.search(r"<!-- packet:niche -->\n(.*?)<!-- /packet -->", f.read_text(encoding="utf-8"), re.S)
+    block = re.search(r"<!-- packet:niche -->\n(.*?)<!-- /packet -->", f.read_text(encoding="utf-8"), re.DOTALL)
     _need(
         block and sum(x.startswith("- ") for x in block.group(1).splitlines()) >= 3,
         f"{rel}: needs a <!-- packet:niche --> block with 3 or more '- category' lines",

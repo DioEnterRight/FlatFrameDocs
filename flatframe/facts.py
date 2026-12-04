@@ -8,6 +8,7 @@
 
 import re
 import unicodedata
+from itertools import pairwise
 
 from .common import STOP
 
@@ -160,7 +161,7 @@ def supports(claim, sentence, min_overlap=0.5):
 def windows(text):
     """Every sentence, plus every pair of neighbouring sentences (a fact is often split: 'In 1859 ... . It ...')."""
     sents = sentences(text)
-    return sents + [a + " " + b for a, b in zip(sents, sents[1:]) if len(a) + len(b) <= 700]
+    return sents + [a + " " + b for a, b in pairwise(sents) if len(a) + len(b) <= 700]
 
 
 def best_support(claim, text, min_overlap=0.5):

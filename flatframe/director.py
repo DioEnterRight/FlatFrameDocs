@@ -6,7 +6,8 @@ available, the offline director (keywords -> sets and props) produces a plain bu
 
 import json
 
-from . import beats, catalog as K, lessons
+from . import beats, lessons
+from . import catalog as K
 from .common import fill, log, prompt
 from .llm import LLMUnavailable
 

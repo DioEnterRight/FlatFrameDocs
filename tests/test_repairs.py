@@ -3,6 +3,7 @@ loop keeping a worse draft, the verifier's silent 5-token replies, slow fallback
 
 import copy
 import urllib.error
+from typing import ClassVar
 
 import pytest
 
@@ -224,7 +225,7 @@ def test_images_and_repeated_urls_are_never_fetched(cfg):
 
 def test_image_content_type_is_refused_before_download(cfg):
     class Resp:
-        headers = {"Content-Type": "image/jpeg"}
+        headers: ClassVar[dict] = {"Content-Type": "image/jpeg"}
         closed = False
 
         def raise_for_status(self):

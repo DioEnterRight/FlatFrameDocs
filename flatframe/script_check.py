@@ -19,10 +19,10 @@ MIN_LINES = {"hook": 1, "suspense": 2, "build": 2, "escalation": 2, "reveal": 1,
 BANNED = re.compile(
     r"\b(subscribe|like and share|smash that|in this video|welcome back|hey guys|hi everyone|"
     r"comment below|follow for more|link in bio)\b",
-    re.I,
+    re.IGNORECASE,
 )
-OPENERS = re.compile(r"^(hi|hey|hello|welcome|today|so,|did you know|let's|have you ever)\b", re.I)
-MORAL = re.compile(r"\b(the lesson|the moral|in conclusion|to sum up|in summary)\b", re.I)
+OPENERS = re.compile(r"^(hi|hey|hello|welcome|today|so,|did you know|let's|have you ever)\b", re.IGNORECASE)
+MORAL = re.compile(r"\b(the lesson|the moral|in conclusion|to sum up|in summary)\b", re.IGNORECASE)
 
 
 def spoken_lines(script):

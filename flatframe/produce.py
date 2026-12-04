@@ -41,8 +41,10 @@ def voice_stage(cfg, session, idea, claims, script, P, test, topic=""):
         log(f"{e}; asking the writer for a {'shorter' if e.seconds > target else 'longer'} version", "WARN")
         delta = round((e.seconds - target) * 2.6)
         fix = [
-            f"The narration runs {e.seconds:.1f} s; it must be about {target} s. "
-            f"{'Cut' if delta > 0 else 'Add'} about {abs(delta)} words without losing the hook, the skit or the reveal."
+            (
+                f"The narration runs {e.seconds:.1f} s; it must be about {target} s. "
+                f"{'Cut' if delta > 0 else 'Add'} about {abs(delta)} words without losing the hook, the skit or the reveal."
+            )
         ]
         draft = writer.tidy(writer._draft(cfg, session, idea, claims, fix, script), claims)
         probs = script_check.check(cfg, draft, claims, topic)
@@ -96,7 +98,7 @@ def produce_test(cfg, sample):
     if probs:
         sys.exit("sample script fails the gates: " + "; ".join(probs))
     board = read_json(src / "board.json", None)
-    result, timing, plan = build_video(cfg, None, idea, rec, sc["script"], P, load_history(), 4242, test=True, board_override=board)
+    result, timing, _plan = build_video(cfg, None, idea, rec, sc["script"], P, load_history(), 4242, test=True, board_override=board)
     write_json(P / "meta.json", metadata.build(cfg, idea, sc["script"], rec, result))
     log(f"TEST video: {P / 'final.mp4'} (QA {'passed' if result['passed'] else 'FAILED'}, voice: {timing['engine']})")
     return 0 if result["passed"] else 1
@@ -160,13 +162,15 @@ def produce_real(cfg, args):
         P.mkdir(parents=True, exist_ok=True)
         write_json(P / "idea.json", idea)
         try:
-            rec = _cached(P, "research.json", lambda: research.research(cfg, session, idea))
+            rec = _cached(P, "research.json", lambda idea=idea: research.research(cfg, session, idea))
             if rec["verdict"] != "accepted":
                 raise StageError(rec["verdict"])
             claims = research.verified_claims(rec)
             topic = script_check.topic_text(idea, rec)
-            sc = _cached(P, "script.json", lambda: dict(zip(("script", "review"), writer.write(cfg, session, idea, claims, topic))))
-            result, timing, plan = build_video(cfg, session, idea, rec, sc["script"], P, history, seed)
+            sc = _cached(
+                P, "script.json", lambda idea=idea, claims=claims, topic=topic: dict(zip(("script", "review"), writer.write(cfg, session, idea, claims, topic)))
+            )
+            result, _timing, plan = build_video(cfg, session, idea, rec, sc["script"], P, history, seed)
             if not result["passed"]:
                 raise StageError("quality control failed: " + ", ".join(c["check"] for c in result["checks"] if not c["ok"]))
             script = read_json(P / "script.json", {})["script"]

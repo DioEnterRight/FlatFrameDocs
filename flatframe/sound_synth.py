@@ -223,8 +223,9 @@ def _loudnorm(src, dst, target=-20.0):
         ["ffmpeg", "-hide_banner", "-i", str(src), "-af", f"loudnorm=I={target}:TP=-2:LRA=11:print_format=json", "-f", "null", "-"],
         capture_output=True,
         text=True,
+        check=False,
     )
-    m = json.loads(re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr, re.S).group(0))
+    m = json.loads(re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr, re.DOTALL).group(0))
     af = (
         f"loudnorm=I={target}:TP=-2:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
         f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"

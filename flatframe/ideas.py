@@ -22,7 +22,7 @@ CURATED = ROOT / "prompts" / "curated_topics.json"
 CURATED_SCORE = {"curiosity": 9, "uniqueness": 8.5, "hook": 9, "suspense": 8.5, "visual": 9, "payoff": 9, "reliability": 9.5}
 CRITERIA = ("curiosity", "uniqueness", "hook", "suspense", "visual", "payoff", "reliability", "variety")
 PATTERNS = ("impossible situation", "contradiction", "unexpected consequence", "bizarre fact", "question", "strange event")
-BANNED_OPENERS = re.compile(r"^(hi|hey|hello|welcome|today|in this video|did you know|let's|lets|have you ever)\b", re.I)
+BANNED_OPENERS = re.compile(r"^(hi|hey|hello|welcome|today|in this video|did you know|let's|lets|have you ever)\b", re.IGNORECASE)
 
 
 def past(history):
@@ -74,7 +74,7 @@ def weighted(cfg, scores):
     return round(sum(float(scores.get(k, 0)) * w[k] for k in CRITERIA) / sum(w.values()), 2)
 
 
-NICHE = re.compile(r"<!-- packet:niche -->\n(.*?)<!-- /packet -->", re.S)
+NICHE = re.compile(r"<!-- packet:niche -->\n(.*?)<!-- /packet -->", re.DOTALL)
 
 
 def categories(cfg):

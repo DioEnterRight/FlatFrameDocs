@@ -324,9 +324,13 @@ def finalize(cfg, history, now):
             v["published_at"] = now.isoformat(timespec="minutes")
     cutoff = now - dt.timedelta(days=int(cfg["retention"]["keep_releases_days"]))
     for v in history["videos"]:
-        if v.get("status") == "published" and not v.get("release_deleted") and parse_time(v.get("published_at", v["created"])) < cutoff:
-            if run(["gh", "release", "delete", v["tag"], "--yes", "--cleanup-tag"], check=False).returncode == 0:
-                v["release_deleted"] = True
+        if (
+            v.get("status") == "published"
+            and not v.get("release_deleted")
+            and parse_time(v.get("published_at", v["created"])) < cutoff
+            and run(["gh", "release", "delete", v["tag"], "--yes", "--cleanup-tag"], check=False).returncode == 0
+        ):
+            v["release_deleted"] = True
     history["videos"] = history["videos"][-int(cfg["retention"]["history_max_videos"]) :]
     save_history(history)
 
