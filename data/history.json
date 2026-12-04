@@ -596,6 +596,69 @@
       "words": 135,
       "slot": "2026-12-04 10:30",
       "ig_attempts": 1
+    },
+    {
+      "id": "20261204-105925-the-most-successful-pirate-was-a",
+      "tag": "doc-20261204-105925-the-most-successful-pirate-was-a",
+      "created": "2026-12-04T11:11+05:30",
+      "status": "queued",
+      "title": "The Former Prostitute Who Commanded The World's Largest Pirate Fleet",
+      "question": "How did a woman command the world's largest pirate fleet?",
+      "category": "forgotten stories that changed the world",
+      "hook_pattern": "contradiction",
+      "article": "Zheng Yi Sao",
+      "hero": "flag",
+      "locations": [
+        "courtroom",
+        "field",
+        "harbor"
+      ],
+      "qa": {
+        "passed": true,
+        "score": 9.09
+      },
+      "verified_claims": 5,
+      "models": {
+        "used": {
+          "ideator": [
+            "google/gemma-4-26b-a4b-it"
+          ],
+          "critic": [
+            "google/gemini-flash-lite-latest",
+            "google/gemini-3.1-flash-lite-preview",
+            "google/gemini-3.5-flash-lite",
+            "nvidia/poolside/laguna-xs-2.1",
+            "google/gemini-3.1-flash-lite-preview"
+          ],
+          "research": [
+            "google/gemma-4-26b-a4b-it",
+            "nvidia/z-ai/glm-5.3-flash"
+          ],
+          "writer": [
+            "google/gemini-3.1-flash-lite-preview",
+            "google/gemini-robotics-er-2-preview",
+            "google/gemini-3.1-flash-lite-preview",
+            "google/gemini-3.5-flash-lite"
+          ],
+          "director": [
+            "google/gemini-3.1-flash-lite-preview"
+          ],
+          "judge": [
+            "google/gemini-3.1-flash-lite-preview"
+          ]
+        },
+        "tokens": {
+          "ideator": 3718,
+          "critic": 20013,
+          "research": 7845,
+          "writer": 21757,
+          "director": 11618,
+          "judge": 2430
+        },
+        "calls_left": 26,
+        "tokens_left": 332619
+      },
+      "words": 106
     }
   ],
   "missed_slots": [

@@ -61,36 +61,6 @@
       "banked_at": "2026-12-03T11:47:19+00:00"
     },
     {
-      "title": "The Most Successful Pirate Was A Former Prostitute",
-      "question": "How did a woman command the world's largest pirate fleet?",
-      "hook": "A former prostitute commanded the world's largest pirate fleet.",
-      "hook_pattern": "contradiction",
-      "payoff": "Zheng Yi Sao negotiated an amnesty with the Chinese government after leading 40,000 pirates, retiring with all her wealth intact.",
-      "category": "forgotten stories that changed the world",
-      "wikipedia_title": "Zheng Yi Sao",
-      "search": "Zheng Yi Sao pirate queen",
-      "why_visual": "A woman standing on the deck of a massive junk ship surrounded by a sea of pirate vessels.",
-      "visual_metaphors": [
-        "a pirate flag on a high-fashion hat",
-        "a treasure chest overflowing with government documents"
-      ],
-      "pitched_by": "google/gemini-3.1-flash-lite-preview",
-      "scores": {
-        "curiosity": 9.0,
-        "uniqueness": 9.0,
-        "hook": 9.0,
-        "suspense": 8.0,
-        "visual": 9.0,
-        "payoff": 9.0,
-        "reliability": 9.0,
-        "variety": 10.0
-      },
-      "critic_note": "Exceptional subject matter with a rare and satisfying historical resolution.",
-      "scored_by": "google/gemini-3.5-flash-lite",
-      "score": 8.97,
-      "banked_at": "2026-12-04T03:43:22+00:00"
-    },
-    {
       "title": "The Olympic Marathon Where Everyone Almost Died",
       "question": "Why was the 1904 Olympic marathon a complete disaster?",
       "hook": "The 1904 Olympic marathon was a death trap.",
@@ -299,6 +269,186 @@
       "scored_by": "google/gemini-3.5-flash-lite",
       "score": 7.28,
       "banked_at": "2026-12-04T03:43:22+00:00"
+    },
+    {
+      "title": "The Man Who Survived Two Atomic Bombs",
+      "question": "How did Tsutomu Yamaguchi survive both Hiroshima and Nagasaki?",
+      "hook": "Two nuclear explosions could not kill this man.",
+      "hook_pattern": "impossible situation",
+      "payoff": "Tsutomu Yamaguchi was in Hiroshima when the first bomb fell and traveled to Nagasaki just in time for the second.",
+      "category": "unusual survival and achievement stories",
+      "wikipedia_title": "Tsutomu Yamaguchi",
+      "search": "Tsutomu Yamaguchi survivor",
+      "why_visual": "A man walking through two massive mushroom clouds with a very tired expression.",
+      "visual_metaphors": [
+        "a man being bounced like a pinball between two explosions",
+        "a shield made of sheer bad luck"
+      ],
+      "pitched_by": "google/gemma-4-26b-a4b-it",
+      "scores": {
+        "curiosity": 9.0,
+        "uniqueness": 8.0,
+        "hook": 9.0,
+        "suspense": 8.0,
+        "visual": 8.0,
+        "payoff": 9.0,
+        "reliability": 10.0,
+        "variety": 9.523809523809524
+      },
+      "critic_note": "Incredible true survival story with a concrete, verifiable, and deeply shocking payoff.",
+      "scored_by": "google/gemini-flash-lite-latest",
+      "score": 8.87,
+      "banked_at": "2026-12-04T05:41:43+00:00"
+    },
+    {
+      "title": "The Great Emu War That Humanity Lost",
+      "question": "Why did the Australian military fail to kill emus?",
+      "hook": "The army lost a war against birds.",
+      "hook_pattern": "bizarre fact",
+      "payoff": "The Australian military's attempt to cull emus with machine guns in 1932 failed because the birds were too fast and resilient.",
+      "category": "strange but documented historical events",
+      "wikipedia_title": "Emu War",
+      "search": "Emu War 1932 facts",
+      "why_visual": "Soldiers in trenches being outmaneuvered by giant, goofy-looking emus.",
+      "visual_metaphors": [
+        "an emu wearing a tiny general's hat",
+        "machine guns shooting bubbles instead of bullets"
+      ],
+      "pitched_by": "google/gemma-4-26b-a4b-it",
+      "scores": {
+        "curiosity": 9.0,
+        "uniqueness": 7.0,
+        "hook": 9.0,
+        "suspense": 8.0,
+        "visual": 9.0,
+        "payoff": 8.0,
+        "reliability": 10.0,
+        "variety": 6.411764705882353
+      },
+      "critic_note": "High entertainment value and highly visual, though heavily covered on internet media already.",
+      "scored_by": "google/gemini-flash-lite-latest",
+      "score": 8.46,
+      "banked_at": "2026-12-04T05:41:43+00:00"
+    },
+    {
+      "title": "The Most Expensive Mistake in History",
+      "question": "How did a single computer error cost billions?",
+      "hook": "A tiny coding error cost billions of dollars.",
+      "hook_pattern": "contradiction",
+      "payoff": "The Knight Capital Group lost $440 million in just 45 minutes due to a faulty software deployment in 2012.",
+      "category": "engineering failures and successes",
+      "wikipedia_title": "Knight Capital Group",
+      "search": "Knight Capital Group trading glitch",
+      "why_visual": "A digital stock ticker spinning out of control like a runaway carousel.",
+      "visual_metaphors": [
+        "money flying out of a computer screen like birds",
+        "a single domino taking down a skyscraper"
+      ],
+      "pitched_by": "google/gemma-4-26b-a4b-it",
+      "scores": {
+        "curiosity": 8.0,
+        "uniqueness": 7.0,
+        "hook": 9.0,
+        "suspense": 8.0,
+        "visual": 8.0,
+        "payoff": 8.0,
+        "reliability": 10.0,
+        "variety": 7.473684210526316
+      },
+      "critic_note": "Strong corporate disaster story with precise financial figures and a rapid timeline.",
+      "scored_by": "google/gemini-flash-lite-latest",
+      "score": 8.3,
+      "banked_at": "2026-12-04T05:41:43+00:00"
+    },
+    {
+      "title": "The War Started by a Single Wrong Turn",
+      "question": "How did a driver's mistake trigger a global conflict?",
+      "hook": "One wrong turn started the First World War.",
+      "hook_pattern": "impossible situation",
+      "payoff": "Archduke Franz Ferdinand's driver took a wrong turn and stalled the car directly in front of Gavrilo Princip, the assassin.",
+      "category": "historical misunderstandings",
+      "wikipedia_title": "Assassination of Archduke Franz Ferdinand",
+      "search": "Franz Ferdinand driver wrong turn",
+      "why_visual": "A car driving slowly into a tiny target while a clock ticks loudly.",
+      "visual_metaphors": [
+        "a map folding itself into a trap",
+        "a steering wheel turning into a fuse"
+      ],
+      "pitched_by": "google/gemma-4-26b-a4b-it",
+      "scores": {
+        "curiosity": 9.0,
+        "uniqueness": 6.0,
+        "hook": 9.0,
+        "suspense": 8.0,
+        "visual": 8.0,
+        "payoff": 8.0,
+        "reliability": 9.0,
+        "variety": 7.777777777777778
+      },
+      "critic_note": "Classic historical narrative, though widely known rather than deeply surprising.",
+      "scored_by": "google/gemini-flash-lite-latest",
+      "score": 8.18,
+      "banked_at": "2026-12-04T05:41:43+00:00"
+    },
+    {
+      "title": "The Invention That Accidentally Created the Microwave",
+      "question": "How did a melted candy bar lead to a kitchen revolution?",
+      "hook": "A melted chocolate bar changed cooking forever.",
+      "hook_pattern": "unexpected consequence",
+      "payoff": "Percy Spencer noticed a chocolate bar melting in his pocket while working with radar technology, leading to the microwave oven.",
+      "category": "unbelievable inventions and discoveries",
+      "wikipedia_title": "Microwave oven",
+      "search": "Percy Spencer microwave invention",
+      "why_visual": "A scientist standing next to a radar machine with chocolate dripping down his lab coat.",
+      "visual_metaphors": [
+        "a candy bar turning into a lightning bolt",
+        "a microwave oven appearing out of thin air"
+      ],
+      "pitched_by": "google/gemma-4-26b-a4b-it",
+      "scores": {
+        "curiosity": 8.0,
+        "uniqueness": 5.0,
+        "hook": 8.0,
+        "suspense": 7.0,
+        "visual": 8.0,
+        "payoff": 8.0,
+        "reliability": 10.0,
+        "variety": 7.0
+      },
+      "critic_note": "A classic pop-science trivia fact, slightly lacking in unique depth.",
+      "scored_by": "google/gemini-flash-lite-latest",
+      "score": 7.76,
+      "banked_at": "2026-12-04T05:41:43+00:00"
+    },
+    {
+      "title": "The Secret Language of Trees",
+      "question": "How do trees communicate with each other?",
+      "hook": "Trees are talking to each other underground.",
+      "hook_pattern": "bizarre fact",
+      "payoff": "Trees use an underground network of fungi, known as the 'Wood Wide Web', to share nutrients and chemical signals.",
+      "category": "hidden systems behind everyday objects",
+      "wikipedia_title": "Mycorrhizal network",
+      "search": "Wood Wide Web trees communication",
+      "why_visual": "A forest floor opening up to show glowing, pulsing neon threads connecting roots.",
+      "visual_metaphors": [
+        "trees using a giant underground telephone",
+        "roots acting like fiber optic cables"
+      ],
+      "pitched_by": "google/gemma-4-26b-a4b-it",
+      "scores": {
+        "curiosity": 8.0,
+        "uniqueness": 6.0,
+        "hook": 8.0,
+        "suspense": 7.0,
+        "visual": 9.0,
+        "payoff": 8.0,
+        "reliability": 8.0,
+        "variety": 6.0
+      },
+      "critic_note": "Strong biological topic, though standard popular science fare.",
+      "scored_by": "google/gemini-flash-lite-latest",
+      "score": 7.58,
+      "banked_at": "2026-12-04T05:41:43+00:00"
     }
   ],
   "rejected": [
