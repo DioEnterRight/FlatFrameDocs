@@ -429,3 +429,20 @@ def test_short_script_gets_a_full_rewrite_with_a_length_target():
     assert fix and "78 words" in fix and "100-138" in fix and "more short lines" in fix
     ok = {"lines": [{"section": "hook", "speaker": "narrator", "text": "one two three four five six"}] * 18}  # 108
     assert writer.length_fix(w, ok) is None
+
+
+def test_manual_youtube_mode_runs_post_only_when_a_hand_off_is_allowed(cfg, fakes, monkeypatch):
+    """manual YouTube mode used to pass the Post gate on every cron run while any queued video waited for YouTube,
+    though youtube_step hands over at most youtube_channel_daily_cap videos per rolling 24 h"""
+    from flatframe import gate
+
+    cfg["publish"]["youtube_mode"] = "manual"
+    h = hist(1)
+    h["videos"][0].update(slot="2026-11-26 07:30", ig_state="posted")  # no Instagram slot work left
+    now = dt.datetime(2026, 11, 26, 9, 0, tzinfo=IST)
+    monkeypatch.setattr(gate.schedule, "due", lambda cfg, used, now: (None, []))  # no Instagram slot work either
+    monkeypatch.setattr(gate.yt_guard.Guard, "successes_24h", lambda self: [])
+    assert gate.post_gate(cfg, h, now)
+    cap = int(cfg["publish"]["youtube_channel_daily_cap"])
+    monkeypatch.setattr(gate.yt_guard.Guard, "successes_24h", lambda self: [{}] * cap)
+    assert not gate.post_gate(cfg, h, now)
