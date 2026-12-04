@@ -529,7 +529,8 @@
       },
       "words": 96,
       "slot": "2026-12-04 07:30",
-      "ig_attempts": 1
+      "ig_attempts": 2,
+      "ig_state": "manual_notified"
     }
   ],
   "missed_slots": [
