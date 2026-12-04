@@ -74,7 +74,8 @@ storyboard and QA.
 The schedules start by themselves once the workflows are on `main`:
 
 - **Make video** runs every hour (UTC grid) and keeps `schedule.make_ahead` (2) videos ready.
-- **Post video** runs every 30 minutes and posts the Instagram slot that is due (01:30, 04:30 … 22:30 IST).
+- **Post video** runs on the slot minutes (UTC cron in `post-video.yml`) and posts the Instagram slot that is due
+  (01:30, 04:30 … 22:30 IST). With no video ready it waits up to 45 min for the running Make before the slot is missed.
 
 YouTube: uploads only when `yt_guard` clears it — by default **one upload per rolling 24 hours**, the best QA-passed video
 of the last 48 hours. While your Google API project is not audited, YouTube keeps API uploads private; the bot then opens

@@ -1,12 +1,16 @@
 name: Post video
 
-# Every 30 min: Instagram posts the slot that is due (never missed slots later), YouTube asks the safety controller
-# (flatframe/yt_guard.py). The manual button posts the oldest ready video to Instagram now; it cannot force YouTube.
-# `scheduled=true` behaves like the timer (posts only when the gate says a slot is due): Make sets it, and it covers a
-# stalled GitHub cron.
+# On the slot minutes (cron below): Instagram posts the slot that is due (never missed slots later), YouTube asks the
+# safety controller (flatframe/yt_guard.py). The manual button posts the oldest ready video to Instagram now; it cannot
+# force YouTube. `scheduled=true` behaves like the timer (posts only when the gate says a slot is due): Make sets it when
+# a video is ready, and tools/ticker.py sets it to cover a stalled GitHub cron.
 on:
   schedule:
-    - cron: "7,37 * * * *"
+    # The slots (config.yaml schedule, IST = UTC+5:30) are at :00 UTC. :50 is slot - GRACE (tools/ticker.py), so when
+    # GitHub's cron stalls the ticker starts Post right on the slot. :02 posts the slot when the cron works (the :50 run
+    # finds nothing due, and because it ran the ticker stays quiet). :32 is a mid-hour retry. tests/test_ticker.py fails
+    # and names the minutes needed when the slot times change.
+    - cron: "2,32,50 * * * *"
   workflow_dispatch:
     inputs:
       scheduled:

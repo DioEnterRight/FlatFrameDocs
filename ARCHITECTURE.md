@@ -17,8 +17,8 @@ Make workflow (hourly gate)                                   out/<id>/  (every 
 10 qa.py          17 measured gates + optional vision judge                                           qa.json sheet.jpg
 11 metadata.py    title (checked), description with sources, hashtags, disclosure                    meta.json
 12 queue.py       (write token) GitHub Release + history entry `queued`                               ready.json → Release
-Post workflow (every 30 min)
-13 publish.py     Instagram: due slot → oldest ready video (daily cap, no catch-up)
+Post workflow (on the slot minutes)
+13 publish.py     Instagram: due slot → oldest ready video (daily cap, no catch-up; none ready: waits ≤ 45 min for Make)
                   YouTube: yt_guard.pick_candidate → reconcile with channel → clearance → ONE insert → ledger
 Ticker workflow (always on, ~5.75 h per run, queues its successor)
    tools/ticker.py  when GitHub's cron stalls: starts Make (chain) / Post (scheduled) at their cron times; idle otherwise
