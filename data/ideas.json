@@ -31,66 +31,6 @@
       "banked_at": "2026-12-01T13:44:43+00:00"
     },
     {
-      "title": "The American City That Rose Six Feet High",
-      "question": "How did 19th-century engineers lift the entire city of Chicago?",
-      "hook": "Engineers are lifting the entire city of Chicago.",
-      "hook_pattern": "impossible situation",
-      "payoff": "To install a modern sewer system, thousands of jackscrews raised entire blocks of buildings while businesses stayed open inside.",
-      "category": "engineering failures and successes",
-      "wikipedia_title": "Raising of Chicago",
-      "search": "Raising of Chicago 1850s",
-      "why_visual": "We see massive brick buildings resting on thousands of tiny spinning jackscrews while people walk into the front doors.",
-      "visual_metaphors": [
-        "a building wearing high heels",
-        "a waiter balancing a tray on a rising platform"
-      ],
-      "pitched_by": "google/gemini-3-flash-preview",
-      "scores": {
-        "curiosity": 8.0,
-        "uniqueness": 7.0,
-        "hook": 8.0,
-        "suspense": 7.0,
-        "visual": 9.0,
-        "payoff": 8.0,
-        "reliability": 10.0,
-        "variety": 8.0
-      },
-      "critic_note": "Strong engineering narrative with a highly satisfying visual of a city on jackscrews.",
-      "scored_by": "google/gemini-3-flash-preview",
-      "score": 8.2,
-      "banked_at": "2026-12-01T16:52:47+00:00"
-    },
-    {
-      "title": "The Island Lighthouse Where Three Keepers Vanished Without Trace",
-      "question": "What happened to the three lighthouse keepers of Flannan Isles?",
-      "hook": "Three lighthouse keepers vanish leaving a half-eaten meal behind.",
-      "hook_pattern": "strange event",
-      "payoff": "An unexpected freak storm wave struck an unsecured cliff platform, sweeping all three men into the ocean simultaneously.",
-      "category": "events that seemed impossible but have a factual explanation",
-      "wikipedia_title": "Flannan Isles Lighthouse",
-      "search": "Flannan Isles Lighthouse disappearances",
-      "why_visual": "An empty dining table with warm food inside a stormy lighthouse on a jagged island cliff.",
-      "visual_metaphors": [
-        "a massive watery hand reaching onto a cliff",
-        "an empty chair ticking next to a grandfather clock"
-      ],
-      "pitched_by": "google/gemini-3.6-flash",
-      "scores": {
-        "curiosity": 8.0,
-        "uniqueness": 6.0,
-        "hook": 8.0,
-        "suspense": 8.0,
-        "visual": 8.0,
-        "payoff": 7.0,
-        "reliability": 7.0,
-        "variety": 7.0
-      },
-      "critic_note": "The 'half-eaten meal' detail is a disproven myth from early urban legends that undermines factual accuracy.",
-      "scored_by": "google/gemini-3.6-flash",
-      "score": 7.37,
-      "banked_at": "2026-12-03T11:47:19+00:00"
-    },
-    {
       "title": "The Uncontrollable Laughter Outbreak That Closed Dozens of Schools",
       "question": "How did a contagious wave of laughter spread through entire villages?",
       "hook": "A sudden laughing outbreak forces ninety schools to close.",
@@ -119,93 +59,9 @@
       "scored_by": "google/gemini-3.6-flash",
       "score": 7.0,
       "banked_at": "2026-12-03T11:47:19+00:00"
-    },
-    {
-      "title": "How a Single Error Deleted the Internet",
-      "question": "What happens when a routing mistake goes global?",
-      "hook": "A tiny mistake breaks the entire internet.",
-      "hook_pattern": "unexpected consequence",
-      "payoff": "BGP routing errors can cause massive outages, where large chunks of the web become unreachable due to incorrect path instructions.",
-      "category": "hidden systems behind everyday objects",
-      "wikipedia_title": "Border Gateway Protocol",
-      "search": "BGP routing error outage",
-      "why_visual": "A digital map of the world where glowing lines suddenly snap and go dark.",
-      "visual_metaphors": [
-        "data packets hitting a brick wall",
-        "the internet as a collapsing web of light"
-      ],
-      "pitched_by": "google/gemma-4-26b-a4b-it",
-      "scores": {
-        "curiosity": 7.0,
-        "uniqueness": 6.0,
-        "hook": 8.0,
-        "suspense": 7.0,
-        "visual": 8.0,
-        "payoff": 7.0,
-        "reliability": 8.0,
-        "variety": 8.947368421052632
-      },
-      "critic_note": "BGP hijacks are real, visual, and explainable in 45 seconds; risk is technical jargon alienating viewers if not simplified ruthlessly.",
-      "scored_by": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
-      "score": 7.44,
-      "banked_at": "2026-12-03T22:45:44+00:00"
-    },
-    {
-      "title": "The War That Lasted 335 Years Without Fighting",
-      "question": "Why was there a three-century war with zero casualties?",
-      "hook": "A war rages for three hundred years without fighting.",
-      "hook_pattern": "contradiction",
-      "payoff": "The Three Hundred and Thirty Five Years' War was a state of war between the Netherlands and the Isles of Scilly that was simply forgotten.",
-      "category": "historical misunderstandings",
-      "wikipedia_title": "Three Hundred and Thirty Five Years' War",
-      "search": "Three Hundred and Thirty Five Years' War",
-      "why_visual": "Old soldiers sitting around a table for centuries while dust piles up on their muskets.",
-      "visual_metaphors": [
-        "a war drum gathering thick cobwebs",
-        "a peace treaty being used as a coaster"
-      ],
-      "pitched_by": "google/gemma-4-26b-a4b-it",
-      "scores": {
-        "curiosity": 8.0,
-        "uniqueness": 7.0,
-        "hook": 8.0,
-        "suspense": 6.0,
-        "visual": 8.0,
-        "payoff": 7.0,
-        "reliability": 8.0,
-        "variety": 4.375
-      },
-      "critic_note": "The bureaucratic absurdity is a strong visual metaphor; risk is the payoff feels like a paperwork joke rather than a story.",
-      "scored_by": "nvidia/nvidia/nemotron-3-ultra-550b-a55b",
-      "score": 7.22,
-      "banked_at": "2026-12-03T22:45:44+00:00"
     }
   ],
   "rejected": [
-    {
-      "title": "The Soda Company That Changed Its Recipe and Panicked",
-      "why": "script scored 5.0 (< 7.0) after rewrites"
-    },
-    {
-      "title": "The Soda Company That Owned a Massive Navy",
-      "why": "rejected: only 1 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
-    },
-    {
-      "title": "The Most Chaotic Olympic Marathon in Human History",
-      "why": "script scored 5.0 (< 7.0) after rewrites"
-    },
-    {
-      "title": "The World War II Bombs Guided by Pigeons",
-      "why": "script failed the rules after rewrites: 76 words; needs 100-138 for 40-50 seconds; the ending must call back to the opening image (reuse a word from the hook or the hero object)"
-    },
-    {
-      "title": "The Dead Homeless Man Who Fooled the Nazis",
-      "why": "quality control failed: visual judge"
-    },
-    {
-      "title": "The Summer When People Danced Until They Collapsed",
-      "why": "rejected: the payoff (the answer) is not verified"
-    },
     {
       "title": "The Most Dangerous Olympic Race In History",
       "why": "script scored 5.0 (< 7.0) after rewrites"
@@ -421,6 +277,30 @@
     {
       "title": "The Pigeon Pilots That Guided American Missiles",
       "why": "script failed the rules after rewrites: line 10 gives away the answer before the reveal; line 12 gives away the answer before the reveal; line 13 gives away the answer before the reveal; line 5 has fa"
+    },
+    {
+      "title": "The Secret Plan to Steer Missiles Using Live Pigeons",
+      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The American City That Rose Six Feet High",
+      "why": "only 2 cited pages of 'Raising of Chicago' could be read (need 3)"
+    },
+    {
+      "title": "The War That Lasted 335 Years Without Fighting",
+      "why": "rejected: the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Island Lighthouse Where Three Keepers Vanished Without Trace",
+      "why": "script failed the rules after rewrites: the skit must start by about second 25 (within the first ~70 words)"
+    },
+    {
+      "title": "When One Flower Bulb Cost a House",
+      "why": "script scored 4.29 (< 7.0) after rewrites"
+    },
+    {
+      "title": "How a Single Error Deleted the Internet",
+      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
     }
   ]
 }

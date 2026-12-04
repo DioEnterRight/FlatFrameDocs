@@ -590,36 +590,6 @@
   ],
   "rejected": [
     {
-      "title": "The Man Who Sold The Eiffel Tower Twice",
-      "why": "script scored 5.0 (< 7.0) after rewrites",
-      "at": "2026-11-30T07:12+05:30"
-    },
-    {
-      "title": "The Pig That Almost Started a War",
-      "why": "script failed the rules after rewrites: line 10 gives away the answer before the reveal; line 11 has facts no cited claim supports: name 'case'",
-      "at": "2026-11-30T07:12+05:30"
-    },
-    {
-      "title": "The Military Scheme to Guide Missiles With Pigeons",
-      "why": "rejected: nothing verified for the hook",
-      "at": "2026-11-30T08:53+05:30"
-    },
-    {
-      "title": "The Medieval Italian War Fought Over a Bucket",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-30T08:53+05:30"
-    },
-    {
-      "title": "The Mass Laughter Outbreak That Shut Down Schools",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-30T08:53+05:30"
-    },
-    {
-      "title": "The Deadly Volcanic Winter That Erased Summer Worldwide",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified",
-      "at": "2026-11-30T08:53+05:30"
-    },
-    {
       "title": "The Ship Found Sailing With Nobody Aboard",
       "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified",
       "at": "2026-11-30T08:53+05:30"
@@ -1088,6 +1058,36 @@
       "title": "The Pigeon Pilots That Guided American Missiles",
       "why": "script failed the rules after rewrites: line 10 gives away the answer before the reveal; line 12 gives away the answer before the reveal; line 13 gives away the answer before the reveal; line 5 has facts no cited claim supports: name 'army', number 62",
       "at": "2026-12-04T03:59+05:30"
+    },
+    {
+      "title": "The Secret Plan to Steer Missiles Using Live Pigeons",
+      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified",
+      "at": "2026-12-04T05:59+05:30"
+    },
+    {
+      "title": "The American City That Rose Six Feet High",
+      "why": "only 2 cited pages of 'Raising of Chicago' could be read (need 3)",
+      "at": "2026-12-04T05:59+05:30"
+    },
+    {
+      "title": "The War That Lasted 335 Years Without Fighting",
+      "why": "rejected: the payoff (the answer) is not verified",
+      "at": "2026-12-04T05:59+05:30"
+    },
+    {
+      "title": "The Island Lighthouse Where Three Keepers Vanished Without Trace",
+      "why": "script failed the rules after rewrites: the skit must start by about second 25 (within the first ~70 words)",
+      "at": "2026-12-04T05:59+05:30"
+    },
+    {
+      "title": "When One Flower Bulb Cost a House",
+      "why": "script scored 4.29 (< 7.0) after rewrites",
+      "at": "2026-12-04T05:59+05:30"
+    },
+    {
+      "title": "How a Single Error Deleted the Internet",
+      "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
+      "at": "2026-12-04T05:59+05:30"
     }
   ]
 }
