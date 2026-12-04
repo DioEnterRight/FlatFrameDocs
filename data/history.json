@@ -531,6 +531,69 @@
       "slot": "2026-12-04 07:30",
       "ig_attempts": 2,
       "ig_state": "manual_notified"
+    },
+    {
+      "id": "20261204-085903-the-massive-balloon-disaster-tha",
+      "tag": "doc-20261204-085903-the-massive-balloon-disaster-tha",
+      "created": "2026-12-04T09:13+05:30",
+      "status": "queued",
+      "title": "The Massive Balloon Disaster That Grounded Cleveland",
+      "question": "Why did Cleveland release 1.5 million balloons at once?",
+      "category": "engineering failures",
+      "hook_pattern": "unexpected consequence",
+      "article": "Balloonfest '86",
+      "hero": "lightbulb",
+      "locations": [
+        "city_night",
+        "harbor",
+        "office"
+      ],
+      "qa": {
+        "passed": true,
+        "score": 8.5
+      },
+      "verified_claims": 9,
+      "models": {
+        "used": {
+          "ideator": [
+            "google/gemini-3.1-flash-lite-preview"
+          ],
+          "critic": [
+            "google/gemini-3.5-flash-lite",
+            "ovh/Qwen3.6-27B",
+            "nvidia/poolside/laguna-xs-2.1",
+            "google/gemini-3.1-flash-lite-preview",
+            "google/gemini-3.5-flash-lite"
+          ],
+          "research": [
+            "google/gemini-3.5-flash-lite",
+            "google/gemini-3.5-flash-lite"
+          ],
+          "writer": [
+            "google/gemini-3.5-flash-lite",
+            "google/gemini-3.5-flash-lite",
+            "google/gemma-4-26b-a4b-it",
+            "nvidia/nvidia/nemotron-3-ultra-550b-a55b"
+          ],
+          "director": [
+            "google/gemini-3.5-flash-lite"
+          ],
+          "judge": [
+            "google/gemini-3.1-flash-lite-preview"
+          ]
+        },
+        "tokens": {
+          "ideator": 3590,
+          "critic": 24300,
+          "research": 4153,
+          "writer": 26182,
+          "director": 13235,
+          "judge": 2454
+        },
+        "calls_left": 25,
+        "tokens_left": 326086
+      },
+      "words": 135
     }
   ],
   "missed_slots": [

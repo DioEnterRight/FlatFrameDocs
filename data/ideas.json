@@ -59,6 +59,246 @@
       "scored_by": "google/gemini-3.6-flash",
       "score": 7.0,
       "banked_at": "2026-12-03T11:47:19+00:00"
+    },
+    {
+      "title": "The Most Successful Pirate Was A Former Prostitute",
+      "question": "How did a woman command the world's largest pirate fleet?",
+      "hook": "A former prostitute commanded the world's largest pirate fleet.",
+      "hook_pattern": "contradiction",
+      "payoff": "Zheng Yi Sao negotiated an amnesty with the Chinese government after leading 40,000 pirates, retiring with all her wealth intact.",
+      "category": "forgotten stories that changed the world",
+      "wikipedia_title": "Zheng Yi Sao",
+      "search": "Zheng Yi Sao pirate queen",
+      "why_visual": "A woman standing on the deck of a massive junk ship surrounded by a sea of pirate vessels.",
+      "visual_metaphors": [
+        "a pirate flag on a high-fashion hat",
+        "a treasure chest overflowing with government documents"
+      ],
+      "pitched_by": "google/gemini-3.1-flash-lite-preview",
+      "scores": {
+        "curiosity": 9.0,
+        "uniqueness": 9.0,
+        "hook": 9.0,
+        "suspense": 8.0,
+        "visual": 9.0,
+        "payoff": 9.0,
+        "reliability": 9.0,
+        "variety": 10.0
+      },
+      "critic_note": "Exceptional subject matter with a rare and satisfying historical resolution.",
+      "scored_by": "google/gemini-3.5-flash-lite",
+      "score": 8.97,
+      "banked_at": "2026-12-04T03:43:22+00:00"
+    },
+    {
+      "title": "The Olympic Marathon Where Everyone Almost Died",
+      "question": "Why was the 1904 Olympic marathon a complete disaster?",
+      "hook": "The 1904 Olympic marathon was a death trap.",
+      "hook_pattern": "bizarre fact",
+      "payoff": "Runners suffered from strychnine poisoning, dehydration, and being chased by stray dogs, with only 14 of 32 competitors finishing.",
+      "category": "historical misunderstandings",
+      "wikipedia_title": "Athletics at the 1904 Summer Olympics – Men's marathon",
+      "search": "1904 Olympic marathon disaster",
+      "why_visual": "Runners stumbling through dust while drinking rat poison to 'boost performance'.",
+      "visual_metaphors": [
+        "a runner chasing a car",
+        "a water bottle filled with poison"
+      ],
+      "pitched_by": "google/gemini-3.1-flash-lite-preview",
+      "scores": {
+        "curiosity": 9.0,
+        "uniqueness": 8.0,
+        "hook": 9.0,
+        "suspense": 9.0,
+        "visual": 9.0,
+        "payoff": 9.0,
+        "reliability": 9.0,
+        "variety": 6.473684210526316
+      },
+      "critic_note": "Extremely rich in dark comedy and bizarre visual gags that fit the 2D format perfectly.",
+      "scored_by": "google/gemini-3.5-flash-lite",
+      "score": 8.67,
+      "banked_at": "2026-12-04T03:43:22+00:00"
+    },
+    {
+      "title": "The Radioactive Boy Scout Who Built A Reactor",
+      "question": "How did a teenager build a nuclear reactor in his shed?",
+      "hook": "A teenager builds a nuclear reactor in his shed.",
+      "hook_pattern": "impossible situation",
+      "payoff": "David Hahn scavenged americium from smoke detectors and radium from clocks, eventually triggering a radioactive cleanup by the EPA.",
+      "category": "unbelievable inventions",
+      "wikipedia_title": "David Hahn",
+      "search": "David Hahn nuclear reactor",
+      "why_visual": "We see a boy collecting household items and assembling a glowing, dangerous pile.",
+      "visual_metaphors": [
+        "a smoke detector wearing a lab coat",
+        "a backyard shed with a glowing green aura"
+      ],
+      "pitched_by": "google/gemini-3.1-flash-lite-preview",
+      "scores": {
+        "curiosity": 9.0,
+        "uniqueness": 8.0,
+        "hook": 9.0,
+        "suspense": 8.0,
+        "visual": 9.0,
+        "payoff": 8.0,
+        "reliability": 9.0,
+        "variety": 7.0
+      },
+      "critic_note": "Great premise, but requires careful handling to avoid glorifying dangerous amateur science.",
+      "scored_by": "google/gemini-3.5-flash-lite",
+      "score": 8.46,
+      "banked_at": "2026-12-04T03:43:22+00:00"
+    },
+    {
+      "title": "The Dancing Plague That Refused To Stop",
+      "question": "Why did hundreds of people dance until they died?",
+      "hook": "The people of Strasbourg could not stop dancing.",
+      "hook_pattern": "impossible situation",
+      "payoff": "The 1518 dancing plague, a mass psychogenic illness, left residents dancing for days until they collapsed from exhaustion and heart failure.",
+      "category": "unusual human behaviour",
+      "wikipedia_title": "Dancing plague of 1518",
+      "search": "dancing plague of 1518",
+      "why_visual": "A crowd in 16th-century clothes dancing hysterically in a town square while town officials watch in fear.",
+      "visual_metaphors": [
+        "shoes wearing out until feet are bare",
+        "music notes acting like chains"
+      ],
+      "pitched_by": "google/gemini-3.1-flash-lite-preview",
+      "scores": {
+        "curiosity": 9.0,
+        "uniqueness": 8.0,
+        "hook": 9.0,
+        "suspense": 8.0,
+        "visual": 9.0,
+        "payoff": 8.0,
+        "reliability": 8.0,
+        "variety": 5.0
+      },
+      "critic_note": "Creepy, surreal, and visually striking, though historical medical accuracy is debated.",
+      "scored_by": "google/gemini-3.5-flash-lite",
+      "score": 8.13,
+      "banked_at": "2026-12-04T03:43:22+00:00"
+    },
+    {
+      "title": "The Country That Declared War On Emus",
+      "question": "How did the Australian military lose a war to birds?",
+      "hook": "Australia deployed the military to fight giant birds.",
+      "hook_pattern": "contradiction",
+      "payoff": "The 1932 Emu War saw soldiers firing machine guns at emus, but the birds were so fast and resilient the military retreated in defeat.",
+      "category": "unusual human behaviour",
+      "wikipedia_title": "Emu War",
+      "search": "Emu War Australia",
+      "why_visual": "Soldiers in a truck trying to aim a gun at a mob of sprinting emus.",
+      "visual_metaphors": [
+        "an emu wearing a military helmet",
+        "a machine gun bouncing off feathers"
+      ],
+      "pitched_by": "google/gemini-3.1-flash-lite-preview",
+      "scores": {
+        "curiosity": 8.0,
+        "uniqueness": 7.0,
+        "hook": 8.0,
+        "suspense": 7.0,
+        "visual": 9.0,
+        "payoff": 7.0,
+        "reliability": 9.0,
+        "variety": 7.333333333333333
+      },
+      "critic_note": "Extremely familiar internet meme topic, which hurts its uniqueness score.",
+      "scored_by": "google/gemini-3.5-flash-lite",
+      "score": 7.84,
+      "banked_at": "2026-12-04T03:43:22+00:00"
+    },
+    {
+      "title": "The Man Who Sold The Brooklyn Bridge",
+      "question": "How did George Parker sell the bridge twice a week?",
+      "hook": "George Parker sold the Brooklyn Bridge repeatedly.",
+      "hook_pattern": "bizarre fact",
+      "payoff": "By creating fake ownership documents and targeting gullible immigrants, Parker successfully 'sold' the landmark multiple times before being caught.",
+      "category": "strange but documented historical events",
+      "wikipedia_title": "George C. Parker",
+      "search": "George C. Parker Brooklyn Bridge",
+      "why_visual": "A man in a 1900s suit shaking hands with a victim while handing over a fake deed.",
+      "visual_metaphors": [
+        "the bridge in a cardboard box",
+        "money turning into confetti"
+      ],
+      "pitched_by": "google/gemini-3.1-flash-lite-preview",
+      "scores": {
+        "curiosity": 8.0,
+        "uniqueness": 7.0,
+        "hook": 8.0,
+        "suspense": 7.0,
+        "visual": 8.0,
+        "payoff": 7.0,
+        "reliability": 8.0,
+        "variety": 5.888888888888889
+      },
+      "critic_note": "Classic historical anecdote, but borders on urban legend territory for casual viewers.",
+      "scored_by": "google/gemini-3.5-flash-lite",
+      "score": 7.45,
+      "banked_at": "2026-12-04T03:43:22+00:00"
+    },
+    {
+      "title": "The Failed Business That Invented The Slinky",
+      "question": "How did a mechanical failure become a global toy?",
+      "hook": "A failed naval spring became a global toy.",
+      "hook_pattern": "unexpected origins",
+      "payoff": "Richard James accidentally dropped a tension spring meant for ship instruments, watched it 'walk', and realized its potential as a children's toy.",
+      "category": "weird business decisions",
+      "wikipedia_title": "Slinky",
+      "search": "history of the Slinky",
+      "why_visual": "A metal spring falling off a shelf and gracefully walking down a set of stairs.",
+      "visual_metaphors": [
+        "a ship part growing a smiley face",
+        "stairs turning into a slide"
+      ],
+      "pitched_by": "google/gemini-3.1-flash-lite-preview",
+      "scores": {
+        "curiosity": 7.0,
+        "uniqueness": 6.0,
+        "hook": 7.0,
+        "suspense": 6.0,
+        "visual": 8.0,
+        "payoff": 7.0,
+        "reliability": 9.0,
+        "variety": 9.5
+      },
+      "critic_note": "A bit cliché for an invention story, though inherently toy-like and visual.",
+      "scored_by": "google/gemini-3.5-flash-lite",
+      "score": 7.4,
+      "banked_at": "2026-12-04T03:43:22+00:00"
+    },
+    {
+      "title": "The Small Town That Voted For A Dog",
+      "question": "How did a dog become the mayor of Rabbit Hash?",
+      "hook": "The voters of Rabbit Hash elected a dog mayor.",
+      "hook_pattern": "strange real-world coincidence",
+      "payoff": "Since 1998, the town has held a fundraising election where people buy votes, consistently electing dogs as a charitable tradition.",
+      "category": "unusual human behaviour",
+      "wikipedia_title": "Rabbit Hash, Kentucky",
+      "search": "Rabbit Hash dog mayor",
+      "why_visual": "A golden retriever sitting at a desk with a ballot box and a tiny tie.",
+      "visual_metaphors": [
+        "a dog wearing a mayoral sash",
+        "a bone replacing a gavel"
+      ],
+      "pitched_by": "google/gemini-3.1-flash-lite-preview",
+      "scores": {
+        "curiosity": 7.0,
+        "uniqueness": 6.0,
+        "hook": 7.0,
+        "suspense": 6.0,
+        "visual": 8.0,
+        "payoff": 7.0,
+        "reliability": 9.0,
+        "variety": 8.0
+      },
+      "critic_note": "A bit of a well-worn internet fun fact, limiting its novelty.",
+      "scored_by": "google/gemini-3.5-flash-lite",
+      "score": 7.28,
+      "banked_at": "2026-12-04T03:43:22+00:00"
     }
   ],
   "rejected": [
