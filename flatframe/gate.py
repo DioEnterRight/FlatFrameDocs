@@ -26,8 +26,14 @@ def post_gate(cfg, hist, now):
     slot, missed = schedule.due(cfg, schedule.used_slots(hist), now)
     if slot and schedule.waiting(cfg, hist, slot, now):
         slot = None  # nothing ready yet: the running Make starts Post when its video is queued
-    yt = yt_guard.Guard(cfg, now=now).quick_ok() and any(v.get("yt_state") is None and (v.get("qa") or {}).get("passed") for v in queued)
-    manual_yt = cfg["publish"]["youtube_mode"] == "manual" and any(v.get("yt_state") is None for v in queued)
+    guard = yt_guard.Guard(cfg, now=now)
+    yt = guard.quick_ok() and any(v.get("yt_state") is None and (v.get("qa") or {}).get("passed") for v in queued)
+    # manual mode hands one video a day to the owner (youtube_step): no run while today's hand-off is still in the cap
+    manual_yt = (
+        cfg["publish"]["youtube_mode"] == "manual"
+        and any(v.get("yt_state") is None for v in queued)
+        and len(guard.successes_24h()) < int(cfg["publish"]["youtube_channel_daily_cap"])
+    )
     return bool(ig_busy or slot or missed or yt or manual_yt)
 
 
