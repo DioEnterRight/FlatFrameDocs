@@ -1,0 +1,6 @@
+# Python format + lint settings (ruff). Owner toolkit skills under .claude/skills and Markdown left as shipped.
+line-length = 160
+extend-exclude = ["node_modules", ".claude", "*.md"]
+
+[format]
+quote-style = "preserve"

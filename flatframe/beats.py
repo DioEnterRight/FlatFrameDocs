@@ -15,6 +15,7 @@ what it can and reporting the rest:
   * effects on about a third of scenes, matched to tone; hard cuts >= 85 % of transitions
   * the hero object in every section and the last image returns to the opening one
 """
+
 import copy
 import re
 
@@ -24,7 +25,7 @@ from .common import norm_text, words_of
 FPS = 30
 W, H, WORLD_W, CAST_Y = 1080, 1920, 1404, 1530
 BASE_SCALE = 1.3
-ZOOM = {"wide": 1.0, "medium": 1.5, "close": 2.8}   # vertical frame: medium puts a full body at ~44 % height
+ZOOM = {"wide": 1.0, "medium": 1.5, "close": 2.8}  # vertical frame: medium puts a full body at ~44 % height
 
 
 def fr(sec):
@@ -49,23 +50,45 @@ def build_cast(board):
     for i, c in enumerate(board.get("cast") or []):
         cid = re.sub(r"[^a-z0-9_]", "", str(c.get("id", f"c{i}")).lower()) or f"c{i}"
         if c.get("creature") in K.CREATURES or c.get("type") == "creature":
-            cast.append({"id": cid, "name": c.get("name", ""), "skin": "#000", "hair": {"style": "bald", "color": "#000"},
-                         "outfit": {"kind": "sweater", "color": _color(c.get("color"), "#6B5E4E"), "accent": "#000"},
-                         "creature": c.get("creature") if c.get("creature") in K.CREATURES else "bird"})
+            cast.append(
+                {
+                    "id": cid,
+                    "name": c.get("name", ""),
+                    "skin": "#000",
+                    "hair": {"style": "bald", "color": "#000"},
+                    "outfit": {"kind": "sweater", "color": _color(c.get("color"), "#6B5E4E"), "accent": "#000"},
+                    "creature": c.get("creature") if c.get("creature") in K.CREATURES else "bird",
+                }
+            )
             continue
-        cast.append({
-            "id": cid, "name": str(c.get("name", ""))[:40],
-            "skin": c.get("skin") if c.get("skin") in K.SKINS else K.SKINS[(i * 3 + 1) % len(K.SKINS)],
-            "hair": {"style": c.get("hair") if c.get("hair") in K.HAIR else K.HAIR[i % 6],
-                     "color": _color(c.get("hair_color"), ["#3B2A20", "#7A3B2E", "#2B2B2B", "#8C6A4F", "#C9A35A"][i % 5])},
-            "outfit": {"kind": c.get("outfit") if c.get("outfit") in K.OUTFITS else K.OUTFITS[i % len(K.OUTFITS)],
-                       "color": _color(c.get("outfit_color"), ["#4A6B6E", "#2C3E50", "#8C7F55", "#6E4726", "#7B4A5E"][i % 5]),
-                       "accent": _color(c.get("accent_color"), ["#C33631", "#F4F1EA", "#5A4A2E", "#E8C547"][i % 4])},
-            "glasses": c.get("glasses") if c.get("glasses") in ("none", "round", "square") else "none",
-        })
+        cast.append(
+            {
+                "id": cid,
+                "name": str(c.get("name", ""))[:40],
+                "skin": c.get("skin") if c.get("skin") in K.SKINS else K.SKINS[(i * 3 + 1) % len(K.SKINS)],
+                "hair": {
+                    "style": c.get("hair") if c.get("hair") in K.HAIR else K.HAIR[i % 6],
+                    "color": _color(c.get("hair_color"), ["#3B2A20", "#7A3B2E", "#2B2B2B", "#8C6A4F", "#C9A35A"][i % 5]),
+                },
+                "outfit": {
+                    "kind": c.get("outfit") if c.get("outfit") in K.OUTFITS else K.OUTFITS[i % len(K.OUTFITS)],
+                    "color": _color(c.get("outfit_color"), ["#4A6B6E", "#2C3E50", "#8C7F55", "#6E4726", "#7B4A5E"][i % 5]),
+                    "accent": _color(c.get("accent_color"), ["#C33631", "#F4F1EA", "#5A4A2E", "#E8C547"][i % 4]),
+                },
+                "glasses": c.get("glasses") if c.get("glasses") in ("none", "round", "square") else "none",
+            }
+        )
     if not cast:
-        cast.append({"id": "narr", "name": "", "skin": "#E8B48A", "hair": {"style": "side_part", "color": "#3B2A20"},
-                     "outfit": {"kind": "suit", "color": "#2C3E50", "accent": "#C33631"}, "glasses": "none"})
+        cast.append(
+            {
+                "id": "narr",
+                "name": "",
+                "skin": "#E8B48A",
+                "hair": {"style": "side_part", "color": "#3B2A20"},
+                "outfit": {"kind": "suit", "color": "#2C3E50", "accent": "#C33631"},
+                "glasses": "none",
+            }
+        )
     return cast
 
 
@@ -112,15 +135,18 @@ def cam_view(cam, t):
 
 def framing_ok(shot, cast_by_id, margin=0.02):
     """Fully in or fully out (skill 5.5): every character stays inside the frame at start, middle and end."""
-    actors = [a for a in shot.get("actors", []) if a.get("pose") != "running" and a.get("count", 1) == 1
-              and not (shot.get("ots") and a["id"] == shot["ots"]["near"]) and a.get("enterAt") is None]
+    actors = [
+        a
+        for a in shot.get("actors", [])
+        if a.get("pose") != "running" and a.get("count", 1) == 1 and not (shot.get("ots") and a["id"] == shot["ots"]["near"]) and a.get("enterAt") is None
+    ]
     close = shot["camera"]["framing"] == "close"
     for t in (0, 0.5, 1):
         x0, x1, y0, y1 = cam_view(shot["camera"], t)
         mx, my = (x1 - x0) * margin, (y1 - y0) * margin
         for a in actors:
             ax0, ax1, ay0, ay1 = actor_box(a, cast_by_id)
-            if close:   # an earned close-up frames the head; the body may leave the frame
+            if close:  # an earned close-up frames the head; the body may leave the frame
                 s = BASE_SCALE * a.get("scale", 1)
                 ax0, ax1, ay0, ay1 = a["x"] * WORLD_W - 95 * s, a["x"] * WORLD_W + 95 * s, CAST_Y - 430 * s, CAST_Y - 240 * s
             if ax0 < x0 + mx or ax1 > x1 - mx or ay0 < y0 + my or ay1 > y1 + 60:
@@ -133,8 +159,7 @@ def solve_framing(shot, cast_by_id):
     width spacing), soften the push, then go wider, and as a last resort lock the camera wide."""
     if not shot.get("actors") or shot["kind"] not in ("scene", "skit", "title"):
         return []
-    actors = [a for a in shot["actors"] if a.get("pose") != "running" and a.get("count", 1) == 1
-              and not (shot.get("ots") and a["id"] == shot["ots"]["near"])]
+    actors = [a for a in shot["actors"] if a.get("pose") != "running" and a.get("count", 1) == 1 and not (shot.get("ots") and a["id"] == shot["ots"]["near"])]
     if not actors or framing_ok(shot, cast_by_id):
         return []
     cam = shot["camera"]
@@ -184,7 +209,7 @@ def _spread(actors, cast_by_id):
     mid = sum(a["x"] for a in actors) / len(actors)
     order = sorted(actors, key=lambda a: a["x"])
     for i in range(1, len(order)):
-        big = any(cast_by_id.get(a["id"], {}).get("creature") for a in order[i - 1:i + 1])
+        big = any(cast_by_id.get(a["id"], {}).get("creature") for a in order[i - 1 : i + 1])
         need = 1.2 * (1.25 if big else 1.0) * (150 * BASE_SCALE * order[i].get("scale", 1)) / WORLD_W
         if order[i]["x"] - order[i - 1]["x"] < need:
             order[i]["x"] = order[i - 1]["x"] + need
@@ -223,10 +248,13 @@ def _keyword_prop(text):
 
 def _actor(spec, cast_ids, default_id, x):
     aid = spec.get("id") if spec.get("id") in cast_ids else default_id
-    a = {"id": aid, "x": float(min(0.9, max(0.1, spec.get("x", x)))),
-         "expr": spec.get("expr") if spec.get("expr") in K.EXPRS else "neutral",
-         "pose": spec.get("pose") if spec.get("pose") in K.POSES else "idle",
-         "facing": spec.get("facing") if spec.get("facing") in ("left", "right", "front", "back") else "front"}
+    a = {
+        "id": aid,
+        "x": float(min(0.9, max(0.1, spec.get("x", x)))),
+        "expr": spec.get("expr") if spec.get("expr") in K.EXPRS else "neutral",
+        "pose": spec.get("pose") if spec.get("pose") in K.POSES else "idle",
+        "facing": spec.get("facing") if spec.get("facing") in ("left", "right", "front", "back") else "front",
+    }
     if isinstance(spec.get("count"), int) and 2 <= spec["count"] <= 8:
         a["count"] = spec["count"]
     if spec.get("hold") in K.PROPS:
@@ -238,8 +266,7 @@ def _prop(spec, line, shot_from, i):
     kind = spec.get("kind") if spec.get("kind") in K.PROPS else None
     if not kind:
         return None
-    p = {"kind": kind, "x": float(min(0.92, max(0.08, spec.get("x", 0.3 + 0.4 * (i % 2))))),
-         "layer": "mid" if kind in K.BIG_PROPS else "cast"}
+    p = {"kind": kind, "x": float(min(0.92, max(0.08, spec.get("x", 0.3 + 0.4 * (i % 2))))), "layer": "mid" if kind in K.BIG_PROPS else "cast"}
     if spec.get("label"):
         p["label"] = str(spec["label"])[:16]
     entry = spec.get("entry")
@@ -291,9 +318,16 @@ def compile_plan(cfg, script, timing, board, claims, seed, video_id="doc"):
             text = l["text"]
             speech = max(0.5, l["end"] - l["start"])
             cps = max(19, round(len(text) / (speech * 0.92)))
-            shots.append({"from": start, "dur": max(end - start, 42), "kind": "card", "line": text,
-                          "card": {"text": text, "typeFrom": max(0, fr(l["start"]) - start), "cps": cps},
-                          "camera": {"move": "still", "timing": "creep", "framing": "wide", "focus": [0.5, 0.5]}})
+            shots.append(
+                {
+                    "from": start,
+                    "dur": max(end - start, 42),
+                    "kind": "card",
+                    "line": text,
+                    "card": {"text": text, "typeFrom": max(0, fr(l["start"]) - start), "cps": cps},
+                    "camera": {"move": "still", "timing": "creep", "framing": "wide", "focus": [0.5, 0.5]},
+                }
+            )
             continue
         loc = _loc(board, b.get("location")) or (board.get("locations") or [None])[0]
         lid = (loc or {}).get("id", "L0")
@@ -301,8 +335,7 @@ def compile_plan(cfg, script, timing, board, claims, seed, video_id="doc"):
         kind = b.get("shot") if b.get("shot") in K.SHOTS else "scene"
         if l["speaker"] != "narrator":
             kind = "skit"
-        shot = {"from": start, "dur": end - start, "kind": kind, "line": l["text"],
-                "set": _set_of(loc, visits[lid]), "actors": [], "props": []}
+        shot = {"from": start, "dur": end - start, "kind": kind, "line": l["text"], "set": _set_of(loc, visits[lid]), "actors": [], "props": []}
         default_id = l["speaker"] if l["speaker"] in cast_ids else people[0]
         for k, a in enumerate(b.get("cast") or []):
             shot["actors"].append(_actor(a, cast_ids, default_id, 0.35 + 0.3 * k))
@@ -335,8 +368,18 @@ def compile_plan(cfg, script, timing, board, claims, seed, video_id="doc"):
             shot["title"] = make_title(script["title"], board.get("title_accent"))
             title_done = True
         shots.extend(split_long(shot, l, start))
-    plan = {"id": video_id, "fps": FPS, "width": W, "height": H, "durationInFrames": total, "seed": seed,
-            "accent": "#8FD23F", "cast": cast, "hero": {"kind": hero_kind}, "shots": shots}
+    plan = {
+        "id": video_id,
+        "fps": FPS,
+        "width": W,
+        "height": H,
+        "durationInFrames": total,
+        "seed": seed,
+        "accent": "#8FD23F",
+        "cast": cast,
+        "hero": {"kind": hero_kind},
+        "shots": shots,
+    }
     enforce(plan, script, timing, claims, report, cast_by_id, hero_kind)
     add_outro(cfg, plan, timing, people, story_end, total)
     plan["captions"] = captions(timing) if cfg["brand"]["captions"] else []
@@ -357,13 +400,28 @@ def add_outro(cfg, plan, timing, people, story_end, total):
     if plan_cast_creature(plan, hero):
         hero = people[0]
     st = dict(first["set"], variant=first["set"]["variant"] + 2) if first else {"kind": "office", "grade": "day", "variant": 2}
-    plan["shots"].append({
-        "from": story_end, "dur": total - story_end, "kind": "outro", "line": o["text"], "set": st,
-        "actors": [{"id": hero, "x": 0.3, "expr": "happy", "pose": "pointing", "facing": "right",
-                    "talk": {"start": max(0, fr(o["start"]) - story_end), "env": o.get("env", [])}}],
-        "props": [{"kind": plan["hero"]["kind"], "x": 0.18, "layer": "mid", "glow": True}],
-        "outro": {"text": o["text"], "question": o.get("question", "")},
-        "camera": {"move": "push", "timing": "settle", "framing": "wide", "focus": [0.5, 0.5], "amount": 0.06}})
+    plan["shots"].append(
+        {
+            "from": story_end,
+            "dur": total - story_end,
+            "kind": "outro",
+            "line": o["text"],
+            "set": st,
+            "actors": [
+                {
+                    "id": hero,
+                    "x": 0.3,
+                    "expr": "happy",
+                    "pose": "pointing",
+                    "facing": "right",
+                    "talk": {"start": max(0, fr(o["start"]) - story_end), "env": o.get("env", [])},
+                }
+            ],
+            "props": [{"kind": plan["hero"]["kind"], "x": 0.18, "layer": "mid", "glow": True}],
+            "outro": {"text": o["text"], "question": o.get("question", "")},
+            "camera": {"move": "push", "timing": "settle", "framing": "wide", "focus": [0.5, 0.5], "amount": 0.06},
+        }
+    )
 
 
 def plan_cast_creature(plan, cid):
@@ -384,7 +442,7 @@ def captions(timing, max_words=3):
                 chunk = []
         if chunk:
             out.append({"from": chunk[0]["s"], "to": chunk[-1]["e"], "words": chunk})
-    for a, b in zip(out, out[1:]):   # hold each chunk until the next one starts (no flicker in short gaps)
+    for a, b in zip(out, out[1:]):  # hold each chunk until the next one starts (no flicker in short gaps)
         if b["from"] - a["to"] < 12:
             a["to"] = b["from"]
     return out
@@ -395,11 +453,22 @@ def auto_beat(l, i, board, cast_ids, hero_kind):
     locs = board.get("locations") or []
     lid = locs[i % len(locs)]["id"] if locs else None
     pk, word = _keyword_prop(l["text"])
-    beat = {"line": i + 1, "shot": "scene", "location": lid,
-            "cast": [{"id": cast_ids[0], "x": 0.38, "expr": ["concerned", "surprised", "thinking", "deadpan"][i % 4],
-                      "pose": ["pointing", "talking", "shrugging", "idle"][i % 4], "facing": "right"}],
-            "props": [{"kind": pk or hero_kind, "x": 0.66, "entry": ["drop", "slide", "slam"][i % 3], "on_word": word or l["words"][0]["w"]}],
-            "camera": {"move": "push"}}
+    beat = {
+        "line": i + 1,
+        "shot": "scene",
+        "location": lid,
+        "cast": [
+            {
+                "id": cast_ids[0],
+                "x": 0.38,
+                "expr": ["concerned", "surprised", "thinking", "deadpan"][i % 4],
+                "pose": ["pointing", "talking", "shrugging", "idle"][i % 4],
+                "facing": "right",
+            }
+        ],
+        "props": [{"kind": pk or hero_kind, "x": 0.66, "entry": ["drop", "slide", "slam"][i % 3], "on_word": word or l["words"][0]["w"]}],
+        "camera": {"move": "push"},
+    }
     return beat
 
 
@@ -420,11 +489,15 @@ def skit_shot(shot, l, i, skit_idx, cast_ids, people, start):
     if k % 2:
         sp_expr = exprs[(exprs.index(sp_expr) + 1) % len(exprs)] if sp_expr in exprs else "concerned"
     left_is_speaker = k % 2 == 0
-    a_sp = {"id": speaker, "x": 0.4 if left_is_speaker else 0.6, "expr": sp_expr, "pose": "talking",
-            "facing": "right" if left_is_speaker else "left",
-            "talk": {"start": max(0, fr(l["start"]) - start), "env": l.get("env", [])}}
-    a_li = {"id": listener, "x": 0.6 if left_is_speaker else 0.4, "expr": li_expr, "pose": "idle",
-            "facing": "left" if left_is_speaker else "right"}
+    a_sp = {
+        "id": speaker,
+        "x": 0.4 if left_is_speaker else 0.6,
+        "expr": sp_expr,
+        "pose": "talking",
+        "facing": "right" if left_is_speaker else "left",
+        "talk": {"start": max(0, fr(l["start"]) - start), "env": l.get("env", [])},
+    }
+    a_li = {"id": listener, "x": 0.6 if left_is_speaker else 0.4, "expr": li_expr, "pose": "idle", "facing": "left" if left_is_speaker else "right"}
     shot["actors"] = [a_sp, a_li]
     if last:
         shot["actors"] = [dict(a_sp, x=0.5, facing="front")]
@@ -475,8 +548,9 @@ def make_map(spec, line, start):
     pins = []
     for p in spec.get("pins") or []:
         try:
-            pins.append({"lon": float(p["lon"]), "lat": float(p["lat"]), "label": str(p.get("label", ""))[:16],
-                         "at": word_frame(line, p.get("on_word"), start) or 12})
+            pins.append(
+                {"lon": float(p["lon"]), "lat": float(p["lat"]), "label": str(p.get("label", ""))[:16], "at": word_frame(line, p.get("on_word"), start) or 12}
+            )
         except (KeyError, TypeError, ValueError):
             continue
     if pins:
@@ -488,8 +562,13 @@ def make_map(spec, line, start):
 def make_panels(panels, line, start):
     out = []
     for i, p in enumerate(panels[:3]):
-        out.append({"label": str(p.get("label", ""))[:14], "prop": p.get("prop") if p.get("prop") in K.PROPS else "label_box",
-                    "at": word_frame(line, p.get("on_word") or p.get("label"), start) or i * 12})
+        out.append(
+            {
+                "label": str(p.get("label", ""))[:14],
+                "prop": p.get("prop") if p.get("prop") in K.PROPS else "label_box",
+                "at": word_frame(line, p.get("on_word") or p.get("label"), start) or i * 12,
+            }
+        )
     return out
 
 
@@ -497,10 +576,10 @@ def make_title(title, accent):
     words = title.split()
     n = 3 if len(words) >= 7 else 2
     per = -(-len(words) // n)
-    lines = [" ".join(words[k:k + per]) for k in range(0, len(words), per)]
+    lines = [" ".join(words[k : k + per]) for k in range(0, len(words), per)]
     if not accent or accent.lower() not in title.lower():
         accent = max(words, key=lambda w: len(re.sub(r"\W", "", w)))
-    return {"lines": lines, "accentWord": re.sub(r"\W", "", accent), "at": [0, 10, 20][:len(lines)]}
+    return {"lines": lines, "accentWord": re.sub(r"\W", "", accent), "at": [0, 10, 20][: len(lines)]}
 
 
 def make_camera(spec, line, start, shot):
@@ -545,7 +624,7 @@ def overlay(spec, line, start, claims):
     if spec["kind"] != "quote" and not informative:
         return None
     if spec["kind"] == "quote":
-        return None   # real quotes need a sourced quote claim; not used by the automated pipeline
+        return None  # real quotes need a sourced quote claim; not used by the automated pipeline
     at = word_frame(line, spec.get("on_word"), start)
     return {"kind": spec["kind"], "text": text, "at": at if at is not None else 4}
 
@@ -573,7 +652,7 @@ def split_long(shot, l, start, max_sec=3.4):
     if a.get("build") and min(a["build"]["at"]) >= a["dur"]:
         a.pop("build")
     b["texts"] = []
-    if len(b.get("actors", [])) > 1:   # punch-in cut on one subject: something new to look at
+    if len(b.get("actors", [])) > 1:  # punch-in cut on one subject: something new to look at
         b["actors"] = [dict(b["actors"][-1], x=0.5)]
         b["props"] = [dict(p, x=0.22 if p["x"] < 0.5 else 0.78) for p in b["props"]]
     b["camera"] = dict(b["camera"], move="push", timing="settle", framing="close" if b["camera"]["framing"] == "medium" else "medium")
@@ -620,7 +699,7 @@ def enforce(plan, script, timing, claims, report, cast_by_id, hero_kind):
     # camera move mix: never the same move more than 3 shots running; rotate timings
     moving = [s for s in shots if s["kind"] not in ("card",)]
     for k in range(3, len(moving)):
-        last = [m["camera"]["move"] for m in moving[k - 3:k]]
+        last = [m["camera"]["move"] for m in moving[k - 3 : k]]
         if len(set(last)) == 1 and moving[k]["camera"]["move"] == last[0] and moving[k]["kind"] != "skit":
             alt = "pan" if last[0] == "push" else "push"
             moving[k]["camera"]["move"] = alt
@@ -650,7 +729,7 @@ def enforce(plan, script, timing, claims, report, cast_by_id, hero_kind):
         rep.append("effect dropped (budget: a third of scenes)")
     # transitions: >= 85 % hard cuts
     designed = [s for s in shots if s.get("transition") in ("whip", "flash")]
-    for s in designed[max(1, int(len(shots) * 0.12)):]:
+    for s in designed[max(1, int(len(shots) * 0.12)) :]:
         s.pop("transition")
         rep.append("designed transition removed (>= 85 % hard cuts)")
     for s in shots:
@@ -667,7 +746,7 @@ def enforce(plan, script, timing, claims, report, cast_by_id, hero_kind):
     last = shots[-1]
     if last["kind"] != "card" and first["kind"] in ("scene", "title"):
         last["set"] = copy.deepcopy(first["set"])
-        last["set"]["variant"] = first["set"]["variant"] + 1   # change one thing on the return
+        last["set"]["variant"] = first["set"]["variant"] + 1  # change one thing on the return
         if not any(p["kind"] == hero_kind for p in last.get("props", [])):
             last.setdefault("props", []).append({"kind": hero_kind, "x": 0.62, "layer": "cast", "glow": True})
         if first.get("actors") and not last.get("actors"):
@@ -687,8 +766,11 @@ def ensure_builds(plan, timing, claims, rep, hero_kind):
         cand = [s for s in shots if s["from"] / FPS <= t + 3 and s["from"] / FPS + s["dur"] / FPS >= t - 2 and not s.get("build")]
         for s in cand:
             shown = " ".join(x["text"] for x in s.get("texts", []))
-            nums = [n for n in re.findall(r"\d{1,3}(?:,\d{3})+|\d+", s.get("line", ""))
-                    if not (len(n) == 4 and "," not in n and 1000 <= int(n) <= 2100) and n not in shown]   # never count a year
+            nums = [
+                n
+                for n in re.findall(r"\d{1,3}(?:,\d{3})+|\d+", s.get("line", ""))
+                if not (len(n) == 4 and "," not in n and 1000 <= int(n) <= 2100) and n not in shown
+            ]  # never count a year
             if nums:
                 s["build"] = {"recipe": "counter", "at": [min(12, s["dur"] - 20)], "value": float(nums[0].replace(",", "")), "from": 0, "x": 0.66}
                 rep.append(f"counter build added at {t}s")
@@ -697,10 +779,10 @@ def ensure_builds(plan, timing, claims, rep, hero_kind):
             kind = pk if pk and not any(p["kind"] == pk for p in s.get("props", [])) else None
             if kind is None and not any(p["kind"] == hero_kind for p in s.get("props", [])):
                 kind = hero_kind
-            if kind is None:   # documentary evidence objects as a neutral last resort
+            if kind is None:  # documentary evidence objects as a neutral last resort
                 have = {p["kind"] for p in s.get("props", [])}
                 kind = next(k for k in ("document", "newspaper", "map_scroll", "hourglass", "letter") if k not in have)
-            if kind:   # never a second copy of an object already in the shot
+            if kind:  # never a second copy of an object already in the shot
                 s["build"] = {"recipe": "drop_puff", "at": [min(8, max(0, s["dur"] - 30))], "items": [{"label": "", "kind": kind}], "x": 0.7}
                 rep.append(f"drop build added at {t}s")
                 break
@@ -760,12 +842,16 @@ def metrics(plan):
     title_at = next((s["from"] for s in shots if s["kind"] == "title"), 300)
     pre = [e for e in events if e < title_at]
     return {
-        "shots": n, "avg_shot": round(sum(secs) / n, 2), "share_1_5_to_3": round(sum(1.5 <= x <= 3 for x in secs) / n, 2),
+        "shots": n,
+        "avg_shot": round(sum(secs) / n, 2),
+        "share_1_5_to_3": round(sum(1.5 <= x <= 3 for x in secs) / n, 2),
         "share_3_plus": round(sum(x >= 3 for x in secs) / n, 2),
         "under_1s": sum(1 for s in shots if s["dur"] < 30 and s["kind"] != "skit"),
-        "holds_over_5s": sum(x > 5 for x in secs), "cuts_per_min": round(n / dur * 60, 1),
+        "holds_over_5s": sum(x > 5 for x in secs),
+        "cuts_per_min": round(n / dur * 60, 1),
         "moves": {k: round(v / n, 2) for k, v in moves.items()},
-        "cards": sum(s["kind"] == "card" for s in shots), "builds": sum(1 for s in shots if s.get("build")),
+        "cards": sum(s["kind"] == "card" for s in shots),
+        "builds": sum(1 for s in shots if s.get("build")),
         "locations": len({(s["set"]["kind"], s["set"]["grade"]) for s in shots if s.get("set")}),
         "events_per_10s_before_title": round(len(pre) / max(1, title_at / FPS) * 10, 1),
         "events_per_10s_after": round((len(events) - len(pre)) / max(1, dur - title_at / FPS) * 10, 1),

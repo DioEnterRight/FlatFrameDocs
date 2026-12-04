@@ -1,4 +1,5 @@
 """Repository hygiene: workflows are least-privilege and pinned, secrets never reach PR code, state merges."""
+
 import json
 import pathlib
 import re
@@ -55,7 +56,7 @@ def test_pull_request_ci_has_no_secrets_and_no_soft_failures():
 
 def test_publishing_workflows_never_run_on_pull_requests():
     for name in ("make-video.yml", "post-video.yml", "pin-freellmapi.yml"):
-        on = workflows()[name][True]   # yaml parses `on:` as True
+        on = workflows()[name][True]  # yaml parses `on:` as True
         assert "pull_request" not in on and "pull_request_target" not in on
 
 
@@ -98,6 +99,7 @@ def test_merge_driver_adds_counters_and_keeps_both_sides(tmp_path):
 
 def test_token_adder_covers_every_workflow_secret():
     import importlib.util
+
     spec = importlib.util.spec_from_file_location("add_tokens", ROOT / "tools" / "add_tokens.py")
     add_tokens = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(add_tokens)
@@ -142,10 +144,12 @@ def test_post_has_a_timer_like_dispatch_and_make_nudges_it():
     run = workflows()["make-video.yml"]["jobs"]["chain"]["steps"][-1]["run"]
     assert "gh workflow run post-video.yml" in run and "-f scheduled=true" in run
 
+
 def test_niche_lives_in_the_english_channel_skill():
     """the repo config has no niche: languages.en.niche points at the channel skill's NICHE.md (same key as the other bots)"""
     from flatframe import config_check, ideas
     from flatframe.common import load_config
+
     cfg = load_config()
     assert "categories" not in cfg["ideas"]
     cats = ideas.categories(cfg)
@@ -154,6 +158,7 @@ def test_niche_lives_in_the_english_channel_skill():
     import copy
 
     import pytest
+
     bad = copy.deepcopy(cfg)
     bad["languages"]["en"]["niche"] = "nope/NICHE.md"
     with pytest.raises(config_check.ConfigError):

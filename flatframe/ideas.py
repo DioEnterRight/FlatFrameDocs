@@ -9,6 +9,7 @@ Selection is not "whatever the model scored highest":
     exciting it sounded.
 Good ideas that were not used are banked in data/ideas.json for later runs.
 """
+
 import datetime as dt
 import json
 import re
@@ -52,7 +53,7 @@ def filter_reason(cfg, idea, p, bank_texts=()):
             return "too similar to an earlier video"
     if idea["wikipedia_title"].lower() in p["articles"]:
         return "same Wikipedia article as an earlier video"
-    blocked = [c for c in p["categories"][-int(ic["recent_categories_blocked"]):] if c]
+    blocked = [c for c in p["categories"][-int(ic["recent_categories_blocked"]) :] if c]
     if idea["category"] in blocked:
         return "category used by one of the last videos"
     return None
@@ -85,9 +86,14 @@ def categories(cfg):
 
 def generate(cfg, session, history, avoid_titles):
     ic = cfg["ideas"]
-    user = fill(prompt("ideas.md"), n=str(ic["candidates"]), categories="\n".join(f"- {c}" for c in categories(cfg)),
-                avoid="\n".join(f"- {t}" for t in avoid_titles[-40:]) or "- (none yet)",
-                patterns=", ".join(PATTERNS), hook_words=str(cfg["writing"]["hook_max_words"]))
+    user = fill(
+        prompt("ideas.md"),
+        n=str(ic["candidates"]),
+        categories="\n".join(f"- {c}" for c in categories(cfg)),
+        avoid="\n".join(f"- {t}" for t in avoid_titles[-40:]) or "- (none yet)",
+        patterns=", ".join(PATTERNS),
+        hook_words=str(cfg["writing"]["hook_max_words"]),
+    )
     obj, model = session.json("ideator", lessons.system("ideas_system.md", "ideator", getattr(session, "seed", 0)), user, max_tokens=6000)
     ideas = [i for i in (obj.get("ideas") or []) if isinstance(i, dict)]
     for i in ideas:
@@ -99,11 +105,14 @@ def generate(cfg, session, history, avoid_titles):
 def score(cfg, session, ideas, avoid_model):
     if not ideas:
         return []
-    listing = [{"n": k, **{f: i.get(f) for f in ("title", "question", "hook", "payoff", "category", "why_visual")}}
-               for k, i in enumerate(ideas)]
-    obj, model = session.json("critic", lessons.system("critic_system.md", "idea_critic", getattr(session, "seed", 0)),
-                              fill(prompt("idea_critic.md"), ideas=json.dumps(listing, ensure_ascii=False, indent=1)),
-                              max_tokens=5000, avoid=(avoid_model,))
+    listing = [{"n": k, **{f: i.get(f) for f in ("title", "question", "hook", "payoff", "category", "why_visual")}} for k, i in enumerate(ideas)]
+    obj, model = session.json(
+        "critic",
+        lessons.system("critic_system.md", "idea_critic", getattr(session, "seed", 0)),
+        fill(prompt("idea_critic.md"), ideas=json.dumps(listing, ensure_ascii=False, indent=1)),
+        max_tokens=5000,
+        avoid=(avoid_model,),
+    )
     by_n = {int(s.get("n", -1)): s for s in obj.get("scores") or [] if isinstance(s, dict)}
     out = []
     for k, i in enumerate(ideas):
@@ -149,7 +158,7 @@ def shortlist(cfg, session, history):
         for i in library:
             i["scores"]["variety"] = variety_score(i, p)
             i["score"] = weighted(cfg, i["scores"])
-        ranked = ranked[:max(1, attempts - 1)] + library[:1] + ranked[max(1, attempts - 1):]
+        ranked = ranked[: max(1, attempts - 1)] + library[:1] + ranked[max(1, attempts - 1) :]
     for i in ranked[:6]:
         log(f"idea {i['score']:.1f}: {i['title']} [{i['category']}]" + (" (hand-picked backup)" if i.get("pitched_by") == "curated" else ""))
     return ranked
@@ -172,7 +181,7 @@ def curated(cfg, p, bank):
 def bank_unused(ranked, used_title):
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     bank = read_json(BANK, {"bank": []})
-    titles = {i["title"] for i in bank["bank"]} | {r["title"] for r in bank.get("rejected", [])}   # rejected stay out
+    titles = {i["title"] for i in bank["bank"]} | {r["title"] for r in bank.get("rejected", [])}  # rejected stay out
     for i in ranked:
         if i["title"] != used_title and i["title"] not in titles and not i.get("rejected") and i.get("pitched_by") != "curated":
             bank["bank"].append({**i, "banked_at": i.get("banked_at", now)})

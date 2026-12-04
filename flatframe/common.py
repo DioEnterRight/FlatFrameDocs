@@ -1,6 +1,7 @@
 """Shared helpers: paths, config, logging (secrets redacted), atomic state files, shell calls, small text utils.
 
 Adapted from roblox-stories-bot/pipeline/common.py (same atomic-write and redaction design)."""
+
 import datetime as dt
 import hashlib
 import json
@@ -26,8 +27,18 @@ HISTORY = DATA / "history.json"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 HISTORY_VERSION = 1
 
-SECRET_ENV = ("FREELLM_API_KEY", "FREELLMAPI_KEYS", "IG_PAGE_TOKEN", "IG_USER_ID", "YT_CLIENT_SECRET",
-              "YT_REFRESH_TOKEN", "YT_CLIENT_ID", "GH_TOKEN", "GITHUB_TOKEN", "GEMINI_API_KEY")
+SECRET_ENV = (
+    "FREELLM_API_KEY",
+    "FREELLMAPI_KEYS",
+    "IG_PAGE_TOKEN",
+    "IG_USER_ID",
+    "YT_CLIENT_SECRET",
+    "YT_REFRESH_TOKEN",
+    "YT_CLIENT_ID",
+    "GH_TOKEN",
+    "GITHUB_TOKEN",
+    "GEMINI_API_KEY",
+)
 
 
 class StageError(RuntimeError):
@@ -50,6 +61,7 @@ def log(msg, level="INFO"):
 
 def load_config(path=None):
     from . import config_check
+
     cfg = yaml.safe_load(pathlib.Path(path or ROOT / "config.yaml").read_text(encoding="utf-8"))
     config_check.validate(cfg)
     return cfg
@@ -109,10 +121,12 @@ def words_of(text):
     return re.findall(r"[A-Za-z0-9][A-Za-z0-9'’.,%$-]*", str(text))
 
 
-STOP = set("""a an the and or but of to in on at for with from by as is was were are be been being it its this that these
+STOP = set(
+    """a an the and or but of to in on at for with from by as is was were are be been being it its this that these
 those he she they them his her their we you i our your my me not no so if then than there here what which who whom whose
 when where why how all any each few more most other some such only own same too very can will just do does did had has
-have into out up down over under again once about after before between through during until while because""".split())
+have into out up down over under again once about after before between through during until while because""".split()
+)
 
 
 def content_words(text):

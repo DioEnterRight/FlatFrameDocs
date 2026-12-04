@@ -1,30 +1,49 @@
 """Deterministic fact tools. Models suggest; these functions decide.
 
-  * quote_in(quote, text)      : a quote a model claims to have read really is in the source text
-  * numbers(text)              : every number in a text as values (digits, '1,500', 'two thousand', '1.5 million')
-  * supports(claim, sentence)  : does one source sentence carry the claim's numbers and most of its key terms?
-  * script_violations(...)     : numbers / names in a narration line that no verified claim backs
+* quote_in(quote, text)      : a quote a model claims to have read really is in the source text
+* numbers(text)              : every number in a text as values (digits, '1,500', 'two thousand', '1.5 million')
+* supports(claim, sentence)  : does one source sentence carry the claim's numbers and most of its key terms?
+* script_violations(...)     : numbers / names in a narration line that no verified claim backs
 """
+
 import re
 import unicodedata
 
 from .common import STOP
 
-UNITS = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
-         "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
-         "seventeen": 17, "eighteen": 18, "nineteen": 19}
+UNITS = {
+    "zero": 0,
+    "one": 1,
+    "two": 2,
+    "three": 3,
+    "four": 4,
+    "five": 5,
+    "six": 6,
+    "seven": 7,
+    "eight": 8,
+    "nine": 9,
+    "ten": 10,
+    "eleven": 11,
+    "twelve": 12,
+    "thirteen": 13,
+    "fourteen": 14,
+    "fifteen": 15,
+    "sixteen": 16,
+    "seventeen": 17,
+    "eighteen": 18,
+    "nineteen": 19,
+}
 TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
 SCALES = {"hundred": 100, "thousand": 1_000, "million": 1_000_000, "billion": 1_000_000_000, "trillion": 1_000_000_000_000}
 NUMWORD = set(UNITS) | set(TENS) | set(SCALES) | {"and", "a"}
-ORDINALS = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7, "eighth": 8,
-            "ninth": 9, "tenth": 10}
+ORDINALS = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9, "tenth": 10}
 
 
 def norm(s):
     s = unicodedata.normalize("NFKC", str(s)).lower()
     s = s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"').replace("–", "-").replace("—", "-")
-    s = re.sub(r"\[\d+\]", " ", s)                 # citation marks
-    s = re.sub(r"(?<=\d),(?=\d{3})", "", s)        # 1,500 -> 1500
+    s = re.sub(r"\[\d+\]", " ", s)  # citation marks
+    s = re.sub(r"(?<=\d),(?=\d{3})", "", s)  # 1,500 -> 1500
     s = re.sub(r"[^a-z0-9%$.' -]+", " ", s)
     return re.sub(r"\s+", " ", s).strip(" .")
 
@@ -50,6 +69,7 @@ def quote_in(quote, text):
 def near_copy(quote, passage, min_ratio=0.9):
     """The quote is the passage (or a sentence of it) retyped with small slips: same numbers, >= 90 % similar."""
     from difflib import SequenceMatcher
+
     q = norm(quote)
     if len(q) < 12 or not numbers(quote) <= numbers(passage):
         return False
@@ -182,8 +202,8 @@ def _same_kind(a, b):
 NAME = re.compile(r"\b([A-Z][a-z]+(?:[ -][A-Z][a-z]+)*)\b")
 
 
-OPENERS = tuple("\"“‘'(")     # a word opening a quote starts a sentence
-CLAUSE = tuple(":;-–—…")       # so does a word after a colon or a dash
+OPENERS = tuple("\"“‘'(")  # a word opening a quote starts a sentence
+CLAUSE = tuple(":;-–—…")  # so does a word after a colon or a dash
 
 
 def names(text):
@@ -209,8 +229,8 @@ def script_violations(line_text, backing_text, allowed_names=(), allowed_numbers
     bad = []
     have = numbers(backing_text) | set(allowed_numbers)
     for n in numbers(line_text):
-        if n not in have and n != 1.0:   # every number except a plain "one" must be in a verified claim
-            bad.append(f"number {n:.15g}")   # 50000000 not 5e+07: the writer must find it in its line
+        if n not in have and n != 1.0:  # every number except a plain "one" must be in a verified claim
+            bad.append(f"number {n:.15g}")  # 50000000 not 5e+07: the writer must find it in its line
     allowed = {a.lower() for a in allowed_names} | {w.lower() for w in re.findall(r"[A-Za-z'-]+", backing_text)}
     stems = {a[:6] for a in allowed if len(a) >= 6}
     for n in names(line_text):

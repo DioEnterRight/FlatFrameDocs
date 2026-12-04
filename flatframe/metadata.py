@@ -1,5 +1,6 @@
 """Title, description, hashtags and captions. Honest by construction: the title is the checked script title, the
 description is built from verified claims and lists the sources, and the AI-voice disclosure is always present."""
+
 import re
 
 from .common import content_words
@@ -28,9 +29,19 @@ def build(cfg, idea, script, research_record, qa):
     summary = " ".join(x["text"].rstrip(".") + "." for x in (hook, payoff) if x)
     title = script["title"].strip()
     tags = hashtags(idea)
-    description = (f"{idea['question']}\n\n{summary}\n\nSources:\n" + "\n".join(f"- {s['url']}" for s in srcs) +
-                   f"\n- Background: {research_record['article']['url']}\n\n{DISCLOSURE}")
+    description = (
+        f"{idea['question']}\n\n{summary}\n\nSources:\n"
+        + "\n".join(f"- {s['url']}" for s in srcs)
+        + f"\n- Background: {research_record['article']['url']}\n\n{DISCLOSURE}"
+    )
     caption = f"{title}\n\n{idea['question']}\n\n{' '.join(tags)}\n\n{DISCLOSURE}"
-    return {"title": title, "description": description[:4800], "hashtags": tags, "caption": caption[:2150],
-            "language": cfg["channel"]["language"], "synthetic_youtube": bool(cfg["disclosure"]["youtube_synthetic"]),
-            "ai_label_instagram": bool(cfg["disclosure"]["instagram_ai_label"]), "qa_score": qa["score"]}
+    return {
+        "title": title,
+        "description": description[:4800],
+        "hashtags": tags,
+        "caption": caption[:2150],
+        "language": cfg["channel"]["language"],
+        "synthetic_youtube": bool(cfg["disclosure"]["youtube_synthetic"]),
+        "ai_label_instagram": bool(cfg["disclosure"]["instagram_ai_label"]),
+        "qa_score": qa["score"],
+    }

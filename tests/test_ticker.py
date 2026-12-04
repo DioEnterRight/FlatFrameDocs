@@ -1,4 +1,5 @@
 """tools/ticker.py + ticker.yml: stand in for GitHub's cron when it stalls (no network here). Same file in all 3 bots."""
+
 import datetime as dt
 import importlib.util
 import pathlib
@@ -36,24 +37,24 @@ def test_a_cron_it_cannot_stand_in_for_fails_loudly(tmp_path, monkeypatch):
 
 
 def test_last_due_waits_the_grace_and_wraps_the_hour():
-    assert ticker.last_due(at(10, 16, 3), [7, 37]) == at(9, 37)    # 10:07 + 10 min grace not reached yet
+    assert ticker.last_due(at(10, 16, 3), [7, 37]) == at(9, 37)  # 10:07 + 10 min grace not reached yet
     assert ticker.last_due(at(10, 17, 3), [7, 37]) == at(10, 7)
-    assert ticker.last_due(at(0, 5, 3), [13]) == at(23, 13, 2)      # across midnight
+    assert ticker.last_due(at(0, 5, 3), [13]) == at(23, 13, 2)  # across midnight
 
 
 def test_starts_only_what_nothing_started_since_its_cron_time_exactly_like_the_cron(monkeypatch):
     calls = []
-    last = {"make-video.yml": at(10, 20), "post-video.yml": at(9, 40)}   # Make ran (a chain); Post nothing since 09:40
+    last = {"make-video.yml": at(10, 20), "post-video.yml": at(9, 40)}  # Make ran (a chain); Post nothing since 09:40
     monkeypatch.setattr(ticker, "minutes", lambda wf: {"make-video.yml": [13], "post-video.yml": [7, 37]}[wf])
     monkeypatch.setattr(ticker, "last_start", lambda repo, wf: last[wf])
     monkeypatch.setattr(ticker, "gh", lambda *a: calls.append(a) or Res())
     done = set()
     ticker.check("o/r", "main", at(10, 30), done)
     assert calls == [("workflow", "run", "post-video.yml", "-R", "o/r", "--ref", "main", "-f", "scheduled=true")]
-    ticker.check("o/r", "main", at(10, 31), done)    # the same cron time is handled once
+    ticker.check("o/r", "main", at(10, 31), done)  # the same cron time is handled once
     assert len(calls) == 1
     last.update({"make-video.yml": at(10, 50), "post-video.yml": at(11, 10)})
-    ticker.check("o/r", "main", at(11, 24), done)    # 11:13 make cron: nothing since -> Make like the cron
+    ticker.check("o/r", "main", at(11, 24), done)  # 11:13 make cron: nothing since -> Make like the cron
     assert calls[1:] == [("workflow", "run", "make-video.yml", "-R", "o/r", "--ref", "main", "-f", "chain=true", "-f", "test=false")]
 
 
@@ -77,9 +78,9 @@ def test_ticker_workflow_queues_its_successor_and_keeps_least_privilege():
     assert "GH_TOKEN" not in (job.get("env") or {})
     steps = job["steps"]
     assert steps[0]["with"]["persist-credentials"] is False and "@" in steps[0]["uses"]
-    assert "gh workflow run ticker.yml" in steps[1]["run"]                       # successor queued first
+    assert "gh workflow run ticker.yml" in steps[1]["run"]  # successor queued first
     assert "python3 tools/ticker.py" in steps[2]["run"]
-    assert steps[-1]["if"] == "always()" and "gh workflow run ticker.yml" in steps[-1]["run"]   # and again if lost
+    assert steps[-1]["if"] == "always()" and "gh workflow run ticker.yml" in steps[-1]["run"]  # and again if lost
     default = int(wf[True]["workflow_dispatch"]["inputs"]["minutes"]["default"])
-    assert default + 10 <= job["timeout-minutes"]                               # ends green before the timeout
+    assert default + 10 <= job["timeout-minutes"]  # ends green before the timeout
     assert not any("pip install" in s.get("run", "") or "npm" in s.get("run", "") for s in steps)

@@ -10,6 +10,7 @@ GitHub's cron works, every check finds a run and the ticker starts nothing. Stan
   python3 tools/ticker.py [minutes]   # the loop (env GH_TOKEN, GITHUB_REPOSITORY, GITHUB_REF_NAME); default 345 min
   python3 tools/ticker.py --once      # one check, then exit
 """
+
 import datetime as dt
 import os
 import pathlib
@@ -21,7 +22,7 @@ import time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # exactly what the cron does: a plain dispatch would make / post NOW
 WORKFLOWS = {"make-video.yml": ("-f", "chain=true", "-f", "test=false"), "post-video.yml": ("-f", "scheduled=true")}
-GRACE = dt.timedelta(minutes=10)   # GitHub's cron is often a few minutes late: give it this long first
+GRACE = dt.timedelta(minutes=10)  # GitHub's cron is often a few minutes late: give it this long first
 CRON = re.compile(r"""^\s*-\s*cron:\s*["']([^"']+)["']""", re.M)
 
 
@@ -66,7 +67,7 @@ def check(repo, ref, now, done):
         if (wf, due) in done:
             continue
         last = last_start(repo, wf)
-        if last is not None and last >= due:   # the cron, a chain, a nudge or an earlier ticker already started it
+        if last is not None and last >= due:  # the cron, a chain, a nudge or an earlier ticker already started it
             done.add((wf, due))
             continue
         r = gh("workflow", "run", wf, "-R", repo, "--ref", ref, *inputs)
@@ -84,14 +85,14 @@ def utcnow():
 def main(argv):
     repo, ref = os.environ["GITHUB_REPOSITORY"], os.environ.get("GITHUB_REF_NAME") or "main"
     for wf in WORKFLOWS:
-        print(f"{wf}: cron minutes {minutes(wf)}", flush=True)   # fails fast on a cron the ticker cannot read
+        print(f"{wf}: cron minutes {minutes(wf)}", flush=True)  # fails fast on a cron the ticker cannot read
     once = argv[:1] == ["--once"]
     run_for = dt.timedelta(minutes=0 if once else float(argv[0]) if argv else 345)
     start, done = utcnow(), set()
     while True:
         try:
             check(repo, ref, utcnow(), done)
-        except Exception as e:   # noqa: BLE001 - one bad minute (API hiccup) never ends the ticker
+        except Exception as e:  # noqa: BLE001 - one bad minute (API hiccup) never ends the ticker
             print(f"::warning::check failed: {str(e)[:300]}", flush=True)
         if utcnow() - start >= run_for:
             break

@@ -8,6 +8,7 @@ Styles: lofi (swung drums, bass, e-piano), keys (pad + arpeggio, no drums), corp
 the ironic "motivational" bed), suspense (low drone, plucks, ticking), funk (tight drums, round bass, chord stabs).
 Same (style, bpm, key, seed) -> the same file, so a re-render never changes the music.
 """
+
 import json
 import re
 import subprocess
@@ -23,10 +24,10 @@ SR = 44100
 SFX_DIR = MODELS / "sfx"
 
 PROGRESSIONS = {
-    "major": [[0, 4, 7, 11, 14], [9, 12, 16, 19, 23], [5, 9, 12, 16, 19], [7, 11, 14, 17, 21]],     # I - vi - IV - V (maj7 colours)
-    "pop": [[0, 4, 7, 12, 16], [7, 11, 14, 19, 23], [9, 12, 16, 21, 24], [5, 9, 12, 17, 21]],       # I - V - vi - IV
-    "minor": [[0, 3, 7, 10, 14], [8, 12, 15, 19, 22], [5, 8, 12, 15, 19], [7, 10, 14, 17, 22]],     # i - VI - iv - v
-    "jazzy": [[2, 5, 9, 12, 16], [7, 11, 14, 17, 21], [0, 4, 7, 11, 14], [9, 12, 16, 19, 23]],      # ii - V - I - vi
+    "major": [[0, 4, 7, 11, 14], [9, 12, 16, 19, 23], [5, 9, 12, 16, 19], [7, 11, 14, 17, 21]],  # I - vi - IV - V (maj7 colours)
+    "pop": [[0, 4, 7, 12, 16], [7, 11, 14, 19, 23], [9, 12, 16, 21, 24], [5, 9, 12, 17, 21]],  # I - V - vi - IV
+    "minor": [[0, 3, 7, 10, 14], [8, 12, 15, 19, 22], [5, 8, 12, 15, 19], [7, 10, 14, 17, 22]],  # i - VI - iv - v
+    "jazzy": [[2, 5, 9, 12, 16], [7, 11, 14, 17, 21], [0, 4, 7, 11, 14], [9, 12, 16, 19, 23]],  # ii - V - I - vi
 }
 STYLE_PROG = {"lofi": ["jazzy", "major"], "keys": ["major", "jazzy"], "corporate": ["pop", "major"], "suspense": ["minor"], "funk": ["minor", "jazzy"]}
 
@@ -38,8 +39,9 @@ def hz(m):
 def adsr(n, a, d, s, r):
     a, d, r = int(a * SR), int(d * SR), int(r * SR)
     sus = max(0, n - a - d - r)
-    e = np.concatenate([np.linspace(0, 1, max(a, 1), endpoint=False), np.linspace(1, s, max(d, 1), endpoint=False), np.full(sus, s),
-                        np.linspace(s, 0, max(r, 1))])
+    e = np.concatenate(
+        [np.linspace(0, 1, max(a, 1), endpoint=False), np.linspace(1, s, max(d, 1), endpoint=False), np.full(sus, s), np.linspace(s, 0, max(r, 1))]
+    )
     return e[:n] if len(e) >= n else np.pad(e, (0, n - len(e)))
 
 
@@ -68,8 +70,11 @@ def place(buf, sig, start):
 def epiano(freq, dur, vel=0.5, bright=0.3):
     n = int(dur * SR)
     t = np.arange(n) / SR
-    tone = (np.sin(2 * np.pi * freq * t) + (0.35 + 0.5 * bright) * np.sin(4 * np.pi * freq * t) * np.exp(-t * 3)
-            + 0.2 * bright * np.sin(2 * np.pi * 3.01 * freq * t) * np.exp(-t * 6))
+    tone = (
+        np.sin(2 * np.pi * freq * t)
+        + (0.35 + 0.5 * bright) * np.sin(4 * np.pi * freq * t) * np.exp(-t * 3)
+        + 0.2 * bright * np.sin(2 * np.pi * 3.01 * freq * t) * np.exp(-t * 6)
+    )
     return vel * tone * (1 + 0.06 * np.sin(2 * np.pi * 4.2 * t)) * adsr(n, 0.008, 0.8, 0.35, min(0.6, dur * 0.5))
 
 
@@ -147,9 +152,11 @@ def _render(style, seconds, bpm, key, seed):
                 off = i * beat / 2 + (swing if i % 2 else 0)
                 place(L, h * 0.8, t0 + off)
                 place(R, h, t0 + off)
-            line = {"lofi": [(0, 0, 1.4), (1.5, 0, 0.45), (2, 7, 0.9), (3, 12, 0.45)],
-                    "funk": [(0, 0, 0.4), (0.75, 12, 0.2), (1.5, 0, 0.3), (2.5, 10, 0.3), (3, 7, 0.4), (3.5, 5, 0.3)],
-                    "corporate": [(0, 0, 0.9), (1, 0, 0.9), (2, 7, 0.9), (3, 5, 0.9)]}[style]
+            line = {
+                "lofi": [(0, 0, 1.4), (1.5, 0, 0.45), (2, 7, 0.9), (3, 12, 0.45)],
+                "funk": [(0, 0, 0.4), (0.75, 12, 0.2), (1.5, 0, 0.3), (2.5, 10, 0.3), (3, 7, 0.4), (3.5, 5, 0.3)],
+                "corporate": [(0, 0, 0.9), (1, 0, 0.9), (2, 7, 0.9), (3, 5, 0.9)],
+            }[style]
             for off, iv, d in line:
                 bb = bass(hz(chord[0] - 12 + iv), d * beat, 0.3 if style != "funk" else 0.36, 1.6 if style != "funk" else 2.6)
                 place(L, bb, t0 + off * beat)
@@ -177,7 +184,7 @@ def _render(style, seconds, bpm, key, seed):
                 tk = hat(rng, 0.09)
                 place(L, tk, t0 + i * beat / 2)
                 place(R, tk, t0 + i * beat / 2)
-        else:   # lofi + keys: e-piano chords / arpeggio + soft pad
+        else:  # lofi + keys: e-piano chords / arpeggio + soft pad
             hits = [(0, 1), (1.5, 3), (2, 4), (3.25, 2)] if style == "keys" else [(0, None), (1, None), (2, None), (3, None)]
             for off, idx in hits:
                 notes = [chord[idx]] if idx is not None else chord[1:]
@@ -212,11 +219,16 @@ def _write(path, stereo, peak=0.89):
 
 
 def _loudnorm(src, dst, target=-20.0):
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(src), "-af", f"loudnorm=I={target}:TP=-2:LRA=11:print_format=json", "-f", "null", "-"],
-                       capture_output=True, text=True)
+    r = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-i", str(src), "-af", f"loudnorm=I={target}:TP=-2:LRA=11:print_format=json", "-f", "null", "-"],
+        capture_output=True,
+        text=True,
+    )
     m = json.loads(re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr, re.S).group(0))
-    af = (f"loudnorm=I={target}:TP=-2:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
-          f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    af = (
+        f"loudnorm=I={target}:TP=-2:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:"
+        f"measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"
+    )
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(src), "-af", af, "-ar", "48000", str(dst)], check=True)
 
 
@@ -244,8 +256,7 @@ def _sfx():
     out["pop"] = np.sin(2 * np.pi * np.cumsum(900 - 500 * t / t[-1]) / SR) * np.exp(-t * 38)
     n = int(0.35 * SR)
     t = np.arange(n) / SR
-    out["thud"] = (np.sin(2 * np.pi * np.cumsum(110 - 60 * t / t[-1]) / SR) * np.exp(-t * 14)
-                   + 0.35 * lp(rng.standard_normal(n), 900) * np.exp(-t * 30))
+    out["thud"] = np.sin(2 * np.pi * np.cumsum(110 - 60 * t / t[-1]) / SR) * np.exp(-t * 14) + 0.35 * lp(rng.standard_normal(n), 900) * np.exp(-t * 30)
     n = int(0.9 * SR)
     t = np.arange(n) / SR
     out["ding"] = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * d) for f, a, d in [(1320, 1, 4), (2640, 0.4, 7), (3960, 0.2, 10)])
@@ -260,8 +271,7 @@ def _sfx():
     out["scratch"] = hp(lp(saw * 0.6 + 0.4 * rng.standard_normal(n), 4000), 400) * np.exp(-t * 3) * (t < 0.4)
     n = int(1.2 * SR)
     t = np.arange(n) / SR
-    out["impact"] = (np.sin(2 * np.pi * np.cumsum(70 - 35 * t / t[-1]) / SR) * np.exp(-t * 4.5)
-                     + 0.25 * lp(rng.standard_normal(n), 2500) * np.exp(-t * 9))
+    out["impact"] = np.sin(2 * np.pi * np.cumsum(70 - 35 * t / t[-1]) / SR) * np.exp(-t * 4.5) + 0.25 * lp(rng.standard_normal(n), 2500) * np.exp(-t * 9)
     n = int(0.03 * SR)
     t = np.arange(n) / SR
     out["tick"] = np.sin(2 * np.pi * 2200 * t) * np.exp(-t * 180)

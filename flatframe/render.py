@@ -1,5 +1,6 @@
 """RENDER: plan.json -> storyboard stills / muted video (Remotion, engine/scripts/render.mjs) -> final.mp4 with the mix.
 Flat SVG sets need no GPU; GitHub's runner Chrome is used when CHROME is set."""
+
 import os
 
 from PIL import Image, ImageDraw
@@ -9,9 +10,9 @@ from .common import ENGINE, log, run, write_json
 
 def _node(args, timeout):
     env = dict(os.environ)
-    env.pop("GH_TOKEN", None)          # the renderer never needs a GitHub token
+    env.pop("GH_TOKEN", None)  # the renderer never needs a GitHub token
     env.pop("GITHUB_TOKEN", None)
-    env.pop("FREELLMAPI_KEYS", None)   # provider keys are only for the voice stage (Gemini TTS)
+    env.pop("FREELLMAPI_KEYS", None)  # provider keys are only for the voice stage (Gemini TTS)
     env.pop("GEMINI_API_KEY", None)
     return run(["node", ENGINE / "scripts" / "render.mjs", *args], timeout=timeout, cwd=ENGINE, env=env)
 
@@ -27,11 +28,36 @@ def video(cfg, plan, project_dir):
     rc = cfg["render"]
     write_json(project_dir / "plan.json", plan)
     muted = project_dir / "video.mp4"
-    _node([project_dir / "plan.json", "--out", muted, "--concurrency", str(rc["concurrency"]), "--crf", str(rc["crf"])],
-          int(rc["timeout_minutes"]) * 60)
+    _node([project_dir / "plan.json", "--out", muted, "--concurrency", str(rc["concurrency"]), "--crf", str(rc["crf"])], int(rc["timeout_minutes"]) * 60)
     final = project_dir / "final.mp4"
-    run(["ffmpeg", "-v", "error", "-y", "-i", muted, "-i", project_dir / "mix.wav", "-map", "0:v:0", "-map", "1:a:0",
-         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", final])
+    run(
+        [
+            "ffmpeg",
+            "-v",
+            "error",
+            "-y",
+            "-i",
+            muted,
+            "-i",
+            project_dir / "mix.wav",
+            "-map",
+            "0:v:0",
+            "-map",
+            "1:a:0",
+            "-c:v",
+            "copy",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "192k",
+            "-ar",
+            "48000",
+            "-shortest",
+            "-movflags",
+            "+faststart",
+            final,
+        ]
+    )
     log(f"final video: {final.stat().st_size / 1e6:.1f} MB")
     return final
 

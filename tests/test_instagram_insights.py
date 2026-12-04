@@ -1,5 +1,6 @@
 """Instagram insights: a refused metric is skipped, but a token that may read NO metric is an error (logged by
 analytics), never a silent row of zeros that looks like a video nobody watched."""
+
 import pytest
 
 from flatframe import instagram
@@ -20,6 +21,7 @@ def test_partial_metrics_still_count(monkeypatch):
         if "," in params["metric"] or params["metric"] == "saved":
             return R({"error": {"message": "metric saved not supported"}})
         return R({"data": [{"name": params["metric"], "values": [{"value": 7}]}]})
+
     monkeypatch.setattr(instagram.requests, "get", get)
     out = instagram.insights("m1")
     assert out["ig_views"] == 7 and out["ig_likes"] == 7 and out["ig_saves"] == 0

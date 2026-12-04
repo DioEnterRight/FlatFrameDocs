@@ -1,4 +1,5 @@
 """FreeLLMAPI client: discovery, deny list, failover, budgets, invalid replies."""
+
 import io
 import json
 import urllib.error
@@ -117,6 +118,7 @@ def test_text_roles_only_use_the_router_and_judge_only_ready_vision_models(cfg):
     obj, _ = s.json("writer", "sys", "user")
     assert obj == {"ok": True} and api.calls == ["auto:smart"]
 
+
 def test_vision_role_only_known_vision_models(cfg):
     s = llm.Session(cfg, 0, http=FakeAPI(["deepseek-r1", "gemini-2.5-flash"], {}))
     assert s.candidates["judge"] == ["gemini-2.5-flash"]
@@ -129,19 +131,23 @@ def test_extract_json_handles_think_and_fences():
 
 
 def test_model_gone_upstream_is_skipped_for_the_video_and_not_counted(cfg):
-    gone = lambda: urllib.error.HTTPError("u", 404, "nf", {}, io.BytesIO(b'{"error":{"message":"Every routed provider reports the model as not found or removed upstream"}}'))
+    gone = lambda: urllib.error.HTTPError(
+        "u", 404, "nf", {}, io.BytesIO(b'{"error":{"message":"Every routed provider reports the model as not found or removed upstream"}}')
+    )
     api = FakeAPI(["gemini-2.5-flash", "deepseek-r1"], {"gemini-2.5-flash": [gone(), gone()], "deepseek-r1": ['{"ok": true}', '{"ok": true}']})
     s = llm.Session(cfg, 0, http=api)
     s.candidates["writer"] = s.candidates["research"] = ["gemini-2.5-flash", "deepseek-r1"]
     left = s.budget.calls_left
     s.json("writer", "sys", "user")
     s.json("research", "sys", "user")
-    assert api.calls.count("gemini-2.5-flash") == 1          # asked once, then skipped by every role
-    assert s.budget.calls_left == left - 2                    # only the two real answers count
+    assert api.calls.count("gemini-2.5-flash") == 1  # asked once, then skipped by every role
+    assert s.budget.calls_left == left - 2  # only the two real answers count
 
 
 def test_cooldown_refusal_skips_the_model_for_a_while(cfg):
-    busy = urllib.error.HTTPError("u", 429, "rl", {}, io.BytesIO(b'{"error":{"message":"All models exhausted: 1 route checked (1 rate-limited or on cooldown)."}}'))
+    busy = urllib.error.HTTPError(
+        "u", 429, "rl", {}, io.BytesIO(b'{"error":{"message":"All models exhausted: 1 route checked (1 rate-limited or on cooldown)."}}')
+    )
     api = FakeAPI(["gpt-oss-120b", "deepseek-r1"], {"gpt-oss-120b": [busy], "deepseek-r1": ['{"ok": true}', '{"ok": true}']})
     s = llm.Session(cfg, 0, http=api)
     s.candidates["writer"] = ["gpt-oss-120b", "deepseek-r1"]

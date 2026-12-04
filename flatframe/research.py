@@ -13,6 +13,7 @@
 Output: research.json (sources, claims with supporting quotes, rejected claims, conflicts, verdict). The writer only
 ever sees verified claims.
 """
+
 import datetime as dt
 import json
 
@@ -63,8 +64,7 @@ def passages_for(claim, ok_srcs, limit=8, per_source=2):
 
 def extract_claims(session, idea, page):
     sys_p = prompt("research_system.md")
-    user = fill(prompt("research_claims.md"), title=idea["title"], question=idea["question"],
-                article_title=page["title"], article=_trim_article(page["text"]))
+    user = fill(prompt("research_claims.md"), title=idea["title"], question=idea["question"], article_title=page["title"], article=_trim_article(page["text"]))
     obj, model = session.json("research", sys_p, user, max_tokens=6000)
     kept, dropped = [], []
     for i, c in enumerate(obj.get("claims") or []):
@@ -78,8 +78,7 @@ def extract_claims(session, idea, page):
         if not facts.numbers(text) <= facts.numbers(quote):
             dropped.append({"text": text, "why": "claim has numbers its Wikipedia sentence does not"})
             continue
-        kept.append({"id": f"C{len(kept) + 1}", "text": text, "role": role, "wiki_quote": quote, "support": [],
-                     "conflicts": []})
+        kept.append({"id": f"C{len(kept) + 1}", "text": text, "role": role, "wiki_quote": quote, "support": [], "conflicts": []})
     log(f"research: {len(kept)} claims from the article ({len(dropped)} dropped) by {model}")
     return kept, dropped, model
 
@@ -105,7 +104,7 @@ def corroborate(session, claims, srcs, need, wiki_counts=False):
                 items.append({"claim_id": c["id"], "claim": c["text"], "passages": passages})
         # small batches: the free models that answer are often small, and long lists get half-answered
         for k in range(0, len(items), VERIFY_BATCH):
-            if not _verify_batch(session, claims, ok_srcs, items[k:k + VERIFY_BATCH]):
+            if not _verify_batch(session, claims, ok_srcs, items[k : k + VERIFY_BATCH]):
                 break
     for c in claims:
         for s in ok_srcs:
@@ -114,8 +113,7 @@ def corroborate(session, claims, srcs, need, wiki_counts=False):
         c["sites"] = sorted(sites)
         # Wikipedia's own sentence is one source (its quote is checked literally); with wiki_counts the claim needs
         # need-1 independent outside sites, otherwise `need`
-        c["status"] = ("disputed" if c["conflicts"] and len(sites) < need + 1 else
-                       "verified" if len(sites) >= outside else "unverified")
+        c["status"] = "disputed" if c["conflicts"] and len(sites) < need + 1 else "verified" if len(sites) >= outside else "unverified"
         c["sources_total"] = len(sites) + (1 if wiki_counts else 0)
     return claims
 
@@ -163,10 +161,12 @@ def _verify_batch(session, claims, ok_srcs, items):
         missing = sorted(set(shown) - set(verdicts), key=lambda x: int(x[1:]))
         if not missing:
             break
-        log(f"research: {model} gave verdicts for {len(shown) - len(missing)} of {len(shown)} passages"
-            f"{', asking again' if attempt == 0 else '; the rest stay unjudged'}", "WARN")
-        user += (f"\n\nYour reply left out {', '.join(missing)}. Give a verdict for EVERY passage id: "
-                 '{"verdicts": {"P1": "yes", "P2": "no"}}')
+        log(
+            f"research: {model} gave verdicts for {len(shown) - len(missing)} of {len(shown)} passages"
+            f"{', asking again' if attempt == 0 else '; the rest stay unjudged'}",
+            "WARN",
+        )
+        user += f"\n\nYour reply left out {', '.join(missing)}. Give a verdict for EVERY passage id: {{\"verdicts\": {{\"P1\": \"yes\", \"P2\": \"no\"}}}}"
     for pid, yes in verdicts.items():
         if not yes:
             continue
@@ -189,7 +189,7 @@ def research(cfg, session, idea, web=None):
         if page is None:
             hits = web.wiki_search(idea.get("search") or idea["title"])
             page = web.wiki_page(hits[0]) if hits else None
-    except (OSError, ValueError) as e:   # requests' errors are OSErrors; a bad JSON reply is a ValueError
+    except (OSError, ValueError) as e:  # requests' errors are OSErrors; a bad JSON reply is a ValueError
         raise StageError(f"Wikipedia did not answer for '{idea['title']}': {str(e)[:120]}") from None
     if page is None or len(page["text"]) < 2500:
         raise StageError(f"no substantial Wikipedia article for '{idea['title']}'")
@@ -205,17 +205,25 @@ def research(cfg, session, idea, web=None):
     claims = corroborate(session, claims, srcs, need, wiki_counts)
     verified = [c for c in claims if c["status"] == "verified"]
     roles = {c["role"] for c in verified}
-    log("research: sites per claim " + " ".join(f"{c['id']}:{len(c['sites'])}{'!' if c['status'] == 'disputed' else ''}" for c in claims)
-        + f" (need {need}; {len([s for s in srcs if s['ok']])} sources read)")
+    log(
+        "research: sites per claim "
+        + " ".join(f"{c['id']}:{len(c['sites'])}{'!' if c['status'] == 'disputed' else ''}" for c in claims)
+        + f" (need {need}; {len([s for s in srcs if s['ok']])} sources read)"
+    )
     record = {
-        "idea": idea, "question": idea["question"],
+        "idea": idea,
+        "question": idea["question"],
         "article": {"title": page["title"], "url": page["url"], "revision": page.get("lastrevid"), "role": "discovery only"},
         "retrieved": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-        "rule": (f"a claim is verified when its Wikipedia sentence (checked literally) plus {need - 1}+ independent outside site(s) carry it"
-                 if wiki_counts else f"a claim is verified when {need}+ independent non-Wikipedia sites carry it in their own text"),
-        "sources": [{k: s[k] for k in ("id", "url", "site", "ok")} | ({"error": s["error"]} if not s["ok"] else {"chars": len(s["text"])})
-                    for s in srcs],
-        "claims": claims, "dropped": dropped, "extracted_by": model,
+        "rule": (
+            f"a claim is verified when its Wikipedia sentence (checked literally) plus {need - 1}+ independent outside site(s) carry it"
+            if wiki_counts
+            else f"a claim is verified when {need}+ independent non-Wikipedia sites carry it in their own text"
+        ),
+        "sources": [{k: s[k] for k in ("id", "url", "site", "ok")} | ({"error": s["error"]} if not s["ok"] else {"chars": len(s["text"])}) for s in srcs],
+        "claims": claims,
+        "dropped": dropped,
+        "extracted_by": model,
         "verified_count": len(verified),
     }
     problems = []

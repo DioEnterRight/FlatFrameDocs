@@ -1,4 +1,5 @@
 """YouTube safety controller: limits, pause, quota, reconciliation across repos, error handling, no forcing."""
+
 import datetime as dt
 import json
 
@@ -38,12 +39,12 @@ def test_upload_limit_pauses_at_least_24h_and_never_retries(cfg):
 
 
 def test_quota_exceeded_waits_for_next_pacific_day(cfg):
-    g = yt_guard.Guard(cfg, yt_guard.empty_ledger(), NOW)   # 12:00 UTC = 04:00 PST
+    g = yt_guard.Guard(cfg, yt_guard.empty_ledger(), NOW)  # 12:00 UTC = 04:00 PST
     v = video()
     g.begin(v)
     pause = g.failure(v, "quota", "quotaExceeded")
     until = yt_guard._utc(pause["until"])
-    assert until == dt.datetime(2026, 11, 27, 8, 10, tzinfo=UTC)   # 00:10 PST next day
+    assert until == dt.datetime(2026, 11, 27, 8, 10, tzinfo=UTC)  # 00:10 PST next day
     assert pause["reason"] == "quotaExceeded"
 
 
@@ -51,7 +52,10 @@ def test_api_insert_cap_per_pacific_day(cfg):
     cfg["publish"]["youtube_api_daily_insert_cap"] = 2
     cfg["publish"]["youtube_channel_daily_cap"] = 10
     led = yt_guard.empty_ledger()
-    led["insert_calls"] = [{"ts": (NOW - dt.timedelta(hours=1)).isoformat(), "local_id": "a"}, {"ts": (NOW - dt.timedelta(hours=2)).isoformat(), "local_id": "b"}]
+    led["insert_calls"] = [
+        {"ts": (NOW - dt.timedelta(hours=1)).isoformat(), "local_id": "a"},
+        {"ts": (NOW - dt.timedelta(hours=2)).isoformat(), "local_id": "b"},
+    ]
     ok, why = yt_guard.Guard(cfg, led, NOW).clearance(video())
     assert not ok and any("API insert allowance" in w for w in why)
 

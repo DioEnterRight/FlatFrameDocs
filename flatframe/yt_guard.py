@@ -18,6 +18,7 @@ channel count against the rolling cap too: the channel itself is the shared, aut
 
 There is no force flag. `--now`, workflow_dispatch and manual Instagram posting all go through the same checks.
 """
+
 import datetime as dt
 import json
 
@@ -50,8 +51,9 @@ def pacific(t):
         d = dt.date(y, month, 1)
         d += dt.timedelta(days=(6 - d.weekday()) % 7)
         return d + dt.timedelta(weeks=n - 1)
-    start = dt.datetime.combine(nth_sunday(3, 2), dt.time(10), tzinfo=dt.timezone.utc)   # 02:00 PST = 10:00 UTC
-    end = dt.datetime.combine(nth_sunday(11, 1), dt.time(9), tzinfo=dt.timezone.utc)     # 02:00 PDT = 09:00 UTC
+
+    start = dt.datetime.combine(nth_sunday(3, 2), dt.time(10), tzinfo=dt.timezone.utc)  # 02:00 PST = 10:00 UTC
+    end = dt.datetime.combine(nth_sunday(11, 1), dt.time(9), tzinfo=dt.timezone.utc)  # 02:00 PDT = 09:00 UTC
     return t.astimezone(PACIFIC_DST if start <= t < end else PACIFIC_STD)
 
 
@@ -67,8 +69,18 @@ def next_quota_reset(t, minutes=10):
 
 
 def empty_ledger():
-    return {"version": 1, "channel_id": None, "uploads": [], "insert_calls": [], "attempts": [], "rejected": [],
-            "errors": [], "pause": None, "pending": None, "last_reconcile": None}
+    return {
+        "version": 1,
+        "channel_id": None,
+        "uploads": [],
+        "insert_calls": [],
+        "attempts": [],
+        "rejected": [],
+        "errors": [],
+        "pause": None,
+        "pending": None,
+        "last_reconcile": None,
+    }
 
 
 def load():
@@ -162,9 +174,12 @@ class Guard:
 
     def quick_ok(self):
         """Cheap local check used by the workflow gate (no API, no video): could ANY upload be allowed now?"""
-        return (self.p.get("youtube_mode") == "api" and not self.paused()
-                and len(self.successes_24h()) < int(self.p["youtube_channel_daily_cap"])
-                and len(self.inserts_today()) < int(self.p["youtube_api_daily_insert_cap"]))
+        return (
+            self.p.get("youtube_mode") == "api"
+            and not self.paused()
+            and len(self.successes_24h()) < int(self.p["youtube_channel_daily_cap"])
+            and len(self.inserts_today()) < int(self.p["youtube_api_daily_insert_cap"])
+        )
 
     # ---------------- reconciliation with the real channel
     def reconcile(self, channel_id, recent, history):
@@ -174,8 +189,10 @@ class Guard:
         if want and channel_id != want:
             raise PermissionError(f"authenticated channel {channel_id} is not publish.youtube_channel_id {want}: refusing to upload")
         if self.led.get("channel_id") and self.led["channel_id"] != channel_id:
-            raise PermissionError(f"YouTube credentials now point at channel {channel_id}, but this ledger belongs to "
-                                  f"{self.led['channel_id']}. Fix the YT_* secrets (or start a new ledger on purpose).")
+            raise PermissionError(
+                f"YouTube credentials now point at channel {channel_id}, but this ledger belongs to "
+                f"{self.led['channel_id']}. Fix the YT_* secrets (or start a new ledger on purpose)."
+            )
         self.led["channel_id"] = channel_id
         known = {u["video_id"] for u in self.led["uploads"]}
         key = lambda t: common.norm_text(str(t).lower().replace("#shorts", ""))
@@ -189,9 +206,14 @@ class Guard:
                 self.led["pending"] = None
                 local["yt_video_id"], local["yt_state"] = r["video_id"], "posted"
                 log(f"Pending upload {pend['local_id']} found on the channel as {r['video_id']}")
-            self.led["uploads"].append({"ts": _iso(r["published_at"]), "video_id": r["video_id"],
-                                        "local_id": local.get("id") if local else None,
-                                        "source": "this-repo" if local else "channel (other repo or manual)"})
+            self.led["uploads"].append(
+                {
+                    "ts": _iso(r["published_at"]),
+                    "video_id": r["video_id"],
+                    "local_id": local.get("id") if local else None,
+                    "source": "this-repo" if local else "channel (other repo or manual)",
+                }
+            )
         pend = self.led.get("pending")
         if pend and self.now - _utc(pend["started"]) > dt.timedelta(hours=2):
             log(f"Pending upload {pend['local_id']} never appeared on the channel; clearing it", "WARN")
@@ -217,13 +239,16 @@ class Guard:
         self.led["errors"].append({"ts": _iso(self.now), "local_id": video["id"], "kind": kind, "detail": str(detail)[:500]})
         if kind == "upload_limit":
             hours = max(24, int(self.p["youtube_pause_hours"]))
-            self.led["pause"] = {"until": _iso(self.now + dt.timedelta(hours=hours)), "reason": "uploadLimitExceeded",
-                                 "set_at": _iso(self.now), "detail": str(detail)[:300]}
+            self.led["pause"] = {
+                "until": _iso(self.now + dt.timedelta(hours=hours)),
+                "reason": "uploadLimitExceeded",
+                "set_at": _iso(self.now),
+                "detail": str(detail)[:300],
+            }
             return self.led["pause"]
         if kind == "quota":
             reset = next_quota_reset(self.now)
-            self.led["pause"] = {"until": _iso(reset), "reason": "quotaExceeded", "set_at": _iso(self.now),
-                                 "detail": str(detail)[:300]}
+            self.led["pause"] = {"until": _iso(reset), "reason": "quotaExceeded", "set_at": _iso(self.now), "detail": str(detail)[:300]}
             return self.led["pause"]
         return None
 

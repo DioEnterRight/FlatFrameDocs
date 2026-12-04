@@ -4,6 +4,7 @@ Three-way merge of JSON: dicts key by key, lists of {"id": ...} by id, other lis
 numbers that both sides changed add up (usage counters), any other clash takes the incoming side.
 Usage (set by tools/save_state.sh): merge_state.py %O %A %B   -> result written to %A, exit 0.
 """
+
 import json
 import sys
 
@@ -34,12 +35,12 @@ def merge(o, a, b):
                 if x["id"] in bi:
                     out.append(merge(oi.get(x["id"], GONE), x, bi[x["id"]]))
                 elif x["id"] not in oi:
-                    out.append(x)            # new on this side
+                    out.append(x)  # new on this side
             ai = {x["id"] for x in a}
             return out + [x for x in b if x["id"] not in ai and x["id"] not in oi]
         return [x for x in a if not (x in o and x not in b)] + [x for x in b if x not in a and x not in o]
     if all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in (o, a, b)):
-        return a + b - o                     # both sides counted (freellm_usage)
+        return a + b - o  # both sides counted (freellm_usage)
     return b
 
 

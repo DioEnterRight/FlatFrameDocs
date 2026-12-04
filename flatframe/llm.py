@@ -15,6 +15,7 @@ tightened for FlatFrameDocs:
 When nothing free is available the caller gets LLMUnavailable and the run stops gracefully (no paid fallback).
 Check the setup without making a video:  python -m flatframe.llm --check
 """
+
 import base64
 import datetime as dt
 import json
@@ -30,7 +31,7 @@ from .common import log
 
 RETRY = (408, 429, 500, 502, 503, 504)
 ROLES = ("ideator", "critic", "research", "writer", "director", "judge")
-COOLDOWN = 120   # seconds a model is skipped after FreeLLMAPI reports all its routes on cooldown
+COOLDOWN = 120  # seconds a model is skipped after FreeLLMAPI reports all its routes on cooldown
 NOT_CHAT = ("embed", "whisper", "tts", "guard", "rerank", "moderation", "image-gen", "dall")
 
 
@@ -76,9 +77,12 @@ def _record(routed, role, usage):
 
 
 def _http(f, path, body=None, timeout=60):
-    req = urllib.request.Request(f["base_url"] + path, data=json.dumps(body).encode() if body is not None else None,
-                                 method="POST" if body is not None else "GET",
-                                 headers={"Content-Type": "application/json", "Authorization": "Bearer " + f["key"]})
+    req = urllib.request.Request(
+        f["base_url"] + path,
+        data=json.dumps(body).encode() if body is not None else None,
+        method="POST" if body is not None else "GET",
+        headers={"Content-Type": "application/json", "Authorization": "Bearer " + f["key"]},
+    )
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read()), r.headers.get("X-Routed-Via")
 
@@ -173,8 +177,8 @@ class Session:
         self.seed = int(seed)
         self.used = {}
         self.tokens = {}
-        self.dead = set()      # FreeLLMAPI says "not found / removed upstream" or no usable key: skip for this video
-        self.cooling = {}      # model -> time.time() when FreeLLMAPI's own cooldown should be over
+        self.dead = set()  # FreeLLMAPI says "not found / removed upstream" or no usable key: skip for this video
+        self.cooling = {}  # model -> time.time() when FreeLLMAPI's own cooldown should be over
         self._http = http or _http
         if not configured(cfg):
             raise LLMUnavailable("FREELLM_BASE_URL / FREELLM_API_KEY are not set (the 'Start FreeLLMAPI' step did not run)")
@@ -191,9 +195,8 @@ class Session:
         self.candidates = {}
         for role in ROLES:
             rc = roles.get(role) or {}
-            if rc.get("vision"):   # never send images to a model that is not known to see
-                self.candidates[role] = [m for m in rank(ready, rc["vision"], self.seed, top=1)
-                                         if any(v.lower() in m.lower() for v in rc["vision"])]
+            if rc.get("vision"):  # never send images to a model that is not known to see
+                self.candidates[role] = [m for m in rank(ready, rc["vision"], self.seed, top=1) if any(v.lower() in m.lower() for v in rc["vision"])]
             else:
                 self.candidates[role] = list(rc.get("models") or ["auto:smart", "auto"])
         log("models this video: " + "; ".join(f"{r}={self.candidates[r][:3]}" for r in ROLES))
@@ -215,8 +218,12 @@ class Session:
             i = 0
             while i < attempts:
                 self.budget.spend_call()
-                body = {"model": model, "messages": messages, "temperature": temperature,
-                        "max_tokens": int(max_tokens or rc.get("max_tokens") or self.f.get("max_tokens", 8000))}
+                body = {
+                    "model": model,
+                    "messages": messages,
+                    "temperature": temperature,
+                    "max_tokens": int(max_tokens or rc.get("max_tokens") or self.f.get("max_tokens", 8000)),
+                }
                 if jm:
                     body["response_format"] = {"type": "json_object"}
                 try:
@@ -238,7 +245,7 @@ class Session:
                 except urllib.error.HTTPError as e:
                     detail = e.read()[:300].decode("utf-8", "replace")
                     if e.code == 400 and jm and "response_format" in detail:
-                        jm = False   # no JSON mode on this route: the prompt still demands JSON
+                        jm = False  # no JSON mode on this route: the prompt still demands JSON
                         continue
                     errors.append(f"{model}: HTTP {e.code} {detail[:120]}")
                     if e.code in (401, 403):
@@ -255,11 +262,11 @@ class Session:
                     if e.code not in RETRY or "quota" in detail.lower():
                         break
                     if e.code >= 500 and model.startswith(("auto", "fusion")):
-                        break   # the router already tried its alternatives ("All N routed attempt(s) failed"): next alias
+                        break  # the router already tried its alternatives ("All N routed attempt(s) failed"): next alias
                 except (urllib.error.URLError, TimeoutError, KeyError, IndexError, ValueError, json.JSONDecodeError) as e:
                     errors.append(f"{model}: {e!r}"[:200])
                     if timed_out(e):
-                        break   # a stalled route: waiting the same timeout again on the same alias wastes minutes
+                        break  # a stalled route: waiting the same timeout again on the same alias wastes minutes
                 i += 1
                 if i < attempts:
                     time.sleep(3 * i)
@@ -269,9 +276,12 @@ class Session:
     def json(self, role, system, user, images=None, attempts_on_bad_json=2, max_tokens=None, avoid=()):
         """Ask for ONE JSON object; a reply that is not valid JSON is asked again (with the parse error).
         Returns (object, routed model)."""
-        content = user if not images else [{"type": "text", "text": user}] + [
-            {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(p.read_bytes()).decode()}}
-            for p in images]
+        content = (
+            user
+            if not images
+            else [{"type": "text", "text": user}]
+            + [{"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(p.read_bytes()).decode()}} for p in images]
+        )
         messages = [{"role": "system", "content": system}, {"role": "user", "content": content}]
         last = None
         for _ in range(attempts_on_bad_json):
@@ -281,13 +291,14 @@ class Session:
             except (ValueError, json.JSONDecodeError) as e:
                 last = e
                 log(f"{role}: reply was not valid JSON ({str(e)[:100]}), asking again", "WARN")
-                messages = messages + [{"role": "assistant", "content": text[:4000]},
-                                       {"role": "user", "content": f"That was not one valid JSON object ({e}). Reply with ONLY the JSON object."}]
+                messages = messages + [
+                    {"role": "assistant", "content": text[:4000]},
+                    {"role": "user", "content": f"That was not one valid JSON object ({e}). Reply with ONLY the JSON object."},
+                ]
         raise LLMUnavailable(f"{role}: no valid JSON after {attempts_on_bad_json} tries: {last}")
 
     def report(self):
-        return {"used": self.used, "tokens": self.tokens, "calls_left": self.budget.calls_left,
-                "tokens_left": self.budget.tokens_left}
+        return {"used": self.used, "tokens": self.tokens, "calls_left": self.budget.calls_left, "tokens_left": self.budget.tokens_left}
 
 
 def extract_json(text):
@@ -314,7 +325,7 @@ def extract_json(text):
         elif c == "}":
             depth -= 1
             if depth == 0:
-                return json.loads(text[start:i + 1])
+                return json.loads(text[start : i + 1])
     raise ValueError("JSON object in the reply is cut off (raise freellm.max_tokens?)")
 
 
