@@ -447,10 +447,7 @@
         "calls_left": 13,
         "tokens_left": 251868
       },
-      "words": 96,
-      "slot": "2026-12-04 04:30",
-      "ig_attempts": 2,
-      "ig_state": "manual_notified"
+      "words": 96
     },
     {
       "id": "20261204-035910-the-air-force-operation-to-parac",
@@ -527,10 +524,7 @@
         "calls_left": 10,
         "tokens_left": 282764
       },
-      "words": 96,
-      "slot": "2026-12-04 07:30",
-      "ig_attempts": 2,
-      "ig_state": "manual_notified"
+      "words": 96
     },
     {
       "id": "20261204-085903-the-massive-balloon-disaster-tha",
@@ -593,10 +587,7 @@
         "calls_left": 25,
         "tokens_left": 326086
       },
-      "words": 135,
-      "slot": "2026-12-04 10:30",
-      "ig_attempts": 2,
-      "ig_state": "manual_notified"
+      "words": 135
     },
     {
       "id": "20261204-105925-the-most-successful-pirate-was-a",
@@ -659,10 +650,7 @@
         "calls_left": 26,
         "tokens_left": 332619
       },
-      "words": 106,
-      "slot": "2026-12-04 13:30",
-      "ig_attempts": 2,
-      "ig_state": "manual_notified"
+      "words": 106
     },
     {
       "id": "20261204-115521-the-great-emu-war-that-humanity",
@@ -871,7 +859,11 @@
     "2026-12-03 13:30",
     "2026-12-03 19:30",
     "2026-12-03 22:30",
-    "2026-12-04 01:30"
+    "2026-12-04 01:30",
+    "2026-12-04 04:30",
+    "2026-12-04 07:30",
+    "2026-12-04 10:30",
+    "2026-12-04 13:30"
   ],
   "rejected": [
     {
