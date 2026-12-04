@@ -63,22 +63,6 @@
   ],
   "rejected": [
     {
-      "title": "The Most Dangerous Olympic Race In History",
-      "why": "script scored 5.0 (< 7.0) after rewrites"
-    },
-    {
-      "title": "The Day American And German Soldiers Fought Together",
-      "why": "script failed the rules after rewrites: 83 words; needs 100-138 for 40-50 seconds"
-    },
-    {
-      "title": "The Dead Body That Outsmarted The Nazi Army",
-      "why": "script failed the rules after rewrites: 92 words; needs 100-138 for 40-50 seconds"
-    },
-    {
-      "title": "The Explosion That Flattened a City Before the Bomb",
-      "why": "rejected: the payoff (the answer) is not verified"
-    },
-    {
       "title": "The Most Chaotic Olympic Race in History",
       "why": "rejected: nothing verified for the hook"
     },
@@ -301,6 +285,22 @@
     {
       "title": "How a Single Error Deleted the Internet",
       "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
+    },
+    {
+      "title": "The Giant Claw That Stole a Sunken Submarine",
+      "why": "script scored 6.43 (< 7.0) after rewrites"
+    },
+    {
+      "title": "The Tiny Drilling Mistake That Swallowed a Lake",
+      "why": "rejected: nothing verified for the hook"
+    },
+    {
+      "title": "The Dead Homeless Man Who Fooled the Nazis",
+      "why": "script failed the rules after rewrites: line 4 has facts no cited claim supports: number 0"
+    },
+    {
+      "title": "The Deadly Wave of Beer That Drowned London",
+      "why": "script scored 6.29 (< 7.0) after rewrites"
     }
   ]
 }

@@ -593,26 +593,6 @@
   ],
   "rejected": [
     {
-      "title": "The Ship Found Sailing With Nobody Aboard",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified",
-      "at": "2026-11-30T08:53+05:30"
-    },
-    {
-      "title": "The Biggest Fraud In The History Of Money",
-      "why": "rejected: only 3 verified claims (need 4)",
-      "at": "2026-11-30T11:01+05:30"
-    },
-    {
-      "title": "The Army That Fought Itself By Mistake",
-      "why": "rejected: only 2 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-30T11:01+05:30"
-    },
-    {
-      "title": "The War Won By A Dead General",
-      "why": "rejected: the payoff (the answer) is not verified",
-      "at": "2026-11-30T11:01+05:30"
-    },
-    {
       "title": "The Rain That Turned The Sky Red",
       "why": "quality control failed: visual judge",
       "at": "2026-11-30T11:01+05:30"
@@ -1091,6 +1071,26 @@
       "title": "How a Single Error Deleted the Internet",
       "why": "rejected: only 3 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
       "at": "2026-12-04T05:59+05:30"
+    },
+    {
+      "title": "The Giant Claw That Stole a Sunken Submarine",
+      "why": "script scored 6.43 (< 7.0) after rewrites",
+      "at": "2026-12-04T07:59+05:30"
+    },
+    {
+      "title": "The Tiny Drilling Mistake That Swallowed a Lake",
+      "why": "rejected: nothing verified for the hook",
+      "at": "2026-12-04T07:59+05:30"
+    },
+    {
+      "title": "The Dead Homeless Man Who Fooled the Nazis",
+      "why": "script failed the rules after rewrites: line 4 has facts no cited claim supports: number 0",
+      "at": "2026-12-04T07:59+05:30"
+    },
+    {
+      "title": "The Deadly Wave of Beer That Drowned London",
+      "why": "script scored 6.29 (< 7.0) after rewrites",
+      "at": "2026-12-04T07:59+05:30"
     }
   ]
 }
