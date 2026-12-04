@@ -100,3 +100,17 @@ def test_ticker_workflow_queues_its_successor_and_keeps_least_privilege():
     default = int(wf[True]["workflow_dispatch"]["inputs"]["minutes"]["default"])
     assert default + 10 <= job["timeout-minutes"]  # ends green before the timeout
     assert not any("pip install" in s.get("run", "") or "npm" in s.get("run", "") for s in steps)
+
+
+def test_make_and_post_restart_a_dead_ticker():
+    """the ticker and its queued successor both gone (an outage, a cancel): the next Make or Post run starts one,
+    and that step never fails its run"""
+    for name in ("make-video.yml", "post-video.yml"):
+        wf = yaml.safe_load((ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8"))
+        hits = [(j, s) for j in wf["jobs"].values() for s in j["steps"] if "gh workflow run ticker.yml" in s.get("run", "")]
+        assert len(hits) == 1, name
+        job, step = hits[0]
+        assert job["steps"][0] is step, name  # first, so nothing before it can skip it
+        assert step["continue-on-error"] is True and step["if"] == "github.ref_name == 'main'", name
+        assert 'select(.status != "completed")' in step["run"] and '[ "$alive" = "0" ]' in step["run"], name
+        assert (job.get("permissions") or wf["permissions"]).get("actions") == "write", name

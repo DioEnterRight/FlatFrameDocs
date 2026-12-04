@@ -31,7 +31,23 @@ jobs:
     permissions:
       contents: write          # download releases, temporary media branch for Instagram, save data/
       issues: write            # pause / manual-post notices
+      actions: write   # Keep the ticker alive: lists ticker runs, starts one if none is left
     steps:
+      - name: Keep the ticker alive (no ticker run left = start one; the ticker stands in for GitHub's cron)
+        if: github.ref_name == 'main'
+        continue-on-error: true   # never fails this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # every live state counts (in_progress, queued, pending, waiting, requested). To stop the ticker for good,
+          # disable the Ticker workflow: cancelled runs only last until the next Make or Post.
+          alive=$(gh run list -R "$GITHUB_REPOSITORY" -w ticker.yml -L 20 --json status --jq '[.[] | select(.status != "completed")] | length') \
+            || { echo "::warning::could not list the ticker runs"; exit 0; }
+          echo "ticker runs alive: $alive"
+          if [ "$alive" = "0" ]; then
+            if gh workflow run ticker.yml -R "$GITHUB_REPOSITORY" --ref main; then echo "::warning::no ticker run was left: started a new one"
+            else echo "::warning::no ticker run is left and starting one failed: run the Ticker workflow by hand"; fi
+          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.ref }}   # the branch tip now, not the commit the schedule fired on
