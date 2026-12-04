@@ -9,6 +9,7 @@
               jumps in short-term level
 Saves qa.json and a contact sheet with every second of the video for the human to review.
 """
+
 import json
 import subprocess
 
@@ -25,8 +26,10 @@ def _frame_stats(paths):
     for p in paths:
         a = np.asarray(Image.open(p).convert("L"), dtype=np.float32)
         h, w = a.shape
-        corners = np.concatenate([a[: h // 8, : w // 8].ravel(), a[: h // 8, -w // 8:].ravel(), a[-h // 8:, : w // 8].ravel(), a[-h // 8:, -w // 8:].ravel()])
-        centre = a[h // 3: 2 * h // 3, w // 3: 2 * w // 3]
+        corners = np.concatenate(
+            [a[: h // 8, : w // 8].ravel(), a[: h // 8, -w // 8 :].ravel(), a[-h // 8 :, : w // 8].ravel(), a[-h // 8 :, -w // 8 :].ravel()]
+        )
+        centre = a[h // 3 : 2 * h // 3, w // 3 : 2 * w // 3]
         diff = float(np.mean(np.abs(a - prev))) if prev is not None else 99.0
         out.append({"mean": float(a.mean()), "std": float(a.std()), "corner": float(corners.mean()), "centre": float(centre.mean()), "diff": diff})
         prev = a
@@ -34,10 +37,11 @@ def _frame_stats(paths):
 
 
 def _window_db(path, win=6400):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", "16000", "pipe:1"],
-                         capture_output=True, check=True).stdout
+    raw = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", "16000", "pipe:1"], capture_output=True, check=True
+    ).stdout
     x = np.frombuffer(raw, dtype=np.float32)
-    return np.array([20 * np.log10(np.sqrt(np.mean(x[i * win:(i + 1) * win] ** 2)) + 1e-9) for i in range(len(x) // win)])
+    return np.array([20 * np.log10(np.sqrt(np.mean(x[i * win : (i + 1) * win] ** 2)) + 1e-9) for i in range(len(x) // win)])
 
 
 def short_term_jumps(path, voice_path):
@@ -46,8 +50,7 @@ def short_term_jumps(path, voice_path):
     where the voice itself rises by 10+ dB is not a harsh jump; a sudden sfx or music burst is."""
     db, vdb = _window_db(path), _window_db(voice_path)
     n = min(len(db), len(vdb))
-    jumps = [db[i] - db[i - 1] for i in range(1, n)
-             if db[i] > -45 and db[i - 1] > -45 and vdb[i] - vdb[i - 1] < 10]
+    jumps = [db[i] - db[i - 1] for i in range(1, n) if db[i] > -45 and db[i - 1] > -45 and vdb[i] - vdb[i - 1] < 10]
     return float(max(jumps)) if jumps else 0.0
 
 
@@ -67,8 +70,11 @@ def check(cfg, plan, timing, mix_report, final, project_dir, story_audit, judge_
     add("resolution", (vs.get("width"), vs.get("height")) == (1080, 1920), f"{vs.get('width')}x{vs.get('height')}")
     add("frame rate", abs(fps - 30) < 0.01, f"{fps:.2f} fps")
     story = timing.get("narration_end", dur)
-    add("duration", float(v["min_seconds"]) - 0.5 <= story <= float(v["max_seconds"]) + 0.5 and dur - story <= float(cfg["brand"]["outro_seconds"]) + 1.5,
-        f"story {story:.2f} s + outro {dur - story:.2f} s")
+    add(
+        "duration",
+        float(v["min_seconds"]) - 0.5 <= story <= float(v["max_seconds"]) + 0.5 and dur - story <= float(cfg["brand"]["outro_seconds"]) + 1.5,
+        f"story {story:.2f} s + outro {dur - story:.2f} s",
+    )
     add("audio present", au is not None, au.get("codec_name") if au else "missing")
     add("audio/video length", abs(dur - timing["duration"]) <= 0.25, f"video {dur:.2f}s vs voice {timing['duration']:.2f}s")
     last = timing["lines"][-1]
@@ -77,7 +83,11 @@ def check(cfg, plan, timing, mix_report, final, project_dir, story_audit, judge_
     add("natural pace", 130 <= timing["wpm"] <= 200, f"{timing['wpm']} wpm while speaking (no speed-up applied)")
     lo, hi = q["voice_lufs"]
     add("loudness", mix_report["integrated_lufs"] is not None and lo <= mix_report["integrated_lufs"] <= hi, f"{mix_report['integrated_lufs']} LUFS")
-    add("true peak", mix_report["true_peak_db"] is not None and mix_report["true_peak_db"] <= float(q["max_true_peak"]) + 0.6, f"{mix_report['true_peak_db']} dBTP")
+    add(
+        "true peak",
+        mix_report["true_peak_db"] is not None and mix_report["true_peak_db"] <= float(q["max_true_peak"]) + 0.6,
+        f"{mix_report['true_peak_db']} dBTP",
+    )
     add("music under voice", mix_report["music_vs_voice_db"] <= -float(q["music_under_voice_db"]), f"{mix_report['music_vs_voice_db']} dB")
     jump = short_term_jumps(final, project_dir / "voice.wav")
     add("no harsh volume jumps", jump <= 22, f"largest 400 ms rise {jump:.1f} dB")
@@ -85,9 +95,12 @@ def check(cfg, plan, timing, mix_report, final, project_dir, story_audit, judge_
     frames = render.frames_from_video(final, project_dir / "qa_frames", every=0.5)
     stats = _frame_stats(frames)
     card_ranges = [(s["from"] / 30, (s["from"] + s["dur"]) / 30) for s in plan["shots"] if s["kind"] == "card"]
-    add("follow outro", plan["shots"][-1]["kind"] == "outro" and timing.get("outro", {}).get("speech_end", 0) < dur,
-        f"outro from {story:.1f}s, speech ends {timing.get('outro', {}).get('speech_end', 0):.1f}s")
-    in_card = lambda t: any(a - 0.3 <= t <= b + 0.3 for a, b in card_ranges)   # 2 fps sampling jitter
+    add(
+        "follow outro",
+        plan["shots"][-1]["kind"] == "outro" and timing.get("outro", {}).get("speech_end", 0) < dur,
+        f"outro from {story:.1f}s, speech ends {timing.get('outro', {}).get('speech_end', 0):.1f}s",
+    )
+    in_card = lambda t: any(a - 0.3 <= t <= b + 0.3 for a, b in card_ranges)  # 2 fps sampling jitter
     blank = [i * 0.5 for i, s in enumerate(stats) if s["std"] < 3.0 and not in_card(i * 0.5)]
     add("no blank frames", not blank, f"blank at {blank[:5]}" if blank else "none")
     run_static, worst = 0, 0
@@ -121,9 +134,11 @@ def check(cfg, plan, timing, mix_report, final, project_dir, story_audit, judge_
 
 # brand.captions overrides the skill's "no running subtitles" (PRODUCTION_GUIDE.md); without this note the judge failed
 # every video it saw for exactly those captions
-BRAND_CAPTIONS_NOTE = ("\nNote: the word-by-word captions in the lower third (1-3 words, white, the spoken word in colour) are this "
-                       "channel's deliberate brand captions. Do not count them as a running subtitle or as text at the bottom "
-                       "centre; only check that they are readable and cover no face. All other on-screen text follows the rules above.")
+BRAND_CAPTIONS_NOTE = (
+    "\nNote: the word-by-word captions in the lower third (1-3 words, white, the spoken word in colour) are this "
+    "channel's deliberate brand captions. Do not count them as a running subtitle or as text at the bottom "
+    "centre; only check that they are readable and cover no face. All other on-screen text follows the rules above."
+)
 
 
 def make_judge(session, cfg=None):
@@ -137,9 +152,15 @@ def make_judge(session, cfg=None):
             obj, model = session.json("judge", lessons.system("judge_system.md", "judge"), user, images=[sheet], max_tokens=1500)
             s = obj.get("scores") or {}
             vals = [max(0.0, min(10.0, float(x))) for x in s.values() if isinstance(x, (int, float))]
-            return {"score": round(sum(vals) / len(vals), 2) if vals else 0.0, "scores": s,
-                    "note": str(obj.get("note", "")), "fixes": obj.get("fixes", []), "by": model}
+            return {
+                "score": round(sum(vals) / len(vals), 2) if vals else 0.0,
+                "scores": s,
+                "note": str(obj.get("note", "")),
+                "fixes": obj.get("fixes", []),
+                "by": model,
+            }
         except Exception as e:  # noqa: BLE001  (no vision model answered: the measured gates still decide)
             log(f"visual judge skipped: {str(e)[:150]}", "WARN")
             return None
+
     return judge

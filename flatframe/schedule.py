@@ -7,6 +7,7 @@ decides in IST whether a slot is due:
   * Post (every 30 min): post the ONE most recent slot that started at most `late_minutes` ago and is not used yet.
     Older missed slots are recorded as missed and never posted afterwards, so an outage can never cause a burst.
 """
+
 import datetime as dt
 import re
 
@@ -86,4 +87,3 @@ def used_slots(history):
 
 def ready_videos(history):
     return [v for v in history["videos"] if v.get("status") == "queued" and not v.get("slot")]
-

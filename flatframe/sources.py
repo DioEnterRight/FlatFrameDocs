@@ -3,6 +3,7 @@
 Nothing here needs a key. Requests carry an identifying User-Agent (Wikimedia API etiquette), a timeout and a size
 limit; failures are recorded, never retried in a loop.
 """
+
 import hashlib
 import html
 import io
@@ -14,17 +15,77 @@ import requests
 
 from .common import log
 
-logging.getLogger("pypdf").setLevel(logging.ERROR)   # font-encoding chatter from scanned PDFs is not an error
-MIN_SOURCE_CHARS = 1500   # below this a "source" is a landing page, a paywall stub or a podcast listing
+logging.getLogger("pypdf").setLevel(logging.ERROR)  # font-encoding chatter from scanned PDFs is not an error
+MIN_SOURCE_CHARS = 1500  # below this a "source" is a landing page, a paywall stub or a podcast listing
 
-WIKI_MIRRORS = ("wikipedia.org", "wikimedia.org", "toolforge.org", "wmflabs.org", "wmcloud.org", "wikiwand.com", "wikidata.org", "dbpedia.org", "everybodywiki.com",
-                "wikizero", "wiki2.org", "justapedia", "infogalactic", "alchetron.com", "wikiless", "fandom.com")
-SKIP_HOSTS = ("books.google.", "google.com/books", "jstor.org", "worldcat.org", "doi.org/10.2307", "youtube.com",
-              "facebook.com", "twitter.com", "x.com", "instagram.com", "tiktok.com", "reddit.com", "amazon.", "ebay.",
-              "imdb.com", "ancestry.", "newspapers.com", "proquest.com", "podcasts.apple.com", "spotify.com")
-TWO_PART_TLDS = ("co.uk", "org.uk", "ac.uk", "gov.uk", "com.au", "org.au", "gov.au", "net.au", "edu.au", "co.nz", "govt.nz",
-                 "co.in", "gov.in", "co.jp", "ne.jp", "or.jp", "ac.jp", "com.br", "gov.br", "co.za", "gov.za", "com.cn",
-                 "gc.ca", "com.sg", "gov.sg", "com.mx")
+WIKI_MIRRORS = (
+    "wikipedia.org",
+    "wikimedia.org",
+    "toolforge.org",
+    "wmflabs.org",
+    "wmcloud.org",
+    "wikiwand.com",
+    "wikidata.org",
+    "dbpedia.org",
+    "everybodywiki.com",
+    "wikizero",
+    "wiki2.org",
+    "justapedia",
+    "infogalactic",
+    "alchetron.com",
+    "wikiless",
+    "fandom.com",
+)
+SKIP_HOSTS = (
+    "books.google.",
+    "google.com/books",
+    "jstor.org",
+    "worldcat.org",
+    "doi.org/10.2307",
+    "youtube.com",
+    "facebook.com",
+    "twitter.com",
+    "x.com",
+    "instagram.com",
+    "tiktok.com",
+    "reddit.com",
+    "amazon.",
+    "ebay.",
+    "imdb.com",
+    "ancestry.",
+    "newspapers.com",
+    "proquest.com",
+    "podcasts.apple.com",
+    "spotify.com",
+)
+TWO_PART_TLDS = (
+    "co.uk",
+    "org.uk",
+    "ac.uk",
+    "gov.uk",
+    "com.au",
+    "org.au",
+    "gov.au",
+    "net.au",
+    "edu.au",
+    "co.nz",
+    "govt.nz",
+    "co.in",
+    "gov.in",
+    "co.jp",
+    "ne.jp",
+    "or.jp",
+    "ac.jp",
+    "com.br",
+    "gov.br",
+    "co.za",
+    "gov.za",
+    "com.cn",
+    "gc.ca",
+    "com.sg",
+    "gov.sg",
+    "com.mx",
+)
 
 
 def original_url(url):
@@ -63,7 +124,7 @@ def usable_source(url):
         return False
     low = url.lower()
     if MEDIA.search(urllib.parse.urlsplit(original_url(url)).path):
-        return False          # an image or a recording has no sentences to check
+        return False  # an image or a recording has no sentences to check
     return not is_wiki(url) and not any(s in low for s in SKIP_HOSTS)
 
 
@@ -88,8 +149,7 @@ class Web:
         return [h["title"] for h in data.get("query", {}).get("search", [])]
 
     def wiki_page(self, title):
-        data = self._wiki(action="query", prop="extracts|extlinks|info|pageprops", explaintext=1, titles=title,
-                          ellimit="max", inprop="url", redirects=1)
+        data = self._wiki(action="query", prop="extracts|extlinks|info|pageprops", explaintext=1, titles=title, ellimit="max", inprop="url", redirects=1)
         pages = data.get("query", {}).get("pages", [])
         if not pages or pages[0].get("missing"):
             return None
@@ -97,8 +157,14 @@ class Web:
         if "disambiguation" in (p.get("pageprops") or {}):
             return None
         links = [l.get("url") or l.get("*") for l in p.get("extlinks", [])]
-        return {"title": p["title"], "pageid": p["pageid"], "url": p.get("fullurl"), "lastrevid": p.get("lastrevid"),
-                "text": p.get("extract", ""), "links": [u for u in links if u]}
+        return {
+            "title": p["title"],
+            "pageid": p["pageid"],
+            "url": p.get("fullurl"),
+            "lastrevid": p.get("lastrevid"),
+            "text": p.get("extract", ""),
+            "links": [u for u in links if u],
+        }
 
     # ------------- cited pages (verification)
     def fetch_text(self, url):
@@ -107,7 +173,7 @@ class Web:
         r.raise_for_status()
         ctype = r.headers.get("Content-Type", "").lower()
         if ctype.startswith(("image/", "audio/", "video/")):
-            r.close()            # decided from the header: the body is never downloaded
+            r.close()  # decided from the header: the body is never downloaded
             raise ValueError(f"not a text page ({ctype})")
         raw = r.raw.read(4_000_000, decode_content=True)
         if raw[:5] == b"%PDF-":
@@ -132,6 +198,7 @@ def html_text(doc):
 
 def pdf_text(raw):
     from pypdf import PdfReader
+
     reader = PdfReader(io.BytesIO(raw))
     return "\n".join((p.extract_text() or "") for p in reader.pages[:40])
 
@@ -160,7 +227,7 @@ def fetch_sources(web, links, limit, archive=True):
     for k in order:
         if len([s for s in out if s["ok"]]) >= limit or len(out) >= limit * 2:
             break
-        variants = sorted(groups[k], key=lambda u: "web.archive.org" in u)   # live first, archive copies after
+        variants = sorted(groups[k], key=lambda u: "web.archive.org" in u)  # live first, archive copies after
         if archive and not any("web.archive.org" in u for u in variants):
             variants.append(archive_url(variants[0]))
         site = site_of(variants[0])
@@ -185,7 +252,7 @@ def fetch_sources(web, links, limit, archive=True):
             except Exception as e:  # noqa: BLE001  (a dead link is normal; it is recorded, not fatal)
                 errors.append(str(e)[:160])
                 if "same text as another source" in errors[-1]:
-                    break   # the archive copy would be the same text again
+                    break  # the archive copy would be the same text again
         if not got:
             out.append({"id": sid, "url": variants[0], "site": site, "ok": False, "error": errors[0] if errors else "no variant"})
     bad = [s for s in out if not s["ok"]]
@@ -194,6 +261,9 @@ def fetch_sources(web, links, limit, archive=True):
         for s in bad:
             k = re.sub(r"\d{3,}|https?://\S+", "", s["error"])[:50]
             why[k] = why.get(k, 0) + 1
-        log(f"sources: {len(out) - len(bad)} read, {len(bad)} unusable (" + "; ".join(f"{n}x {k}" for k, n in
-                                                                          sorted(why.items(), key=lambda x: -x[1])[:3]) + ")")
+        log(
+            f"sources: {len(out) - len(bad)} read, {len(bad)} unusable ("
+            + "; ".join(f"{n}x {k}" for k, n in sorted(why.items(), key=lambda x: -x[1])[:3])
+            + ")"
+        )
     return out

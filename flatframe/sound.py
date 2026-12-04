@@ -8,6 +8,7 @@
   * the final mix is loudness-normalised (two-pass ffmpeg loudnorm) for Shorts/Reels, true peak <= -1.5 dBTP
 Everything is generated on the runner from code (sound_synth.py): no samples, nothing to license.
 """
+
 import json
 import re
 import subprocess
@@ -23,14 +24,14 @@ FPS = 30
 
 
 def _load(path, channels=2):
-    out = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", str(channels), "-ar", str(SR), "pipe:1"],
-                         capture_output=True, check=True).stdout
+    out = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", str(channels), "-ar", str(SR), "pipe:1"], capture_output=True, check=True
+    ).stdout
     return np.frombuffer(out, dtype=np.float32).reshape(-1, channels).copy()
 
 
 def lufs(path):
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128=peak=true", "-f", "null", "-"],
-                       capture_output=True, text=True)
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True)
     i = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
     tp = re.findall(r"Peak:\s+(-?[\d.]+) dBFS", r.stderr)
     return (float(i[-1]) if i else None), (float(tp[-1]) if tp else None)
@@ -100,7 +101,7 @@ def mix(cfg, plan, timing, project_dir, seed):
     v_db_target = -16.0
     v_l = _rms_db(voice)
     gv = 10 ** ((v_db_target - v_l) / 20)
-    under = float(q["music_under_voice_db"]) + 3   # 3 dB of headroom over the rule
+    under = float(q["music_under_voice_db"]) + 3  # 3 dB of headroom over the rule
     gm = 10 ** ((v_db_target - under - (-20.0)) / 20)
     # duck a further 4 dB while speaking (smoothed voice envelope)
     env = np.abs(voice)
@@ -137,13 +138,18 @@ def _rms_db(x):
     active = x[np.abs(x) > 0.02]
     if len(active) == 0:
         return -30.0
-    return float(20 * np.log10(np.sqrt(np.mean(active ** 2)) + 1e-9))
+    return float(20 * np.log10(np.sqrt(np.mean(active**2)) + 1e-9))
 
 
 def _loudnorm(src, dst, target):
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(src), "-af", f"loudnorm=I={target}:TP=-1.5:LRA=9:print_format=json",
-                        "-f", "null", "-"], capture_output=True, text=True)
+    r = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-i", str(src), "-af", f"loudnorm=I={target}:TP=-1.5:LRA=9:print_format=json", "-f", "null", "-"],
+        capture_output=True,
+        text=True,
+    )
     m = json.loads(re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", r.stderr, re.S).group(0))
-    af = (f"loudnorm=I={target}:TP=-1.5:LRA=9:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
-          f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    af = (
+        f"loudnorm=I={target}:TP=-1.5:LRA=9:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+        f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"
+    )
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(src), "-af", af, "-ar", str(SR), str(dst)], check=True)

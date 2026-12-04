@@ -1,4 +1,5 @@
 """Gemini Flash TTS: one request per video, split at the longest pauses, any failure = the old engine chain."""
+
 import json
 
 import numpy as np
@@ -19,16 +20,21 @@ def _gap(sec):
 
 
 def _script(n=18):
-    return {"lines": [{"section": "build", "speaker": "A" if i == 5 else "narrator", "card": i == 3,
-                       "text": f"In 1932 the emus won round {i} again."} for i in range(n)]}
+    return {
+        "lines": [
+            {"section": "build", "speaker": "A" if i == 5 else "narrator", "card": i == 3, "text": f"In 1932 the emus won round {i} again."} for i in range(n)
+        ]
+    }
 
 
 @pytest.fixture
 def no_ffmpeg(monkeypatch):
     """synthesize resamples to 48 kHz with ffmpeg; here it only has to leave a voice.wav behind. Skit lines (edge-tts,
     even under Gemini) get a quiet 2 s tone instead of a network call."""
+
     def fake_run(cmd, **kw):
         open(cmd[-1], "wb").close()
+
     monkeypatch.setattr(voice.subprocess, "run", fake_run)
     monkeypatch.setattr(voice, "edge_line", lambda text, spoken, vp, vcfg: (0.25 * _tone(2.0), [(0.0, 0.1)] * len(text.split())))
 
@@ -51,7 +57,7 @@ def test_speak_script_checks_the_pace_per_line(monkeypatch):
     good = np.concatenate([_tone(1.4), _gap(0.9), _tone(1.0), _gap(0.9), _tone(0.7)])
     monkeypatch.setattr(gemini_tts, "_request", lambda *a, **k: good)
     assert len(gemini_tts.speak_script(lines, "Puck", "m", "Calm.", "k")) == 3
-    merged = np.concatenate([_tone(1.4), _gap(0.9), _tone(0.3), _gap(0.9), _tone(4.0)])   # last line far too long
+    merged = np.concatenate([_tone(1.4), _gap(0.9), _tone(0.3), _gap(0.9), _tone(4.0)])  # last line far too long
     monkeypatch.setattr(gemini_tts, "_request", lambda *a, **k: merged)
     with pytest.raises(gemini_tts.GeminiError):
         gemini_tts.speak_script(lines, "Puck", "m", "Calm.", "k")
@@ -70,9 +76,10 @@ def test_key_comes_from_freellmapi_keys(monkeypatch):
 
 def test_config_uses_gemini_puck_first(cfg):
     from flatframe import config_check
+
     g = cfg["voice"]["gemini"]
     assert cfg["voice"]["engine"] == "gemini" and g["voice"] == "Puck" and g["model"] == "gemini-3.1-flash-tts-preview"
-    assert voice.available_engines(cfg)[0] == "edge"     # the old chain, unchanged, after Gemini
+    assert voice.available_engines(cfg)[0] == "edge"  # the old chain, unchanged, after Gemini
     config_check.validate(cfg)
     del cfg["voice"]["gemini"]["voice"]
     with pytest.raises(config_check.ConfigError):
@@ -82,11 +89,11 @@ def test_config_uses_gemini_puck_first(cfg):
 def test_test_mode_and_missing_key_never_call_gemini(cfg, tmp_path, monkeypatch):
     calls = []
     monkeypatch.setattr(gemini_tts, "_request", lambda *a, **k: calls.append(a))
-    assert not voice.gemini_allowed(cfg, tmp_path)                 # no key
+    assert not voice.gemini_allowed(cfg, tmp_path)  # no key
     monkeypatch.setenv("GEMINI_API_KEY", "k")
-    assert not voice.gemini_allowed(cfg, tmp_path, test=True)      # test mode
+    assert not voice.gemini_allowed(cfg, tmp_path, test=True)  # test mode
     assert voice.gemini_allowed(cfg, tmp_path)
-    (tmp_path / voice.GEMINI_MARK).write_text("{}")                 # this video already spent its request
+    (tmp_path / voice.GEMINI_MARK).write_text("{}")  # this video already spent its request
     assert not voice.gemini_allowed(cfg, tmp_path)
     assert calls == []
 
@@ -98,17 +105,19 @@ def test_gemini_failure_makes_the_whole_video_with_the_old_engine(cfg, tmp_path,
     def quota(*a, **k):
         calls.append(1)
         raise gemini_tts.GeminiError("HTTP 429")
+
     monkeypatch.setattr(gemini_tts, "_request", quota)
     seen = []
 
     def fake_render(cfg_, lines, test=False):
         seen.append(len(lines))
         return "edge", [(np.full(int(SR * 2.2), 0.1, dtype=np.float32), [(0.0, 0.1)] * len(l["text"].split())) for l in lines]
+
     monkeypatch.setattr(voice, "render_lines", fake_render)
     t = voice.synthesize(cfg, _script(), tmp_path)
     assert t["engine"] == "edge" and seen == [19] and calls == [1]
     assert json.loads((tmp_path / voice.GEMINI_MARK).read_text())["status"] == "failed"
-    voice.synthesize(cfg, _script(), tmp_path)                     # e.g. the duration rewrite: no second request
+    voice.synthesize(cfg, _script(), tmp_path)  # e.g. the duration rewrite: no second request
     assert calls == [1]
 
 
@@ -118,22 +127,23 @@ def test_gemini_one_request_builds_the_timeline_and_outro(cfg, tmp_path, monkeyp
 
     def fake_speak(lines, voice_, model, style, key):
         sent.append(lines)
-        return [_tone(2.2) for _ in lines[:-2]] + [_tone(3.0), _tone(2.0)]   # question + follow: too long together
+        return [_tone(2.2) for _ in lines[:-2]] + [_tone(3.0), _tone(2.0)]  # question + follow: too long together
+
     monkeypatch.setattr(gemini_tts, "speak_script", fake_speak)
     monkeypatch.setattr(voice, "render_lines", lambda *a, **k: pytest.fail("edge/Kokoro must not run"))
     script = dict(_script(), comment_hook="Would you have fired again?")
     t = voice.synthesize(cfg, script, tmp_path)
-    assert len(sent) == 1 and len(sent[0]) == 19                    # 17 narrator lines + question + follow line, ONE request
+    assert len(sent) == 1 and len(sent[0]) == 19  # 17 narrator lines + question + follow line, ONE request
     assert sent[0][0] == "In nineteen thirty-two the emus won round zero again."
-    assert not any("round 5 " in x for x in sent[0])                # the skit line (A) is not in it: its own edge voice
+    assert not any("round 5 " in x for x in sent[0])  # the skit line (A) is not in it: its own edge voice
     assert sent[0][-2:] == ["Would you have fired again?", cfg["brand"]["outro_spoken"]]
     assert t["engine"] == "gemini" and len(t["lines"]) == 18
     l0, l1 = t["lines"][0], t["lines"][1]
     assert [w["w"] for w in l0["words"]] == l0["text"].split() and l0["words"][0]["w"] == "In"
     assert l1["start"] > l0["end"] and abs(l0["words"][-1]["e"] - l0["end"]) < 0.01
-    assert "env" in t["lines"][5] and "env" not in l0                # skit line still drives a mouth
+    assert "env" in t["lines"][5] and "env" not in l0  # skit line still drives a mouth
     assert t["outro"]["question"] == "Would you have fired again?"
-    assert t["outro"]["speech_end"] - t["outro"]["start"] < 3.1      # only the question kept, no second request
+    assert t["outro"]["speech_end"] - t["outro"]["start"] < 3.1  # only the question kept, no second request
 
 
 def test_gemini_duration_miss_falls_back_without_a_rewrite(cfg, tmp_path, monkeypatch, no_ffmpeg):
@@ -143,8 +153,9 @@ def test_gemini_duration_miss_falls_back_without_a_rewrite(cfg, tmp_path, monkey
 
     def fake_render(cfg_, lines, test=False):
         return "edge", [(np.full(int(SR * 2.2), 0.1, dtype=np.float32), [(0.0, 0.1)] * len(l["text"].split())) for l in lines]
+
     monkeypatch.setattr(voice, "render_lines", fake_render)
-    t = voice.synthesize(cfg, _script(), tmp_path)                 # 18 x 4 s is far over 50 s; edge fits
+    t = voice.synthesize(cfg, _script(), tmp_path)  # 18 x 4 s is far over 50 s; edge fits
     assert t["engine"] == "edge" and len(sent) == 1 and 40 <= t["narration_end"] <= 51
 
 
@@ -152,16 +163,17 @@ def test_skit_lines_keep_their_edge_voices_matched_to_the_gemini_narrator(cfg, t
     """Gemini allows 2 voices per request, a video needs 3 (narrator, A, B): A / B stay on their edge voices."""
     monkeypatch.setenv("GEMINI_API_KEY", "k")
     voices = []
-    monkeypatch.setattr(voice, "edge_line", lambda text, spoken, vp, vcfg: voices.append(vp["edge_voice"]) or
-                        (0.5 * _tone(2.0), [(0.0, 0.1)] * len(text.split())))
+    monkeypatch.setattr(
+        voice, "edge_line", lambda text, spoken, vp, vcfg: voices.append(vp["edge_voice"]) or (0.5 * _tone(2.0), [(0.0, 0.1)] * len(text.split()))
+    )
     monkeypatch.setattr(gemini_tts, "speak_script", lambda lines, *a: [_tone(2.2) for _ in lines])
     script = _script()
     script["lines"][6]["speaker"] = "B"
     out = voice.gemini_render(cfg, script["lines"], tmp_path)
     sv = [v["edge_voice"] for v in cfg["voice"]["skit_voices"]]
-    assert voices == sv[:2]                                          # A and B: two different voices
+    assert voices == sv[:2]  # A and B: two different voices
     narr = voice._speech_rms(out[0][0])
-    assert abs(voice._speech_rms(out[5][0]) - narr) / narr < 0.05    # the quiet edge line is levelled to the narrator
+    assert abs(voice._speech_rms(out[5][0]) - narr) / narr < 0.05  # the quiet edge line is levelled to the narrator
 
 
 def test_edge_failure_on_a_skit_line_spends_no_gemini_request(cfg, tmp_path, monkeypatch, no_ffmpeg):
@@ -173,9 +185,13 @@ def test_edge_failure_on_a_skit_line_spends_no_gemini_request(cfg, tmp_path, mon
 
     def down(*a, **k):
         raise RuntimeError("edge-tts down")
+
     monkeypatch.setattr(voice, "edge_line", down)
-    monkeypatch.setattr(voice, "render_lines", lambda cfg_, lines, test=False: (
-        "kokoro", [(np.full(int(SR * 2.2), 0.1, dtype=np.float32), [(0.0, 0.1)] * len(l["text"].split())) for l in lines]))
+    monkeypatch.setattr(
+        voice,
+        "render_lines",
+        lambda cfg_, lines, test=False: ("kokoro", [(np.full(int(SR * 2.2), 0.1, dtype=np.float32), [(0.0, 0.1)] * len(l["text"].split())) for l in lines]),
+    )
     t = voice.synthesize(cfg, _script(), tmp_path)
     assert t["engine"] == "kokoro" and calls == [] and not (tmp_path / voice.GEMINI_MARK).exists()
 
@@ -185,6 +201,7 @@ def test_edge_down_moves_the_whole_skit_to_kokoro_and_keeps_the_gemini_narrator(
     narration still comes from the one Gemini request"""
     import sys
     import types
+
     monkeypatch.setenv("GEMINI_API_KEY", "k")
     models = tmp_path / "models"
     models.mkdir()
@@ -196,6 +213,7 @@ def test_edge_down_moves_the_whole_skit_to_kokoro_and_keeps_the_gemini_narrator(
     def edge_down(text, spoken, vp, vcfg):
         edge_calls.append(vcfg["edge_retries"])
         raise RuntimeError("No audio was received")
+
     monkeypatch.setattr(voice, "edge_line", edge_down)
     kv = []
     monkeypatch.setattr(voice, "kokoro_line", lambda k, text, spoken, vp: kv.append(vp["kokoro_voice"]) or (_tone(2.0), [(0.0, 0.1)] * len(text.split())))
@@ -204,6 +222,6 @@ def test_edge_down_moves_the_whole_skit_to_kokoro_and_keeps_the_gemini_narrator(
     script = _script()
     script["lines"][6]["speaker"] = "B"
     t = voice.synthesize(cfg, script, tmp_path)
-    assert t["engine"] == "gemini" and len(sent) == 1 and len(sent[0]) == 17   # 16 narrator lines + the follow line
-    assert edge_calls == [2]                                                   # a short try, then the whole skit moves
+    assert t["engine"] == "gemini" and len(sent) == 1 and len(sent[0]) == 17  # 16 narrator lines + the follow line
+    assert edge_calls == [2]  # a short try, then the whole skit moves
     assert kv == [v["kokoro_voice"] for v in cfg["voice"]["skit_voices"][:2]]

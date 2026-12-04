@@ -17,6 +17,7 @@ Gemini gives no word timestamps, so (like Kokoro) word times are spread over eac
 a missing key, or a project that already spent its one Gemini request (duration rewrite, --resume) skip Gemini.
 Output: voice.wav (48 kHz mono) + timing.json.
 """
+
 import asyncio
 import difflib
 import re
@@ -51,7 +52,7 @@ def int_words(n):
         return TENS_W[n // 10] + ("" if n % 10 == 0 else "-" + ONES[n % 10])
     if n < 1000:
         return ONES[n // 100] + " hundred" + ("" if n % 100 == 0 else " " + int_words(n % 100))
-    for div, name in ((10 ** 12, "trillion"), (10 ** 9, "billion"), (10 ** 6, "million"), (1000, "thousand")):
+    for div, name in ((10**12, "trillion"), (10**9, "billion"), (10**6, "million"), (1000, "thousand")):
         if n >= div:
             return int_words(n // div) + " " + name + ("" if n % div == 0 else " " + int_words(n % div))
     return str(n)
@@ -84,6 +85,7 @@ def speak_numbers(text):
         if cur:
             words += " dollars"
         return words
+
     return re.sub(r"(\$)?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?:\s*(thousand|million|billion|trillion))?(%)?", repl, text)
 
 
@@ -133,8 +135,7 @@ def align_words(words, marks, dur):
 
 def spread_words(words, dur):
     """No timestamps (Kokoro): spread by length with extra weight at punctuation."""
-    weights = np.array([1.2 + 0.55 * len(re.sub(r"\W", "", w)) + (2.0 if re.search(r"[,;:]$", w) else 2.6 if re.search(r"[.!?]$", w) else 0)
-                        for w in words])
+    weights = np.array([1.2 + 0.55 * len(re.sub(r"\W", "", w)) + (2.0 if re.search(r"[,;:]$", w) else 2.6 if re.search(r"[.!?]$", w) else 0) for w in words])
     bounds = np.concatenate([[0], np.cumsum(weights)]) / weights.sum() * dur
     return [(float(bounds[j]), float(bounds[j + 1])) for j in range(len(words))]
 
@@ -143,7 +144,7 @@ def _trim(x, thresh=0.01, pad=0.03):
     idx = np.where(np.abs(x) > thresh)[0]
     if len(idx) == 0:
         return x
-    return x[max(0, idx[0] - int(pad * SR)): min(len(x), idx[-1] + int(pad * SR))]
+    return x[max(0, idx[0] - int(pad * SR)) : min(len(x), idx[-1] + int(pad * SR))]
 
 
 def _decode(data, fmt=None):
@@ -155,12 +156,13 @@ def _decode(data, fmt=None):
 # ---------------------------------------------------------------- engines
 async def _edge_stream(text, voice, rate):
     import edge_tts
+
     com = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
     audio, marks = bytearray(), []
     async for ch in com.stream():
         if ch["type"] == "audio":
             audio += ch["data"]
-        elif ch["type"] == "WordBoundary":   # 100-nanosecond ticks
+        elif ch["type"] == "WordBoundary":  # 100-nanosecond ticks
             marks.append((ch["offset"] / 1e7, (ch["offset"] + ch["duration"]) / 1e7, ch["text"]))
     if not audio:
         raise RuntimeError("edge-tts returned no audio")
@@ -203,7 +205,7 @@ def kokoro_line(k, text, spoken, vp):
 
 def available_engines(cfg, test=False):
     order = []
-    if cfg["voice"]["engine"] in ("gemini", "edge"):    # Gemini itself is tried before this chain (synthesize)
+    if cfg["voice"]["engine"] in ("gemini", "edge"):  # Gemini itself is tried before this chain (synthesize)
         order.append("edge")
     if (MODELS / "kokoro.onnx").exists():
         order.append("kokoro")
@@ -227,6 +229,7 @@ def render_lines(cfg, lines, test=False):
             out, k = [], None
             if engine == "kokoro":
                 from kokoro_onnx import Kokoro
+
                 k = Kokoro(str(MODELS / "kokoro.onnx"), str(MODELS / "voices.bin"))
             for i, l in enumerate(lines):
                 vp = _voice_for(cfg, l.get("speaker", "narrator"), cast_order)
@@ -245,12 +248,13 @@ def render_lines(cfg, lines, test=False):
     raise RuntimeError("no voice engine worked: " + " | ".join(errors) + " (run python -m flatframe.fetch_models for Kokoro)")
 
 
-GEMINI_MARK = "gemini_tts.json"   # in the project folder: this video's one Gemini request is spent
+GEMINI_MARK = "gemini_tts.json"  # in the project folder: this video's one Gemini request is spent
 
 
 def gemini_allowed(cfg, project_dir, test=False):
     """Gemini is used only for real runs, with a key, and at most once per video (no request otherwise)"""
     from . import gemini_tts
+
     if cfg["voice"]["engine"] != "gemini" or test:
         return False
     if (project_dir / GEMINI_MARK).exists():
@@ -265,7 +269,7 @@ def gemini_allowed(cfg, project_dir, test=False):
 def _speech_rms(x):
     v = np.asarray(x, dtype=np.float32)
     v = v[np.abs(v) > 0.01]
-    return float(np.sqrt(np.mean(v ** 2))) if len(v) else 0.0
+    return float(np.sqrt(np.mean(v**2))) if len(v) else 0.0
 
 
 def _skit_lines(cfg, lines):
@@ -288,6 +292,7 @@ def _skit_lines(cfg, lines):
             raise
         log(f"skit voices: edge-tts failed ({str(e)[:120]}); the skit uses Kokoro's skit voices", "WARN")
     from kokoro_onnx import Kokoro
+
     k = Kokoro(str(MODELS / "kokoro.onnx"), str(MODELS / "voices.bin"))
     return {i: kokoro_line(k, lines[i]["text"], spoken[i], vps[i]) for i in idx}
 
@@ -300,6 +305,7 @@ def gemini_render(cfg, lines, project_dir):
     per request and a video needs 3 (narrator, A, B). They are made FIRST, so an edge failure costs no Gemini request,
     and their loudness is matched to the Gemini narrator."""
     from . import gemini_tts
+
     g = cfg["voice"].get("gemini") or {}
     model, gvoice = g.get("model", "gemini-3.1-flash-tts-preview"), g.get("voice", "Puck")
     style = g.get("style") or "Narrate like a calm, thoughtful documentary narrator."
@@ -312,9 +318,8 @@ def gemini_render(cfg, lines, project_dir):
             req.append(" ".join(speak_numbers(part).split()))
             owner.append(i)
     mark = project_dir / GEMINI_MARK
-    record = {"model": model, "voice": gvoice, "lines": len(req), "status": "requested",
-              "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
-    write_json(mark, record)              # written BEFORE the request: a crash still counts as the one request
+    record = {"model": model, "voice": gvoice, "lines": len(req), "status": "requested", "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    write_json(mark, record)  # written BEFORE the request: a crash still counts as the one request
     log(f"voice: Gemini {model} {gvoice}, {len(req)} lines in one request" + (f" (+{len(skit)} skit lines on edge-tts)" if skit else ""))
     try:
         segs = gemini_tts.speak_script(req, gvoice, model, style, gemini_tts.api_key())
@@ -372,6 +377,7 @@ def fit_gap(cfg, lines, durations):
 
     def total(g):
         return lead + speech + sum(plan_gaps(cfg, lines, durations, g)) + tail
+
     lo_g, hi_g = float(vc["min_gap"]), float(vc["max_gap"])
     best = min(np.linspace(lo_g, hi_g, 34), key=lambda g: abs(total(g) - float(v["target_seconds"])))
     return float(best), total(best)
@@ -380,7 +386,7 @@ def fit_gap(cfg, lines, durations):
 def envelope(samples, fps=FPS):
     hop = SR // fps
     n = int(np.ceil(len(samples) / hop))
-    rms = np.array([np.sqrt(np.mean(samples[i * hop:(i + 1) * hop] ** 2) + 1e-12) for i in range(n)])
+    rms = np.array([np.sqrt(np.mean(samples[i * hop : (i + 1) * hop] ** 2) + 1e-12) for i in range(n)])
     peak = float(np.percentile(rms, 95)) or 1.0
     return [round(float(min(1.0, x / peak)), 2) for x in rms]
 
@@ -391,12 +397,13 @@ def synthesize(cfg, script, project_dir, test=False):
     lines = [l for l in script["lines"] if l["text"].strip()]
     brand = cfg["brand"]
     hook = script.get("comment_hook", "")
+
     def new_outro():
-        o = {"speaker": "outro", "section": "outro", "card": False, "text": brand["outro_text"],
-             "spoken": (hook + " " if hook else "") + brand["outro_spoken"]}
+        o = {"speaker": "outro", "section": "outro", "card": False, "text": brand["outro_text"], "spoken": (hook + " " if hook else "") + brand["outro_spoken"]}
         if hook:
-            o["parts"] = [hook, brand["outro_spoken"]]   # Gemini: two lines of the same request
+            o["parts"] = [hook, brand["outro_spoken"]]  # Gemini: two lines of the same request
         return o
+
     outro_line, rendered = new_outro(), None
     if gemini_allowed(cfg, project_dir, test):
         try:
@@ -412,7 +419,7 @@ def synthesize(cfg, script, project_dir, test=False):
         if hook and len(outro_samples) / SR > float(brand["outro_seconds"]) + 0.8:
             log(f"outro question + follow line is {len(outro_samples) / SR:.1f} s: only the question is spoken (the sign shows the follow)")
             outro_line["spoken"] = hook
-            if engine == "gemini":        # the question was its own line in the one request: no second request
+            if engine == "gemini":  # the question was its own line in the one request: no second request
                 outro_samples = outro_line["hook_samples"]
             else:
                 _, (outro_render,) = render_lines(cfg, [outro_line], test)
@@ -433,8 +440,16 @@ def synthesize(cfg, script, project_dir, test=False):
     for i, ((samples, spans), l) in enumerate(zip(rendered, lines)):
         words = l["text"].split()
         ws = [{"w": w, "s": round(t + a, 3), "e": round(t + b, 3)} for w, (a, b) in zip(words, spans)]
-        entry = {"i": i, "speaker": l.get("speaker", "narrator"), "section": l.get("section"), "text": l["text"],
-                 "card": bool(l.get("card")), "start": round(t, 3), "end": round(t + len(samples) / SR, 3), "words": ws}
+        entry = {
+            "i": i,
+            "speaker": l.get("speaker", "narrator"),
+            "section": l.get("section"),
+            "text": l["text"],
+            "card": bool(l.get("card")),
+            "start": round(t, 3),
+            "end": round(t + len(samples) / SR, 3),
+            "words": ws,
+        }
         if entry["speaker"] != "narrator":
             entry["env"] = envelope(samples)
         out_lines.append(entry)
@@ -446,8 +461,14 @@ def synthesize(cfg, script, project_dir, test=False):
     narration_end = round(t, 3)
     outro_len = max(float(brand["outro_seconds"]), len(outro_samples) / SR + 0.6)
     pieces += [outro_samples.astype(np.float32), np.zeros(int((outro_len - len(outro_samples) / SR) * SR), dtype=np.float32)]
-    outro = {"start": narration_end, "speech_end": round(narration_end + len(outro_samples) / SR, 3),
-             "end": round(narration_end + outro_len, 3), "text": brand["outro_text"], "question": hook, "env": envelope(outro_samples)}
+    outro = {
+        "start": narration_end,
+        "speech_end": round(narration_end + len(outro_samples) / SR, 3),
+        "end": round(narration_end + outro_len, 3),
+        "text": brand["outro_text"],
+        "question": hook,
+        "env": envelope(outro_samples),
+    }
     audio = np.concatenate(pieces)
     audio = audio / (float(np.max(np.abs(audio))) or 1.0) * 0.89
     tmp = project_dir / "voice24k.wav"
@@ -457,9 +478,15 @@ def synthesize(cfg, script, project_dir, test=False):
     seconds = len(audio) / SR
     nwords = sum(len(l["words"]) for l in out_lines)
     speech_time = sum(l["end"] - l["start"] for l in out_lines)
-    timing = {"duration": round(seconds, 3), "engine": engine, "gap": round(gap, 3), "lines": out_lines,
-              "narration_end": narration_end, "outro": outro,
-              "wpm": round(nwords / max(1e-6, speech_time) * 60)}
+    timing = {
+        "duration": round(seconds, 3),
+        "engine": engine,
+        "gap": round(gap, 3),
+        "lines": out_lines,
+        "narration_end": narration_end,
+        "outro": outro,
+        "wpm": round(nwords / max(1e-6, speech_time) * 60),
+    }
     write_json(project_dir / "timing.json", timing)
     log(f"voice: {seconds:.1f}s, {nwords} words, {timing['wpm']} wpm while speaking, base gap {gap:.2f}s ({engine})")
     return timing

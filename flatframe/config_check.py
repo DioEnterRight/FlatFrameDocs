@@ -1,4 +1,5 @@
 """Validate config.yaml before anything runs. Errors name the exact key and what is allowed."""
+
 import pathlib
 import re
 
@@ -29,8 +30,22 @@ def _num(d, key, lo, hi, where):
 
 def validate(cfg):
     _need(isinstance(cfg, dict), "file is empty or not a mapping")
-    for block in ("brand", "channel", "video", "schedule", "voice", "ideas", "research", "writing", "quality", "render",
-                  "freellm", "publish", "disclosure", "retention"):
+    for block in (
+        "brand",
+        "channel",
+        "video",
+        "schedule",
+        "voice",
+        "ideas",
+        "research",
+        "writing",
+        "quality",
+        "render",
+        "freellm",
+        "publish",
+        "disclosure",
+        "retention",
+    ):
         _need(isinstance(cfg.get(block), dict), f"missing block `{block}:`")
     _need(isinstance(cfg.get("paused", False), bool), "paused must be true or false")
     _need(cfg["channel"].get("language") == "en", "channel.language: only 'en' has prompts today")
@@ -58,8 +73,10 @@ def validate(cfg):
     for k in ("edge_voice", "kokoro_voice"):
         _need(vo.get("narrator", {}).get(k), f"voice.narrator.{k} is required")
     _need(isinstance(vo.get("skit_voices"), list) and len(vo["skit_voices"]) >= 2, "voice.skit_voices needs 2 voices")
-    _need(_num(vo, "min_gap", 0.05, 1, "voice") <= _num(vo, "gap_seconds", 0.05, 1, "voice") <= _num(vo, "max_gap", 0.05, 1, "voice"),
-          "voice: min_gap <= gap_seconds <= max_gap")
+    _need(
+        _num(vo, "min_gap", 0.05, 1, "voice") <= _num(vo, "gap_seconds", 0.05, 1, "voice") <= _num(vo, "max_gap", 0.05, 1, "voice"),
+        "voice: min_gap <= gap_seconds <= max_gap",
+    )
 
     b = cfg["brand"]
     _need(str(b.get("corner_handle", "")).startswith("@"), "brand.corner_handle must look like @name")
@@ -80,10 +97,14 @@ def validate(cfg):
     f = ROOT / str(rel or "")
     _need(isinstance(rel, str) and rel and f.is_file(), f"languages.{lang}.niche must point at the channel skill's NICHE.md (got {rel!r})")
     block = re.search(r"<!-- packet:niche -->\n(.*?)<!-- /packet -->", f.read_text(encoding="utf-8"), re.S)
-    _need(block and sum(x.startswith("- ") for x in block.group(1).splitlines()) >= 3,
-          f"{rel}: needs a <!-- packet:niche --> block with 3 or more '- category' lines")
-    _need(set(i.get("weights", {})) == {"curiosity", "uniqueness", "hook", "suspense", "visual", "payoff", "reliability", "variety"},
-          "ideas.weights needs exactly the 8 criteria")
+    _need(
+        block and sum(x.startswith("- ") for x in block.group(1).splitlines()) >= 3,
+        f"{rel}: needs a <!-- packet:niche --> block with 3 or more '- category' lines",
+    )
+    _need(
+        set(i.get("weights", {})) == {"curiosity", "uniqueness", "hook", "suspense", "visual", "payoff", "reliability", "variety"},
+        "ideas.weights needs exactly the 8 criteria",
+    )
 
     r = cfg["research"]
     _num(r, "min_verified_claims", 3, 30, "research")
@@ -101,8 +122,14 @@ def validate(cfg):
         _need(isinstance(rc, dict) and isinstance(rc.get(key), list) and rc[key], f"freellm.roles.{role}.{key} must be a non-empty list")
         _need(not any(denied(m, f.get("deny") or []) for m in rc.get(key) or []), f"freellm.roles.{role} names a denied model")
     _need(isinstance(f.get("deny"), list) and any("claude" in d for d in f["deny"]), "freellm.deny must keep 'claude'")
-    for k, hi in (("max_calls_per_video", 80), ("max_tokens_per_video", 2_000_000), ("monthly_token_cap", 2_000_000_000),
-                  ("monthly_request_cap", 100_000), ("timeout_seconds", 600), ("fusion_timeout_seconds", 900)):
+    for k, hi in (
+        ("max_calls_per_video", 80),
+        ("max_tokens_per_video", 2_000_000),
+        ("monthly_token_cap", 2_000_000_000),
+        ("monthly_request_cap", 100_000),
+        ("timeout_seconds", 600),
+        ("fusion_timeout_seconds", 900),
+    ):
         _num(f, k, 1, hi, "freellm")
 
     p = cfg["publish"]

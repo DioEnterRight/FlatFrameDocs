@@ -10,6 +10,7 @@ YouTube    every run asks the safety controller (yt_guard.py). With the default 
                                        YouTube is NOT forced: the same guard checks run as always.
 State is saved after every step (data/history.json + data/youtube_ledger.json), so a crash never double-posts.
 """
+
 import datetime as dt
 import json
 import os
@@ -66,8 +67,10 @@ def instagram_step(cfg, history, now, force):
         if not ready:
             history.setdefault("missed_slots", []).append(slot)
             save_history(history)
-            open_issue_once(f"⚠️ No video ready for {slot[:10]}", f"Nothing was ready for the {slot} slot. "
-                            "Check the latest 'Make video' run (a topic may have failed research or QA, which is by design).")
+            open_issue_once(
+                f"⚠️ No video ready for {slot[:10]}",
+                f"Nothing was ready for the {slot} slot. Check the latest 'Make video' run (a topic may have failed research or QA, which is by design).",
+            )
             return None
         v = ready[0]
         v["slot"] = slot
@@ -91,16 +94,20 @@ def instagram_step(cfg, history, now, force):
         if existing:
             v["ig_media_id"], v["ig_state"] = existing, "posted"
         else:
-            url = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/{v['tag']}/final.mp4" if os.environ.get("GITHUB_REPOSITORY") else None
+            url = (
+                f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/{v['tag']}/final.mp4" if os.environ.get("GITHUB_REPOSITORY") else None
+            )
             v["ig_media_id"], v["ig_link"] = instagram.publish(video, meta["caption"], video_url=url, ai_label=meta.get("ai_label_instagram", True))
             v["ig_state"] = "posted"
         v["ig_posted_at"] = now.isoformat(timespec="minutes")
         return None
     except Exception as e:  # noqa: BLE001
         if isinstance(e, instagram.TokenError):
-            open_issue_once("⛔ Instagram token expired: replace IG_PAGE_TOKEN",
-                            "Instagram rejects the `IG_PAGE_TOKEN` secret, so no Reel can be posted until it is "
-                            f"replaced.\n\n```\n{instagram.TOKEN_FIX}\n```\n\nMeta's answer:\n```\n{str(e)[:600]}\n```")
+            open_issue_once(
+                "⛔ Instagram token expired: replace IG_PAGE_TOKEN",
+                "Instagram rejects the `IG_PAGE_TOKEN` secret, so no Reel can be posted until it is "
+                f"replaced.\n\n```\n{instagram.TOKEN_FIX}\n```\n\nMeta's answer:\n```\n{str(e)[:600]}\n```",
+            )
         v["ig_attempts"] = v.get("ig_attempts", 0) + 1
         if v["ig_attempts"] >= int(p["instagram_max_attempts"]):
             instagram.notify_manual(meta, v["tag"])
@@ -160,26 +167,30 @@ def youtube_step(cfg, history, now):
         return None
     video, meta = fetch(cand)
     guard.begin(cand)
-    yt_guard.save(guard.led)          # the pending marker is on disk before the insert call
+    yt_guard.save(guard.led)  # the pending marker is on disk before the insert call
     try:
         vid, privacy = youtube.upload(yt, video, meta)
         guard.success(cand, vid)
         cand["yt_video_id"], cand["yt_state"] = vid, ("posted" if privacy == "public" else "private")
         cand["yt_posted_at"] = utc_now.isoformat(timespec="minutes")
         if privacy != "public":
-            open_issue_once("⚠️ YouTube API uploads are staying private",
-                            f"Video `{vid}` was uploaded but YouTube kept it **{privacy}** (usually: the Google API audit is not approved yet). "
-                            "Make it public in YouTube Studio, or set `publish.youtube_mode: manual` until the audit passes.")
+            open_issue_once(
+                "⚠️ YouTube API uploads are staying private",
+                f"Video `{vid}` was uploaded but YouTube kept it **{privacy}** (usually: the Google API audit is not approved yet). "
+                "Make it public in YouTube Studio, or set `publish.youtube_mode: manual` until the audit passes.",
+            )
         log(f"YouTube uploaded {vid} ({privacy})")
         return None
     except Exception as e:  # noqa: BLE001
         kind = yt_guard.classify(e)
         pause = guard.failure(cand, kind, e)
         if kind == "upload_limit":
-            open_issue_once("⛔ YouTube daily upload limit reached: publishing paused",
-                            f"YouTube answered `uploadLimitExceeded` at {utc_now:%Y-%m-%d %H:%M} UTC. Uploads are paused until "
-                            f"**{pause['until']}** (at least 24 h). The video `{cand['id']}` stays queued. Nothing will be retried "
-                            "or uploaded another way. If this keeps happening, lower `publish.youtube_channel_daily_cap`.")
+            open_issue_once(
+                "⛔ YouTube daily upload limit reached: publishing paused",
+                f"YouTube answered `uploadLimitExceeded` at {utc_now:%Y-%m-%d %H:%M} UTC. Uploads are paused until "
+                f"**{pause['until']}** (at least 24 h). The video `{cand['id']}` stays queued. Nothing will be retried "
+                "or uploaded another way. If this keeps happening, lower `publish.youtube_channel_daily_cap`.",
+            )
             return "YouTube: uploadLimitExceeded, paused"
         if kind == "quota":
             log(f"YouTube API quota exhausted; paused until {pause['until']} (next Pacific quota day)", "WARN")
@@ -205,7 +216,7 @@ def finalize(cfg, history, now):
         if v.get("status") == "published" and not v.get("release_deleted") and parse_time(v.get("published_at", v["created"])) < cutoff:
             if run(["gh", "release", "delete", v["tag"], "--yes", "--cleanup-tag"], check=False).returncode == 0:
                 v["release_deleted"] = True
-    history["videos"] = history["videos"][-int(cfg["retention"]["history_max_videos"]):]
+    history["videos"] = history["videos"][-int(cfg["retention"]["history_max_videos"]) :]
     save_history(history)
 
 

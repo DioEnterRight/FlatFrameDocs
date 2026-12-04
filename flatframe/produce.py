@@ -11,14 +11,14 @@ mix.wav -> final.mp4 -> qa.json + sheet.jpg -> meta.json. Delete a stage file to
 Anything that fails a gate (research, script, duration, storyboard, QA) rejects the topic; the next shortlisted idea
 is tried, and if none survives the slot is simply skipped. Quality over schedule.
 """
+
 import argparse
 import shutil
 import sys
 import time
 
 from . import director, ideas, llm, metadata, qa, render, research, schedule, script_check, sound, voice, writer
-from .common import (OUT, SAMPLES, StageError, load_config, load_history, log, now_ist, read_json, save_history,
-                     slugify, stable_seed, write_json)
+from .common import OUT, SAMPLES, StageError, load_config, load_history, log, now_ist, read_json, save_history, slugify, stable_seed, write_json
 
 
 def _cached(P, name, fn):
@@ -40,8 +40,10 @@ def voice_stage(cfg, session, idea, claims, script, P, test, topic=""):
         target = cfg["video"]["target_seconds"]
         log(f"{e}; asking the writer for a {'shorter' if e.seconds > target else 'longer'} version", "WARN")
         delta = round((e.seconds - target) * 2.6)
-        fix = [f"The narration runs {e.seconds:.1f} s; it must be about {target} s. "
-               f"{'Cut' if delta > 0 else 'Add'} about {abs(delta)} words without losing the hook, the skit or the reveal."]
+        fix = [
+            f"The narration runs {e.seconds:.1f} s; it must be about {target} s. "
+            f"{'Cut' if delta > 0 else 'Add'} about {abs(delta)} words without losing the hook, the skit or the reveal."
+        ]
         draft = writer.tidy(writer._draft(cfg, session, idea, claims, fix, script), claims)
         probs = script_check.check(cfg, draft, claims, topic)
         if probs:
@@ -62,6 +64,7 @@ def build_video(cfg, session, idea, rec, script, P, history, seed, test=False, b
         script = read_json(P / "script.json", {}).get("script", script)
     if board_override is not None:
         from . import beats
+
         plan, report = beats.compile_plan(cfg, script, timing, board_override, claims, seed, P.name)
         board = board_override
     else:
@@ -103,14 +106,26 @@ def mark_ready(P, idea, meta, rec, result, session, script, plan):
     """Write ready.json: the queue step (flatframe.queue, the only step holding a write token) turns it into a
     GitHub Release + a history entry. Keeping the token out of this step means no model/TTS/render dependency
     ever runs next to a write-capable credential."""
-    write_json(P / "ready.json", {
-        "id": P.name, "tag": "doc-" + P.name, "created": now_ist().isoformat(timespec="minutes"), "status": "queued",
-        "title": meta["title"], "question": idea["question"], "category": idea["category"],
-        "hook_pattern": idea.get("hook_pattern"), "article": rec["article"]["title"], "hero": plan["hero"]["kind"],
-        "locations": sorted({s["set"]["kind"] for s in plan["shots"] if s.get("set")}),
-        "qa": {"passed": result["passed"], "score": result["score"]}, "verified_claims": rec["verified_count"],
-        "models": session.report() if session else {}, "words": sum(len(l["text"].split()) for l in script["lines"]),
-    })
+    write_json(
+        P / "ready.json",
+        {
+            "id": P.name,
+            "tag": "doc-" + P.name,
+            "created": now_ist().isoformat(timespec="minutes"),
+            "status": "queued",
+            "title": meta["title"],
+            "question": idea["question"],
+            "category": idea["category"],
+            "hook_pattern": idea.get("hook_pattern"),
+            "article": rec["article"]["title"],
+            "hero": plan["hero"]["kind"],
+            "locations": sorted({s["set"]["kind"] for s in plan["shots"] if s.get("set")}),
+            "qa": {"passed": result["passed"], "score": result["score"]},
+            "verified_claims": rec["verified_count"],
+            "models": session.report() if session else {},
+            "words": sum(len(l["text"].split()) for l in script["lines"]),
+        },
+    )
 
 
 def produce_real(cfg, args):
@@ -164,7 +179,7 @@ def produce_real(cfg, args):
             log(f"DONE: {meta['title']} ({P.name})")
             return 0
         except StageError as e:
-            full_attempts += 0 if isinstance(e, research.Unreadable) else 1   # an unreadable topic cost no model call
+            full_attempts += 0 if isinstance(e, research.Unreadable) else 1  # an unreadable topic cost no model call
             log(f"topic rejected: {idea['title']}: {e}", "WARN")
             ideas.reject_banked(idea["title"], str(e))
             history.setdefault("rejected", []).append({"title": idea["title"], "why": str(e)[:300], "at": now.isoformat(timespec="minutes")})
@@ -181,6 +196,7 @@ def produce_real(cfg, args):
         except Exception as e:  # noqa: BLE001  (a bug or bad model output on one topic: log it, try the next topic)
             full_attempts += 1
             import traceback
+
             log(f"topic failed with an error: {idea['title']}: {e!r}\n{traceback.format_exc()[-1500:]}", "ERROR")
             history.setdefault("rejected", []).append({"title": idea["title"], "why": f"error: {e!r}"[:300], "at": now.isoformat(timespec="minutes")})
             history["rejected"] = history["rejected"][-100:]
@@ -208,4 +224,3 @@ def main(argv=None):
 
 if __name__ == "__main__":
     sys.exit(main())
-

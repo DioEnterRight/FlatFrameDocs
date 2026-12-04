@@ -7,6 +7,7 @@ Rules come from two places:
     and shortest, [CARD] lines, the close returning to the opening image, no summary / moral / "subscribe",
     and facts only from sources.
 """
+
 import re
 import statistics
 
@@ -15,8 +16,11 @@ from .common import content_words, words_of
 
 SECTIONS = ("hook", "suspense", "build", "escalation", "reveal", "ending")
 MIN_LINES = {"hook": 1, "suspense": 2, "build": 2, "escalation": 2, "reveal": 1, "ending": 1}
-BANNED = re.compile(r"\b(subscribe|like and share|smash that|in this video|welcome back|hey guys|hi everyone|"
-                    r"comment below|follow for more|link in bio)\b", re.I)
+BANNED = re.compile(
+    r"\b(subscribe|like and share|smash that|in this video|welcome back|hey guys|hi everyone|"
+    r"comment below|follow for more|link in bio)\b",
+    re.I,
+)
 OPENERS = re.compile(r"^(hi|hey|hello|welcome|today|so,|did you know|let's|have you ever)\b", re.I)
 MORAL = re.compile(r"\b(the lesson|the moral|in conclusion|to sum up|in summary)\b", re.I)
 
@@ -82,7 +86,7 @@ def check(cfg, script, claims, topic=""):
 
     # ---- length
     n = word_count(script)
-    slack = int(w["words_slack"])   # the voice stage measures the real 40-50 s; a word or two either way is fine
+    slack = int(w["words_slack"])  # the voice stage measures the real 40-50 s; a word or two either way is fine
     if not int(w["words_min"]) - slack <= n <= int(w["words_max"]) + slack:
         probs.append(f"{n} words; needs {w['words_min']}-{w['words_max']} for 40-50 seconds")
 
@@ -172,7 +176,7 @@ def check(cfg, script, claims, topic=""):
     tw = len(words_of(t))
     if not 4 <= tw <= 10 or ":" in t or "?" in t or len(t) > 70:
         probs.append("title: 4-10 words, max 70 characters, no colon, no question mark")
-    stem = lambda ws: {x[:6] for x in ws}   # "Olympic" ~ "Olympics", "Inventor" ~ "invented"
+    stem = lambda ws: {x[:6] for x in ws}  # "Olympic" ~ "Olympics", "Inventor" ~ "invented"
     story_words = set().union(content_words(topic), *(content_words(c["text"]) for c in claims))
     if not stem(content_words(t)) & stem(story_words):
         probs.append("title must be about the verified story (it shares no word with the topic or the claims)")

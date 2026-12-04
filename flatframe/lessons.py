@@ -12,6 +12,7 @@ The sections are cut out of SKILL.md by heading at run time, so editing the skil
 Code gates (script_check.py, beats.py, qa.py) still enforce the hard rules; the lessons raise the level of what the
 models propose in the first place.
 """
+
 import json
 import random
 import re
@@ -27,7 +28,7 @@ ROLE_SECTIONS = {
     "idea_critic": ["## Step 1 - Title ideas"],
     "writer": ["### Script DNA"],
     "script_critic": ["### Script DNA"],
-    "director": ["### 5.3 Visual beats", "### 5.4a Environmental effects system"],   # camera (5.5) is enforced by beats.py
+    "director": ["### 5.3 Visual beats", "### 5.4a Environmental effects system"],  # camera (5.5) is enforced by beats.py
     "judge": ["### 5.6 Render", "## Rules that always hold"],
 }
 # the parts of Step 1 that are about a chat with a person (web search, numbered sections, asking the user) are not tasks
@@ -51,7 +52,7 @@ def section(heading):
     if i < 0:
         raise ValueError(f"skill heading not found: {heading!r}")
     level = len(heading) - len(heading.lstrip("#"))
-    rest = text[i + len(heading) + 1:]
+    rest = text[i + len(heading) + 1 :]
     m = re.search(r"(?m)^#{1,%d} " % level, rest)
     return heading + "\n" + (rest[: m.start()] if m else rest).strip()
 
@@ -65,29 +66,37 @@ def _examples_topics(seed, n=4):
 
 def _example_script():
     sc = read_json(SAMPLE / "script.json", {}).get("script", {})
-    return json.dumps({"title": sc.get("title"), "lines": [{k: l.get(k) for k in ("section", "speaker", "text", "card") if k in l}
-                                                          for l in sc.get("lines", [])]}, ensure_ascii=False, indent=1)
+    return json.dumps(
+        {"title": sc.get("title"), "lines": [{k: l.get(k) for k in ("section", "speaker", "text", "card") if k in l} for l in sc.get("lines", [])]},
+        ensure_ascii=False,
+        indent=1,
+    )
 
 
 def _example_board(n=6):
     board = read_json(SAMPLE / "board.json", {})
     shots = board.get("shots") or board.get("beats") or []
-    return json.dumps({**{k: v for k, v in board.items() if k not in ("shots", "beats")}, "shots": shots[:n]},
-                      ensure_ascii=False, indent=1)[:6000]
+    return json.dumps({**{k: v for k, v in board.items() if k not in ("shots", "beats")}, "shots": shots[:n]}, ensure_ascii=False, indent=1)[:6000]
 
 
 def for_role(role, seed=0):
     """Text appended to a role's system prompt."""
     parts = [_bot_only(section(h)) for h in ROLE_SECTIONS.get(role, [])]
     if role in ("ideator", "idea_critic"):
-        parts.append("EXAMPLES OF THE LEVEL WE WANT (true, well documented, concrete, visual; a paradox stated as fact "
-                     "in the hook; a real answer in the payoff). Never pitch these exact stories:\n" + _examples_topics(seed))
+        parts.append(
+            "EXAMPLES OF THE LEVEL WE WANT (true, well documented, concrete, visual; a paradox stated as fact "
+            "in the hook; a real answer in the payoff). Never pitch these exact stories:\n" + _examples_topics(seed)
+        )
     if role in ("writer", "script_critic"):
-        parts.append("A FINISHED SCRIPT AT THE LEVEL WE WANT (rhythm, line length, hook, skit, reveal, ending). Learn the "
-                     "craft, never reuse its words or facts:\n" + _example_script())
+        parts.append(
+            "A FINISHED SCRIPT AT THE LEVEL WE WANT (rhythm, line length, hook, skit, reveal, ending). Learn the "
+            "craft, never reuse its words or facts:\n" + _example_script()
+        )
     if role == "director":
-        parts.append("THE FIRST SHOTS OF A FINISHED STORYBOARD (structure and variety to learn from; your story needs its "
-                     "own sets, props and moves):\n" + _example_board())
+        parts.append(
+            "THE FIRST SHOTS OF A FINISHED STORYBOARD (structure and variety to learn from; your story needs its "
+            "own sets, props and moves):\n" + _example_board()
+        )
     if not parts:
         return ""
     return "\n\n=== HOUSE STYLE: from the 2D Documentary Skill. Follow it. ===\n\n" + "\n\n".join(parts)
@@ -96,4 +105,5 @@ def for_role(role, seed=0):
 def system(name, role, seed=0):
     """A prompts/<name> system prompt with the role's lessons appended."""
     from .common import prompt
+
     return prompt(name) + for_role(role, seed)

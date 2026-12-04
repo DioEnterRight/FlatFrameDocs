@@ -9,6 +9,7 @@
 Values are typed hidden and handed to `gh secret set` on stdin, so they never land in your shell history,
 the command line or a file. Use the FlatFrameDocs channel and its own Google Cloud OAuth client for YouTube.
 """
+
 import argparse
 import getpass
 import json
@@ -62,10 +63,11 @@ def ask_freellm_keys():
 def _graph_get(url):
     import urllib.error
     import urllib.request
+
     try:
         with urllib.request.urlopen(url, timeout=30) as r:
             return json.load(r)
-    except urllib.error.HTTPError as e:     # Meta answers 400 + a JSON error for a dead token
+    except urllib.error.HTTPError as e:  # Meta answers 400 + a JSON error for a dead token
         return json.load(e)
 
 
@@ -73,6 +75,7 @@ def ig_token_problem(token, get=_graph_get):
     """Why this IG_PAGE_TOKEN will stop working, or None. Meta's debug_token tells the token's type and expiry: the bot
     needs a Page token that never expires (a Graph API Explorer user token dies within ~2 hours)."""
     import urllib.parse
+
     q = urllib.parse.urlencode({"input_token": token, "access_token": token})
     try:
         reply = get(f"https://graph.facebook.com/v26.0/debug_token?{q}")
@@ -81,7 +84,7 @@ def ig_token_problem(token, get=_graph_get):
         return None
     err = reply.get("error") if isinstance(reply.get("error"), dict) else None
     if err:
-        if err.get("code") == 190:                 # the token itself is expired or invalid
+        if err.get("code") == 190:  # the token itself is expired or invalid
             return f"Meta rejects it: {err.get('message', err)}"
         print(f"  note: Meta could not inspect the token ({err.get('message', err)}); saving it unchecked")
         return None
@@ -90,8 +93,7 @@ def ig_token_problem(token, get=_graph_get):
     if not d.get("is_valid"):
         return f"Meta says this {kind} is not valid"
     if d.get("expires_at", 0):
-        return (f"this {kind} expires at unix time {d['expires_at']} "
-                "(a Page token made from a long-lived user token never expires)")
+        return f"this {kind} expires at unix time {d['expires_at']} (a Page token made from a long-lived user token never expires)"
     return None
 
 
@@ -105,9 +107,9 @@ IG_TOKEN_HOWTO = """  How to get a Page token that never expires:
 
 def youtube(client_secret):
     from google_auth_oauthlib.flow import InstalledAppFlow
+
     print("\nYouTube: a browser opens. Pick the FlatFrameDocs channel.")
-    creds = InstalledAppFlow.from_client_secrets_file(client_secret, YT_SCOPES).run_local_server(
-        port=0, prompt="consent", access_type="offline")
+    creds = InstalledAppFlow.from_client_secrets_file(client_secret, YT_SCOPES).run_local_server(port=0, prompt="consent", access_type="offline")
     info = json.load(open(client_secret, encoding="utf-8"))
     info = info.get("installed") or info.get("web")
     if not creds.refresh_token:
