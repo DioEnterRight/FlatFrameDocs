@@ -131,6 +131,18 @@ def test_instagram_daily_cap(cfg, fakes):
     assert fakes["ig"] == 0 and h["videos"][1]["ig_state"] == "skipped"
 
 
+def test_instagram_cap_leaves_room_for_a_slot_posted_earlier_than_yesterday(cfg, fakes):
+    """cap == slots per day skipped a slot whenever its post ran a few minutes earlier than yesterday's same slot"""
+    per_day = 1440 // int(cfg["schedule"]["every_minutes"])
+    assert int(cfg["publish"]["instagram_daily_cap"]) > per_day
+    h = hist(per_day + 1)
+    first = dt.datetime(2026, 11, 26, 7, 40, tzinfo=IST)  # yesterday's 07:30 slot went up at 07:40
+    for i, v in enumerate(h["videos"][:per_day]):
+        v.update(slot=f"day-{i}", ig_state="posted", ig_posted_at=(first + dt.timedelta(minutes=i * int(cfg["schedule"]["every_minutes"]))).isoformat())
+    publish.instagram_step(cfg, h, dt.datetime(2026, 11, 27, 7, 34, tzinfo=IST), False)  # today's: 07:34
+    assert fakes["ig"] == 1
+
+
 def test_manual_youtube_mode_opens_a_post_issue_and_never_calls_the_api(cfg, fakes, monkeypatch):
     cfg["publish"]["youtube_mode"] = "manual"
     h = hist(1)

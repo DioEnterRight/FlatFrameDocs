@@ -171,7 +171,7 @@ disclosure:
 
 publish:
   instagram: true
-  instagram_daily_cap: 8      # successful Reels per rolling 24 h (Meta's API allows more; this is our own limit)
+  instagram_daily_cap: 10     # successful Reels per rolling 24 h (Meta's API allows more; this is our own limit). Keep it above the slots per day (8): a slot posted a few minutes earlier than yesterday's still finds yesterday's post in the window
   instagram_max_attempts: 2   # then a "post it by hand" issue and the queue moves on
 
   # YouTube safety controller (flatframe/yt_guard.py). See SECURITY.md "YouTube upload safety".
