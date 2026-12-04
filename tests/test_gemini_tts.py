@@ -47,6 +47,45 @@ def test_split_lines_cuts_at_the_longest_pauses():
     assert len(spans) == 3 and abs(lens[0] - 1.5) < 0.05 and abs(lens[1] - 1.7) < 0.06 and abs(lens[2] - 1.2) < 0.05
 
 
+def _breath(sec):
+    rng = np.random.default_rng(1)
+    return (0.03 * rng.standard_normal(int(sec * SR))).astype(np.float32)  # soft noise, rms 0.03
+
+
+TORN = [
+    "A torn hundred-dollar bill can be worth zero, or a hundred.",
+    "Imagine you're Dana.",
+    "At your kitchen table, your hundred-dollar bill rips, and you keep the bigger piece.",
+]
+
+
+def test_a_breath_in_the_line_end_pause_and_a_comma_pause_do_not_move_the_cuts():
+    """12-04 torn cash: the 1.2 s pause after line 1 had a breath in it (two 0.5 s halves) while line 1 had a 0.55 s
+    comma pause, so 'the longest pauses' cut inside line 1 and merged lines -> captions up to 7 s late"""
+    share = gemini_tts.shares(TORN)
+    secs = [share[0] * 12 * 1.1, share[1] * 12, share[2] * 12 * 0.9]
+    line1 = np.concatenate([_tone(secs[0] * 0.6), _gap(0.55), _tone(secs[0] * 0.4)])
+    audio = np.concatenate([_gap(0.2), line1, _gap(0.5), _breath(0.2), _gap(0.5), _tone(secs[1]), _gap(0.8), _tone(secs[2]), _gap(0.3)])
+    spans = gemini_tts.split_lines(audio, 3, share)
+    lens = [(b - a) / SR for a, b in spans]
+    assert abs(lens[0] - (secs[0] + 0.55)) < 0.06 and abs(lens[1] - secs[1]) < 0.06 and abs(lens[2] - secs[2]) < 0.06
+    assert len(gemini_tts.cut(audio, TORN)) == 3  # passes the per-line check too
+
+
+def test_a_reply_whose_pauses_do_not_fit_the_lines_falls_back():
+    """a merged line cannot be hidden by the per-word limit any more (1.2 s a word used to pass): raise -> edge-tts"""
+    lines = ["One short line.", "This is a much longer second line with many words in it.", "And a third long line with many words as well."]
+    audio = np.concatenate([_tone(1.0), _gap(0.9), _tone(5.4), _gap(0.25), _tone(0.5), _gap(0.2)])  # lines 2+3 merged
+    with pytest.raises(gemini_tts.GeminiError, match="split failed"):
+        gemini_tts.cut(audio, lines)
+
+
+def test_hindi_shares_count_matras():
+    lines = ["ये फ़ोन गैजेट नहीं, आपकी सोशल करेंसी का बैंक है।", "कल्पना कीजिए।"]
+    share = gemini_tts.shares(lines)
+    assert abs(sum(share) - 1) < 1e-9 and share[0] > 3 * share[1]
+
+
 def test_split_lines_refuses_when_pauses_are_missing():
     with pytest.raises(gemini_tts.GeminiError):
         gemini_tts.split_lines(np.concatenate([_tone(2.0), _gap(0.5), _tone(2.0)]), 4)
