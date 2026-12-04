@@ -76,6 +76,7 @@ def _frames_quiet(x, frame=0.02, thresh=0.012):
 
 BREATH_RMS = 0.2  # x the speech's median level: a sound this soft and short between two quiet runs is a breath
 BREATH_SEC = 0.35
+PAUSE_SIDE = 0.15  # only real pauses on both sides join: a stop closure next to a soft s/t never does
 MIN_SHARE, MAX_SHARE = 0.5, 2.0  # a line may take 0.5x-2x its expected seconds; outside = the split is wrong
 
 
@@ -98,12 +99,16 @@ def pauses(audio, min_gap=0.18):
             i = j
         else:
             i += 1
-    merged = []
+    merged, side = [], PAUSE_SIDE * SR / n
     for r in runs:
-        if merged and (r[0] - merged[-1][1]) * n / SR <= BREATH_SEC and rms[merged[-1][1] : r[0]].max() < breath:
-            merged[-1][1] = r[1]
+        prev = merged[-1] if merged else None
+        if prev and prev[3] >= side and r[1] - r[0] >= side and (r[0] - prev[1]) * n / SR <= BREATH_SEC and rms[prev[1] : r[0]].max() < breath:
+            prev[1], prev[2], prev[3] = r[1], prev[2] + 1, r[1] - r[0]
         else:
-            merged.append(list(r))
+            merged.append([r[0], r[1], 0, r[1] - r[0]])  # start, end, breaths inside, length of the last quiet run
+    if any(m[2] for m in merged):
+        log(f"Gemini pauses: {sum(m[2] for m in merged)} breath(s) inside pauses joined")
+    merged = [(a, b) for a, b, _, _ in merged]
     return [(a, b) for a, b in merged if (b - a) * n / SR >= min_gap], (first, last), n
 
 
@@ -117,6 +122,8 @@ def split_lines(audio, count, share=None, min_gap=0.18):
     """-> [(a, b)] sample spans of `count` lines. share: expected share per line (default equal). The count-1 cuts are
     the pauses whose spacing best matches the shares (dynamic programming), longer pauses winning a close call."""
     gaps, (first, last), n = pauses(audio, min_gap)
+    if count == 1:
+        return [(first * n, (last + 1) * n)]
     if len(gaps) < count - 1:
         raise GeminiError(f"found {len(gaps)} pauses for {count} lines")
     share = share or [1 / count] * count
@@ -143,15 +150,12 @@ def split_lines(audio, count, share=None, min_gap=0.18):
                     c = best[k - 1][i] + seg_cost(k, gaps[i][1], gaps[j][0]) - bonus(gaps[j])
                     if c < best[k][j]:
                         best[k][j], back[k][j] = c, i
-    if count == 1:
-        cuts = []
-    else:
-        j = min(range(m), key=lambda j: best[count - 2][j] + seg_cost(count - 1, gaps[j][1], last + 1))
-        cuts = [j]
-        for k in range(count - 2, 0, -1):
-            j = back[k][j]
-            cuts.append(j)
-        cuts = [gaps[j] for j in reversed(cuts)]
+    j = min(range(m), key=lambda j: best[count - 2][j] + seg_cost(count - 1, gaps[j][1], last + 1))
+    cuts = [j]
+    for k in range(count - 2, 0, -1):
+        j = back[k][j]
+        cuts.append(j)
+    cuts = [gaps[j] for j in reversed(cuts)]
     edges = [first] + [x for a, b in cuts for x in (a, b)] + [last + 1]
     return [(edges[2 * k] * n, edges[2 * k + 1] * n) for k in range(count)]
 

@@ -80,6 +80,21 @@ def test_a_reply_whose_pauses_do_not_fit_the_lines_falls_back():
         gemini_tts.cut(audio, lines)
 
 
+def test_a_soft_consonant_next_to_a_short_closure_stays_in_its_line():
+    """only real pauses (>= PAUSE_SIDE) on both sides join around a breath: 'pause, soft s, 60 ms closure, word' is a
+    line start, and cutting the s would clip the word"""
+    soft_s = _breath(0.12)
+    audio = np.concatenate([_tone(1.5), _gap(0.9), soft_s, _gap(0.06), _tone(1.4), _gap(0.3)])
+    spans = gemini_tts.split_lines(audio, 2)
+    assert abs((spans[1][1] - spans[1][0]) / SR - (0.12 + 0.06 + 1.4)) < 0.05  # the s is still in line 2
+
+
+def test_one_line_is_the_whole_speech():
+    audio = np.concatenate([_gap(0.2), _tone(1.0), _gap(0.4), _tone(1.0), _gap(0.2)])
+    ((a, b),) = gemini_tts.split_lines(audio, 1)
+    assert abs((b - a) / SR - 2.4) < 0.05 and len(gemini_tts.cut(audio, ["one two three four five"])) == 1
+
+
 def test_hindi_shares_count_matras():
     lines = ["ये फ़ोन गैजेट नहीं, आपकी सोशल करेंसी का बैंक है।", "कल्पना कीजिए।"]
     share = gemini_tts.shares(lines)
