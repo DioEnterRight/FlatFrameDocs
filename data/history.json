@@ -742,6 +742,77 @@
         "tokens_left": 215301
       },
       "words": 103
+    },
+    {
+      "id": "20261204-135911-the-summer-when-people-danced-un",
+      "tag": "doc-20261204-135911-the-summer-when-people-danced-un",
+      "created": "2026-12-04T14:47+05:30",
+      "status": "queued",
+      "title": "The Summer People Danced Until They Collapsed",
+      "question": "Why did hundreds of people in Strasbourg dance for weeks?",
+      "category": "unusual human behaviour",
+      "hook_pattern": "strange event",
+      "article": "Dancing plague of 1518",
+      "hero": "lightbulb",
+      "locations": [
+        "hall",
+        "home",
+        "lab",
+        "street"
+      ],
+      "qa": {
+        "passed": true,
+        "score": 9.16
+      },
+      "verified_claims": 7,
+      "models": {
+        "used": {
+          "ideator": [
+            "google/gemini-3.5-flash"
+          ],
+          "critic": [
+            "fusion(gemini-3.5-flash+z-ai/glm-5.3-flash+nvidia/nemotron-3-ultra-550b-a55b:free+Qwen3.6-27B -> google/gemini-3.5-flash)",
+            "google/gemini-3.5-flash",
+            "google/gemini-3.6-flash",
+            "google/gemini-3.6-flash",
+            "google/gemini-3.6-flash",
+            "google/gemini-3.1-flash-lite"
+          ],
+          "research": [
+            "google/gemini-3.5-flash",
+            "google/gemini-3.6-flash",
+            "nvidia/poolside/laguna-xs-2.1",
+            "openrouter/nvidia/nemotron-3.5-lightning:free",
+            "fusion(nvidia/nemotron-3-ultra-550b-a55b+gemini-flash-lite-latest+Qwen3.5-9B+koboldcpp/Llama-3.2-3B-Instruct-Q4_K_M -> google/gemini-3.5-flash-lite)",
+            "google/gemini-3.1-flash-lite",
+            "google/gemini-3.1-flash-lite-preview"
+          ],
+          "writer": [
+            "google/gemini-3.6-flash",
+            "google/gemini-3.6-flash",
+            "google/gemini-3.6-flash",
+            "google/gemini-3.6-flash",
+            "google/gemini-3.1-flash-lite"
+          ],
+          "director": [
+            "google/gemini-3.5-flash-lite"
+          ],
+          "judge": [
+            "google/gemini-3.1-flash-lite-preview"
+          ]
+        },
+        "tokens": {
+          "ideator": 3911,
+          "critic": 48892,
+          "research": 61970,
+          "writer": 26915,
+          "director": 12288,
+          "judge": 2454
+        },
+        "calls_left": 6,
+        "tokens_left": 243570
+      },
+      "words": 96
     }
   ],
   "missed_slots": [
@@ -803,21 +874,6 @@
     "2026-12-04 01:30"
   ],
   "rejected": [
-    {
-      "title": "The Wealthiest Man Who Never Existed",
-      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
-      "at": "2026-11-30T13:25+05:30"
-    },
-    {
-      "title": "The Mapmaker Who Invented A Fake Town",
-      "why": "rejected: the payoff (the answer) is not verified",
-      "at": "2026-11-30T13:25+05:30"
-    },
-    {
-      "title": "The Tank That Escaped From A Museum",
-      "why": "script scored 6.29 (< 7.0) after rewrites",
-      "at": "2026-11-30T13:25+05:30"
-    },
     {
       "title": "The Scientist Who Drank Bacteria To Prove A Point",
       "why": "rejected: nothing verified for the hook",
@@ -1302,6 +1358,21 @@
       "title": "The Radioactive Boy Scout Who Built A Reactor",
       "why": "script failed the rules after rewrites: hook is 10 words; max 9 (it must land in 2 seconds)",
       "at": "2026-12-04T11:55+05:30"
+    },
+    {
+      "title": "The Exploding Lake That Suffocated an Entire Valley",
+      "why": "script scored 6.29 (< 7.0) after rewrites",
+      "at": "2026-12-04T13:59+05:30"
+    },
+    {
+      "title": "The Olympic Marathon Where Everyone Almost Died",
+      "why": "rejected: the payoff (the answer) is not verified",
+      "at": "2026-12-04T13:59+05:30"
+    },
+    {
+      "title": "The Dancing Plague That Refused To Stop",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
+      "at": "2026-12-04T13:59+05:30"
     }
   ]
 }

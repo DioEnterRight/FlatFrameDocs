@@ -61,66 +61,6 @@
       "banked_at": "2026-12-03T11:47:19+00:00"
     },
     {
-      "title": "The Olympic Marathon Where Everyone Almost Died",
-      "question": "Why was the 1904 Olympic marathon a complete disaster?",
-      "hook": "The 1904 Olympic marathon was a death trap.",
-      "hook_pattern": "bizarre fact",
-      "payoff": "Runners suffered from strychnine poisoning, dehydration, and being chased by stray dogs, with only 14 of 32 competitors finishing.",
-      "category": "historical misunderstandings",
-      "wikipedia_title": "Athletics at the 1904 Summer Olympics – Men's marathon",
-      "search": "1904 Olympic marathon disaster",
-      "why_visual": "Runners stumbling through dust while drinking rat poison to 'boost performance'.",
-      "visual_metaphors": [
-        "a runner chasing a car",
-        "a water bottle filled with poison"
-      ],
-      "pitched_by": "google/gemini-3.1-flash-lite-preview",
-      "scores": {
-        "curiosity": 9.0,
-        "uniqueness": 8.0,
-        "hook": 9.0,
-        "suspense": 9.0,
-        "visual": 9.0,
-        "payoff": 9.0,
-        "reliability": 9.0,
-        "variety": 6.473684210526316
-      },
-      "critic_note": "Extremely rich in dark comedy and bizarre visual gags that fit the 2D format perfectly.",
-      "scored_by": "google/gemini-3.5-flash-lite",
-      "score": 8.67,
-      "banked_at": "2026-12-04T03:43:22+00:00"
-    },
-    {
-      "title": "The Dancing Plague That Refused To Stop",
-      "question": "Why did hundreds of people dance until they died?",
-      "hook": "The people of Strasbourg could not stop dancing.",
-      "hook_pattern": "impossible situation",
-      "payoff": "The 1518 dancing plague, a mass psychogenic illness, left residents dancing for days until they collapsed from exhaustion and heart failure.",
-      "category": "unusual human behaviour",
-      "wikipedia_title": "Dancing plague of 1518",
-      "search": "dancing plague of 1518",
-      "why_visual": "A crowd in 16th-century clothes dancing hysterically in a town square while town officials watch in fear.",
-      "visual_metaphors": [
-        "shoes wearing out until feet are bare",
-        "music notes acting like chains"
-      ],
-      "pitched_by": "google/gemini-3.1-flash-lite-preview",
-      "scores": {
-        "curiosity": 9.0,
-        "uniqueness": 8.0,
-        "hook": 9.0,
-        "suspense": 8.0,
-        "visual": 9.0,
-        "payoff": 8.0,
-        "reliability": 8.0,
-        "variety": 5.0
-      },
-      "critic_note": "Creepy, surreal, and visually striking, though historical medical accuracy is debated.",
-      "scored_by": "google/gemini-3.5-flash-lite",
-      "score": 8.13,
-      "banked_at": "2026-12-04T03:43:22+00:00"
-    },
-    {
       "title": "The Country That Declared War On Emus",
       "question": "How did the Australian military lose a war to birds?",
       "hook": "Australia deployed the military to fight giant birds.",
@@ -479,21 +419,69 @@
       "scored_by": "google/gemini-3.5-flash",
       "score": 7.72,
       "banked_at": "2026-12-04T07:04:16+00:00"
+    },
+    {
+      "title": "The Homeless Man Corpse That Fooled Hitler Entirely",
+      "question": "How did a dead man carrying fake papers fool the German military?",
+      "hook": "British spies use a homeless corpse to fool Hitler.",
+      "hook_pattern": "bizarre fact",
+      "payoff": "British intelligence dressed a body as a military officer and leaked fake invasion plans off the coast of Spain, diverting German troops.",
+      "category": "strange real-world coincidences",
+      "wikipedia_title": "Operation Mincemeat",
+      "search": "Operation Mincemeat Glyndwr Michael British deception",
+      "why_visual": "A floating corpse in a uniform carrying a briefcase chained to its wrist while cartoon military officers take notes.",
+      "visual_metaphors": [
+        "a dead man holding plastic puppet strings connected to army units",
+        "fake secret documents glowing like golden traps"
+      ],
+      "pitched_by": "google/gemini-3.5-flash",
+      "scores": {
+        "curiosity": 9.0,
+        "uniqueness": 4.0,
+        "hook": 9.0,
+        "suspense": 8.0,
+        "visual": 8.0,
+        "payoff": 8.0,
+        "reliability": 9.0,
+        "variety": 6.444444444444445
+      },
+      "critic_note": "Operation Mincemeat is a classic narrative that suffers from low uniqueness due to recent mainstream movies and extensive documentary coverage.",
+      "scored_by": "fusion(gemini-3.5-flash+z-ai/glm-5.3-flash+nvidia/nemotron-3-ultra-550b-a55b:free+Qwen3.6-27B -> google/gemini-3.5-flash)",
+      "score": 7.82,
+      "banked_at": "2026-12-04T09:17:36+00:00"
+    },
+    {
+      "title": "The Eradication of Birds That Triggered Great Famine",
+      "question": "How did exterminating sparrows accidentally cause a massive famine?",
+      "hook": "Eliminating one tiny bird starves tens of millions.",
+      "hook_pattern": "unexpected consequence",
+      "payoff": "Without sparrows to prey on them, insect populations exploded and devastated crops across the country.",
+      "category": "weird business decisions and their consequences",
+      "wikipedia_title": "Four Pests campaign",
+      "search": "Four Pests campaign sparrows famine China",
+      "why_visual": "Millions of citizens banging pots and pans, followed by a terrifying swarm of giant locusts devouring crops.",
+      "visual_metaphors": [
+        "banging pots acting as a bug dinner bell",
+        "giant cartoon locusts wearing crowns in empty wheat fields"
+      ],
+      "pitched_by": "google/gemini-3.5-flash",
+      "scores": {
+        "curiosity": 8.0,
+        "uniqueness": 6.0,
+        "hook": 8.0,
+        "suspense": 8.0,
+        "visual": 9.0,
+        "payoff": 8.0,
+        "reliability": 7.0,
+        "variety": 9.444444444444445
+      },
+      "critic_note": "Attributing tens of millions of deaths solely to sparrow eradication oversimplifies complex policy and environmental factors during the famine.",
+      "scored_by": "fusion(gemini-3.5-flash+z-ai/glm-5.3-flash+nvidia/nemotron-3-ultra-550b-a55b:free+Qwen3.6-27B -> google/gemini-3.5-flash)",
+      "score": 7.81,
+      "banked_at": "2026-12-04T09:17:36+00:00"
     }
   ],
   "rejected": [
-    {
-      "title": "The Giant Wave of Beer That Drowned London",
-      "why": "script failed the rules after rewrites: 82 words; needs 100-138 for 40-50 seconds; line 12 has facts no cited claim supports: number 300000"
-    },
-    {
-      "title": "The Most Radioactive Lake on the Planet",
-      "why": "rejected: only 2 verified claims (need 4); nothing verified for the hook"
-    },
-    {
-      "title": "The Fake Skull That Fooled Science for Forty Years",
-      "why": "rejected: the payoff (the answer) is not verified"
-    },
     {
       "title": "The Pigeon Guided Missile System of World War Two",
       "why": "script failed the rules after rewrites: hook is 14 words; max 9 (it must land in 2 seconds); the reveal comes too early (keep the answer for the last third)"
@@ -721,6 +709,18 @@
     {
       "title": "The Radioactive Boy Scout Who Built A Reactor",
       "why": "script failed the rules after rewrites: hook is 10 words; max 9 (it must land in 2 seconds)"
+    },
+    {
+      "title": "The Exploding Lake That Suffocated an Entire Valley",
+      "why": "script scored 6.29 (< 7.0) after rewrites"
+    },
+    {
+      "title": "The Olympic Marathon Where Everyone Almost Died",
+      "why": "rejected: the payoff (the answer) is not verified"
+    },
+    {
+      "title": "The Dancing Plague That Refused To Stop",
+      "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook"
     }
   ]
 }
