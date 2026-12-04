@@ -27,7 +27,7 @@ from .common import OUT, load_config, load_history, log, now_ist, parse_time, ru
 IG_DONE = {"posted", "manual_notified", "skipped"}
 YT_DONE = {"posted", "private", "manual_notified", "skipped_window", "skipped_mode"}
 TOKEN_ISSUE = "⛔ Instagram token expired: replace IG_PAGE_TOKEN"
-NO_VIDEO_ISSUE = "⚠️ No video ready for "  # + the day; closed again once a video is published
+NO_VIDEO_ISSUE = "⚠️ No video ready for "  # + the day; closed again once a slot gets its video
 
 
 def find_issue(title, state="open"):
@@ -96,7 +96,7 @@ def token_works(history):
 
 
 def close_no_video_issues():
-    """A video was published, so videos post again: close every open "No video ready" issue with a comment. Best
+    """A slot got its video on Instagram, so videos post again: close every open "No video ready" issue. Best
     effort (an issue hiccup never fails a post) and only inside GitHub Actions."""
     if not os.environ.get("GITHUB_REPOSITORY"):
         return
@@ -110,7 +110,7 @@ def close_no_video_issues():
             return
         for i in json.loads(res.stdout or "[]"):
             if str(i.get("title", "")).startswith(NO_VIDEO_ISSUE):
-                run(["gh", "issue", "close", str(i["number"]), "--comment", "A video was published, so videos post again. Closing."], check=False)
+                run(["gh", "issue", "close", str(i["number"]), "--comment", "A slot got its video again, so videos post again. Closing."], check=False)
     except Exception as e:  # noqa: BLE001
         log(f"'No video ready' issues not closed: {e}", "WARN")
 
@@ -225,6 +225,7 @@ def instagram_step(cfg, history, now, force):
     finally:
         save_history(history)
     token_works(history)
+    close_no_video_issues()  # a slot got its video: the "No video ready" issues are over
     return None
 
 
@@ -317,14 +318,10 @@ def youtube_step(cfg, history, now):
 
 
 def finalize(cfg, history, now):
-    published = False
     for v in history["videos"]:
         if v.get("status") == "queued" and v.get("ig_state") in IG_DONE and v.get("yt_state") in YT_DONE:
             v["status"] = "published"
             v["published_at"] = now.isoformat(timespec="minutes")
-            published = True
-    if published:
-        close_no_video_issues()
     cutoff = now - dt.timedelta(days=int(cfg["retention"]["keep_releases_days"]))
     for v in history["videos"]:
         if v.get("status") == "published" and not v.get("release_deleted") and parse_time(v.get("published_at", v["created"])) < cutoff:

@@ -375,19 +375,20 @@ def test_a_slot_with_nothing_ready_waits_for_make_then_reports_the_miss(cfg, fak
     assert not schedule.waiting(cfg, hist(1), "2026-11-26 10:30", t)  # a ready video (e.g. back_to_queue) never waits
 
 
-def test_a_published_video_closes_the_no_video_issues(cfg, gh, monkeypatch):
+def test_a_posted_slot_closes_the_no_video_issues(cfg, fakes, gh, monkeypatch):
     gh.issues += [
         {"number": 24, "title": "⚠️ No video ready for 2026-12-01", "state": "OPEN"},
         {"number": 26, "title": "⚠️ No video ready for 2026-12-02", "state": "OPEN"},
         {"number": 20, "title": "⚠️ No video ready for 2026-11-30", "state": "CLOSED"},
     ]
     now = dt.datetime(2026, 11, 26, 10, 40, tzinfo=IST)
-    h = hist(1)
-    publish.finalize(cfg, h, now)  # nothing published: nothing closed
-    assert not gh.did("issue", "close")
-    h["videos"][0].update(slot="2026-11-26 10:30", ig_state="posted", yt_state="manual_notified")
-    publish.finalize(cfg, h, now)
-    assert h["videos"][0]["status"] == "published" and [c[3] for c in gh.did("issue", "close")] == ["24", "26"]  # not the token issue
+    h = hist(2)
+    h["videos"][1].update(slot="2026-11-26 07:30", ig_state="posted", yt_state="manual_notified")
+    publish.finalize(cfg, h, now)  # an older video finishing YouTube is no proof that videos are ready again
+    assert h["videos"][1]["status"] == "published" and not gh.did("issue", "close")
+    publish.instagram_step(cfg, h, now, False)  # the 10:30 slot gets its video
+    closed = [c[3] for c in gh.did("issue", "close")]
+    assert fakes["ig"] == 1 and {"24", "26"} <= set(closed) and "20" not in closed
     monkeypatch.setattr(publish, "run", lambda *a, **k: 1 / 0)
     publish.close_no_video_issues()  # best effort: an issue hiccup never fails the post
     monkeypatch.delenv("GITHUB_REPOSITORY")
