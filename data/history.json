@@ -660,6 +660,85 @@
         "tokens_left": 332619
       },
       "words": 106
+    },
+    {
+      "id": "20261204-115521-the-great-emu-war-that-humanity",
+      "tag": "doc-20261204-115521-the-great-emu-war-that-humanity",
+      "created": "2026-12-04T12:34+05:30",
+      "status": "queued",
+      "title": "The Embarrassing Australian Military Failure Against Emus",
+      "question": "Why did the Australian military fail to kill emus?",
+      "category": "strange but documented historical events",
+      "hook_pattern": "bizarre fact",
+      "article": "Emu War",
+      "hero": "medal",
+      "locations": [
+        "farm",
+        "office",
+        "outback"
+      ],
+      "qa": {
+        "passed": true,
+        "score": 10.0
+      },
+      "verified_claims": 8,
+      "models": {
+        "used": {
+          "ideator": [
+            "google/gemini-3.5-flash"
+          ],
+          "critic": [
+            "google/gemini-3.5-flash",
+            "nvidia/poolside/laguna-xs-2.1",
+            "google/gemini-3.1-flash-lite",
+            "google/gemini-3.1-flash-lite",
+            "google/gemini-flash-lite-latest",
+            "google/gemini-flash-lite-latest",
+            "google/gemini-flash-lite-latest",
+            "google/gemini-3.1-flash-lite",
+            "google/gemini-flash-lite-latest",
+            "nvidia/poolside/laguna-xs-2.1",
+            "nvidia/poolside/laguna-xs-2.1",
+            "google/gemini-flash-lite-latest",
+            "google/gemini-flash-lite-latest"
+          ],
+          "research": [
+            "google/gemini-3.1-flash-lite",
+            "google/gemini-3.1-flash-lite",
+            "nvidia/poolside/laguna-xs-2.1",
+            "nvidia/poolside/laguna-xs-2.1",
+            "google/gemini-3.1-flash-lite",
+            "google/gemini-3.1-flash-lite"
+          ],
+          "writer": [
+            "google/gemini-3.1-flash-lite",
+            "google/gemini-flash-lite-latest",
+            "google/gemini-flash-lite-latest",
+            "google/gemini-flash-lite-latest",
+            "google/gemini-flash-lite-latest",
+            "nvidia/poolside/laguna-xs-2.1",
+            "google/gemini-flash-lite-latest",
+            "nvidia/poolside/laguna-xs-2.1",
+            "fusion(gemini-3.1-flash-lite+poolside/laguna-xs-2.1+kilo-auto/free+Qwen3.5-9B -> google/gemini-flash-lite-latest)",
+            "google/gemini-flash-lite-latest",
+            "google/gemini-3.1-flash-lite",
+            "google/gemini-flash-lite-latest"
+          ],
+          "director": [
+            "google/gemini-3.1-flash-lite"
+          ]
+        },
+        "tokens": {
+          "ideator": 3902,
+          "critic": 55150,
+          "research": 15375,
+          "writer": 98879,
+          "director": 11393
+        },
+        "calls_left": 0,
+        "tokens_left": 215301
+      },
+      "words": 103
     }
   ],
   "missed_slots": [
@@ -721,16 +800,6 @@
     "2026-12-04 01:30"
   ],
   "rejected": [
-    {
-      "title": "The Rain That Turned The Sky Red",
-      "why": "quality control failed: visual judge",
-      "at": "2026-11-30T11:01+05:30"
-    },
-    {
-      "title": "The Man Who Survived an Iron Rod Through His Head",
-      "why": "rejected: the payoff (the answer) is not verified",
-      "at": "2026-11-30T11:01+05:30"
-    },
     {
       "title": "The Wealthiest Man Who Never Existed",
       "why": "rejected: only 0 verified claims (need 4); the payoff (the answer) is not verified; nothing verified for the hook",
@@ -1220,6 +1289,16 @@
       "title": "The Deadly Wave of Beer That Drowned London",
       "why": "script scored 6.29 (< 7.0) after rewrites",
       "at": "2026-12-04T07:59+05:30"
+    },
+    {
+      "title": "The Man Who Survived Two Atomic Bombs",
+      "why": "script failed the rules after rewrites: needs one deadpan skit of 2-6 lines (has 0); line 1 has facts no cited claim supports: number 2",
+      "at": "2026-12-04T11:55+05:30"
+    },
+    {
+      "title": "The Radioactive Boy Scout Who Built A Reactor",
+      "why": "script failed the rules after rewrites: hook is 10 words; max 9 (it must land in 2 seconds)",
+      "at": "2026-12-04T11:55+05:30"
     }
   ]
 }

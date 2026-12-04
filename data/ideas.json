@@ -91,36 +91,6 @@
       "banked_at": "2026-12-04T03:43:22+00:00"
     },
     {
-      "title": "The Radioactive Boy Scout Who Built A Reactor",
-      "question": "How did a teenager build a nuclear reactor in his shed?",
-      "hook": "A teenager builds a nuclear reactor in his shed.",
-      "hook_pattern": "impossible situation",
-      "payoff": "David Hahn scavenged americium from smoke detectors and radium from clocks, eventually triggering a radioactive cleanup by the EPA.",
-      "category": "unbelievable inventions",
-      "wikipedia_title": "David Hahn",
-      "search": "David Hahn nuclear reactor",
-      "why_visual": "We see a boy collecting household items and assembling a glowing, dangerous pile.",
-      "visual_metaphors": [
-        "a smoke detector wearing a lab coat",
-        "a backyard shed with a glowing green aura"
-      ],
-      "pitched_by": "google/gemini-3.1-flash-lite-preview",
-      "scores": {
-        "curiosity": 9.0,
-        "uniqueness": 8.0,
-        "hook": 9.0,
-        "suspense": 8.0,
-        "visual": 9.0,
-        "payoff": 8.0,
-        "reliability": 9.0,
-        "variety": 7.0
-      },
-      "critic_note": "Great premise, but requires careful handling to avoid glorifying dangerous amateur science.",
-      "scored_by": "google/gemini-3.5-flash-lite",
-      "score": 8.46,
-      "banked_at": "2026-12-04T03:43:22+00:00"
-    },
-    {
       "title": "The Dancing Plague That Refused To Stop",
       "question": "Why did hundreds of people dance until they died?",
       "hook": "The people of Strasbourg could not stop dancing.",
@@ -271,66 +241,6 @@
       "banked_at": "2026-12-04T03:43:22+00:00"
     },
     {
-      "title": "The Man Who Survived Two Atomic Bombs",
-      "question": "How did Tsutomu Yamaguchi survive both Hiroshima and Nagasaki?",
-      "hook": "Two nuclear explosions could not kill this man.",
-      "hook_pattern": "impossible situation",
-      "payoff": "Tsutomu Yamaguchi was in Hiroshima when the first bomb fell and traveled to Nagasaki just in time for the second.",
-      "category": "unusual survival and achievement stories",
-      "wikipedia_title": "Tsutomu Yamaguchi",
-      "search": "Tsutomu Yamaguchi survivor",
-      "why_visual": "A man walking through two massive mushroom clouds with a very tired expression.",
-      "visual_metaphors": [
-        "a man being bounced like a pinball between two explosions",
-        "a shield made of sheer bad luck"
-      ],
-      "pitched_by": "google/gemma-4-26b-a4b-it",
-      "scores": {
-        "curiosity": 9.0,
-        "uniqueness": 8.0,
-        "hook": 9.0,
-        "suspense": 8.0,
-        "visual": 8.0,
-        "payoff": 9.0,
-        "reliability": 10.0,
-        "variety": 9.523809523809524
-      },
-      "critic_note": "Incredible true survival story with a concrete, verifiable, and deeply shocking payoff.",
-      "scored_by": "google/gemini-flash-lite-latest",
-      "score": 8.87,
-      "banked_at": "2026-12-04T05:41:43+00:00"
-    },
-    {
-      "title": "The Great Emu War That Humanity Lost",
-      "question": "Why did the Australian military fail to kill emus?",
-      "hook": "The army lost a war against birds.",
-      "hook_pattern": "bizarre fact",
-      "payoff": "The Australian military's attempt to cull emus with machine guns in 1932 failed because the birds were too fast and resilient.",
-      "category": "strange but documented historical events",
-      "wikipedia_title": "Emu War",
-      "search": "Emu War 1932 facts",
-      "why_visual": "Soldiers in trenches being outmaneuvered by giant, goofy-looking emus.",
-      "visual_metaphors": [
-        "an emu wearing a tiny general's hat",
-        "machine guns shooting bubbles instead of bullets"
-      ],
-      "pitched_by": "google/gemma-4-26b-a4b-it",
-      "scores": {
-        "curiosity": 9.0,
-        "uniqueness": 7.0,
-        "hook": 9.0,
-        "suspense": 8.0,
-        "visual": 9.0,
-        "payoff": 8.0,
-        "reliability": 10.0,
-        "variety": 6.411764705882353
-      },
-      "critic_note": "High entertainment value and highly visual, though heavily covered on internet media already.",
-      "scored_by": "google/gemini-flash-lite-latest",
-      "score": 8.46,
-      "banked_at": "2026-12-04T05:41:43+00:00"
-    },
-    {
       "title": "The Most Expensive Mistake in History",
       "question": "How did a single computer error cost billions?",
       "hook": "A tiny coding error cost billions of dollars.",
@@ -449,17 +359,129 @@
       "scored_by": "google/gemini-flash-lite-latest",
       "score": 7.58,
       "banked_at": "2026-12-04T05:41:43+00:00"
+    },
+    {
+      "title": "How a Tiny Drilling Mistake Drained an Entire Lake",
+      "question": "How did an oil rig puncture turn a freshwater lake into salt water?",
+      "hook": "A twelve-inch drill bit swallowed a fifty-foot lake.",
+      "hook_pattern": "contradiction",
+      "payoff": "An oil drill accidentally punctured a subterranean salt mine beneath Lake Peigneur, creating a massive whirlpool that sucked in the entire lake.",
+      "category": "weird business decisions and their consequences",
+      "wikipedia_title": "Lake Peigneur",
+      "search": "Lake Peigneur drilling disaster whirlpool",
+      "why_visual": "A calm lake swirling into a giant bathtub drain, dragging oil rigs, barges, and trees down a dark hole.",
+      "visual_metaphors": [
+        "a lake unplugged like a bath full of toys",
+        "a drill bit poking a hole in a liquid floor"
+      ],
+      "pitched_by": "google/gemini-3.5-flash",
+      "scores": {
+        "curiosity": 9.0,
+        "uniqueness": 7.0,
+        "hook": 9.0,
+        "suspense": 8.0,
+        "visual": 10.0,
+        "payoff": 8.0,
+        "reliability": 10.0,
+        "variety": 5.0
+      },
+      "critic_note": "Extremely visual and mechanically surprising disaster story ideal for animated short form.",
+      "scored_by": "google/gemini-3.5-flash",
+      "score": 8.44,
+      "banked_at": "2026-12-04T07:04:16+00:00"
+    },
+    {
+      "title": "America's Secret Plan to Drop Thousands of Armed Bats",
+      "question": "How did the US military attempt to use hibernating bats as weapons?",
+      "hook": "The military packed thousands of bats with live explosives.",
+      "hook_pattern": "bizarre fact",
+      "payoff": "Projectiles holding hibernating bats with timed incendiaries were meant to fly into wooden attics before nuclear weapons rendered the project obsolete.",
+      "category": "unbelievable inventions and discoveries",
+      "wikipedia_title": "Bat bomb",
+      "search": "Bat bomb WWII experiment",
+      "why_visual": "A metallic bomb casing opening up in mid-air to release swarms of tiny cartoon bats wearing tiny backpacks with fuses.",
+      "visual_metaphors": [
+        "bats wearing miniature dynamite vests",
+        "a wooden city catching fire like matchsticks"
+      ],
+      "pitched_by": "google/gemini-3.5-flash",
+      "scores": {
+        "curiosity": 8.0,
+        "uniqueness": 6.0,
+        "hook": 8.0,
+        "suspense": 7.0,
+        "visual": 9.0,
+        "payoff": 7.0,
+        "reliability": 10.0,
+        "variety": 8.5
+      },
+      "critic_note": "Great visual humor for 2D animation, though weird military history is a competitive genre.",
+      "scored_by": "google/gemini-3.5-flash",
+      "score": 7.98,
+      "banked_at": "2026-12-04T07:04:16+00:00"
+    },
+    {
+      "title": "The One Man Who Stopped Nuclear Armageddon Singlehandedly",
+      "question": "How did a single Soviet naval officer avert World War Three?",
+      "hook": "Three officers held the keys to World War Three.",
+      "hook_pattern": "impossible situation",
+      "payoff": "Vasili Arkhipov was the sole commander on a trapped submarine who refused to launch a nuclear torpedo without unanimous consent.",
+      "category": "unusual human behaviour",
+      "wikipedia_title": "Vasili Arkhipov",
+      "search": "Vasili Arkhipov Cuban Missile Crisis submarine",
+      "why_visual": "A claustrophobic red-lit submarine where three officers stand over a big red button, with one man refusing to turn his key.",
+      "visual_metaphors": [
+        "three keys turning like a slot machine",
+        "a globe balancing on a single submarine periscope"
+      ],
+      "pitched_by": "google/gemini-3.5-flash",
+      "scores": {
+        "curiosity": 8.0,
+        "uniqueness": 5.0,
+        "hook": 8.0,
+        "suspense": 8.0,
+        "visual": 7.0,
+        "payoff": 8.0,
+        "reliability": 10.0,
+        "variety": 9.166666666666666
+      },
+      "critic_note": "Highly dramatic standoff, though Vasili Arkhipov is widely covered on YouTube.",
+      "scored_by": "google/gemini-3.5-flash",
+      "score": 7.95,
+      "banked_at": "2026-12-04T07:04:16+00:00"
+    },
+    {
+      "title": "The Inflatable Army That Fooled Nazi Intelligence Officers",
+      "question": "How did rubber decoys hide actual troop movements during D-Day?",
+      "hook": "Eight hundred men commanded a fake army of rubber.",
+      "hook_pattern": "impossible situation",
+      "payoff": "The 23rd Headquarters Special Troops used inflatable tanks, sound trucks, and fake radio signals to misdirect enemy reconnaissance.",
+      "category": "events that seemed impossible but have a factual explanation",
+      "wikipedia_title": "Ghost Army",
+      "search": "Ghost Army 23rd Headquarters WWII inflatables",
+      "why_visual": "Two soldiers casually picking up a full-size military tank and carrying it across a field like a sofa.",
+      "visual_metaphors": [
+        "a tank being blown up with a hand pump",
+        "a cardboard fortress painted on a screen"
+      ],
+      "pitched_by": "google/gemini-3.5-flash",
+      "scores": {
+        "curiosity": 7.0,
+        "uniqueness": 5.0,
+        "hook": 8.0,
+        "suspense": 6.0,
+        "visual": 9.0,
+        "payoff": 7.0,
+        "reliability": 10.0,
+        "variety": 10.0
+      },
+      "critic_note": "The Ghost Army is a heavily recycled WWII topic across digital media.",
+      "scored_by": "google/gemini-3.5-flash",
+      "score": 7.72,
+      "banked_at": "2026-12-04T07:04:16+00:00"
     }
   ],
   "rejected": [
-    {
-      "title": "The Most Chaotic Olympic Race in History",
-      "why": "rejected: nothing verified for the hook"
-    },
-    {
-      "title": "The Soda Company with the World's Sixth Largest Navy",
-      "why": "rejected: nothing verified for the hook"
-    },
     {
       "title": "The Giant Wave of Beer That Drowned London",
       "why": "script failed the rules after rewrites: 82 words; needs 100-138 for 40-50 seconds; line 12 has facts no cited claim supports: number 300000"
@@ -691,6 +713,14 @@
     {
       "title": "The Deadly Wave of Beer That Drowned London",
       "why": "script scored 6.29 (< 7.0) after rewrites"
+    },
+    {
+      "title": "The Man Who Survived Two Atomic Bombs",
+      "why": "script failed the rules after rewrites: needs one deadpan skit of 2-6 lines (has 0); line 1 has facts no cited claim supports: number 2"
+    },
+    {
+      "title": "The Radioactive Boy Scout Who Built A Reactor",
+      "why": "script failed the rules after rewrites: hook is 10 words; max 9 (it must land in 2 seconds)"
     }
   ]
 }

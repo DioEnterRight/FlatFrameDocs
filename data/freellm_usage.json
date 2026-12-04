@@ -135,27 +135,27 @@
     }
   },
   "2026-12": {
-    "calls": 566,
-    "prompt_tokens": 2151843,
-    "completion_tokens": 565739,
+    "calls": 599,
+    "prompt_tokens": 2303256,
+    "completion_tokens": 599025,
     "by_model": {
       "google/gemini-3-flash-preview": 23,
-      "google/gemini-3.1-flash-lite": 65,
+      "google/gemini-3.1-flash-lite": 75,
       "google/gemini-3.5-flash-lite": 85,
-      "nvidia/poolside/laguna-xs-2.1": 133,
+      "nvidia/poolside/laguna-xs-2.1": 140,
       "nvidia/nvidia/nemotron-3-ultra-550b-a55b": 17,
       "google/gemini-3.1-flash-lite-preview": 65,
       "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": 2,
       "fusion(gemini-3.1-flash-lite-preview+nvidia/nemotron-3-ultra-550b-a55b:free+Qwen3.6-27B+gemini-3-flash-preview -> google/gemini-3.1-flash-lite-preview)": 1,
       "google/gemini-robotics-er-2-preview": 21,
-      "google/gemini-flash-lite-latest": 104,
+      "google/gemini-flash-lite-latest": 117,
       "fusion(gemini-3-flash-preview+Qwen3.8-27B -> google/gemini-3-flash-preview)": 1,
       "fusion(poolside/laguna-xs-2.1+gemini-robotics-er-2-preview+gemini-3.5-flash-lite -> nvidia/poolside/laguna-xs-2.1)": 1,
       "fusion(z-ai/glm-5.3-flash+Qwen3.8-27B+nvidia/nemotron-3-ultra-550b-a55b:free+gemini-robotics-er-2-preview -> google/gemini-flash-lite-latest)": 1,
       "ovh/Qwen3.6-27B": 3,
       "google/gemini-3.6-flash": 6,
       "nvidia/z-ai/glm-5.3-flash": 11,
-      "google/gemini-3.5-flash": 1,
+      "google/gemini-3.5-flash": 3,
       "fusion(gemini-robotics-er-2-preview+gemini-3.5-flash-lite+gemini-flash-lite-latest -> google/gemini-3.5-flash-lite)": 1,
       "fusion(Qwen3.8-27B+gemini-robotics-er-2-preview+nvidia/nemotron-3-ultra-550b-a55b+kilo-auto/free -> google/gemini-robotics-er-2-preview)": 1,
       "fusion(kilo-auto/free+nvidia/nemotron-3-ultra-550b-a55b+gemini-robotics-er-2-preview+Qwen3.5-9B -> google/gemini-flash-lite-latest)": 1,
@@ -171,14 +171,15 @@
       "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": 1,
       "fusion(gemini-3-flash-preview+Qwen3.6-27B+gemini-3.5-flash-lite+gemini-flash-lite-latest -> google/gemini-flash-lite-latest)": 1,
       "fusion(gemini-3.1-flash-lite+nvidia/nemotron-3-ultra-550b-a55b:free+gemini-3.5-flash-lite+gemini-flash-lite-latest -> google/gemini-3.1-flash-lite-preview)": 1,
-      "ovh/Qwen3.5-397B-A17B": 1
+      "ovh/Qwen3.5-397B-A17B": 1,
+      "fusion(gemini-3.1-flash-lite+poolside/laguna-xs-2.1+kilo-auto/free+Qwen3.5-9B -> google/gemini-flash-lite-latest)": 1
     },
     "by_role": {
-      "ideator": 23,
-      "critic": 192,
-      "research": 166,
-      "writer": 170,
-      "director": 8,
+      "ideator": 24,
+      "critic": 205,
+      "research": 172,
+      "writer": 182,
+      "director": 9,
       "judge": 7
     }
   }
