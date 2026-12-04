@@ -34,7 +34,7 @@ schedule:
   first: "01:30"              # first slot of the day (IST); the rest follow every_minutes
   make_ahead: 2               # keep the next 2 slots covered by ready videos
   make_per_run: 1             # each Make run produces at most 1 video
-  late_minutes: 150           # GitHub fires Post every 2-2.5 h, not every 30 min: a slot may still post this late (>= 30 min before the next)
+  late_minutes: 150           # GitHub's cron can fire Post only every 2-2.5 h: a slot may still post this late (>= 30 min before the next)
 
 # ------------------------------------------------------------
 #  VOICE — Gemini Flash TTS (your own free Google AI Studio key, ONE request per video) first, then edge-tts (free

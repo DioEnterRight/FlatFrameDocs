@@ -4,14 +4,16 @@ GitHub cron runs in UTC and is often 5-30 minutes late, so the workflows run on 
 decides in IST whether a slot is due:
 
   * Make (hourly): produce a video when fewer than `make_ahead` ready videos cover the next slots (max make_per_run).
-  * Post (every 30 min): post the ONE most recent slot that started at most `late_minutes` ago and is not used yet.
-    Older missed slots are recorded as missed and never posted afterwards, so an outage can never cause a burst.
+  * Post (on the slot minutes, see post-video.yml): post the ONE most recent slot that started at most `late_minutes`
+    ago and is not used yet. Older missed slots are recorded as missed and never posted afterwards, so an outage can
+    never cause a burst. With no video ready, a due slot waits WAIT_FOR_MAKE for the running Make before it is missed.
 """
 
 import datetime as dt
 import re
 
 TIME = re.compile(r"([01]\d|2[0-3]):[0-5]\d")
+WAIT_FOR_MAKE = dt.timedelta(minutes=45)  # a due slot with no ready video waits this long for the running Make
 
 
 def _hm(t):
@@ -72,6 +74,17 @@ def due(cfg, used, now):
     if now - slot_start(newest, now.tzinfo) <= late:
         return newest, recent[:-1]
     return None, recent
+
+
+def waiting(cfg, history, sid, now):
+    """True while no video is ready for the due slot `sid` and it started less than min(WAIT_FOR_MAKE, late_minutes)
+    ago: the running Make may still finish (it starts Post when its video is queued), so the slot is not missed yet.
+    Post runs on the slot now, which leaves Make less slack than the late cron did. A video that publish.back_to_queue
+    put back is ready, so it never waits."""
+    if ready_videos(history):
+        return False
+    late = dt.timedelta(minutes=int(cfg["schedule"]["late_minutes"]))
+    return now - slot_start(sid, now.tzinfo) < min(WAIT_FOR_MAKE, late)
 
 
 def to_make(cfg, ready_count, now):

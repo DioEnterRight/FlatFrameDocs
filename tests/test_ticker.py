@@ -24,8 +24,24 @@ class Res:
 
 
 def test_reads_the_cron_minutes_from_the_workflows():
-    assert ticker.minutes("post-video.yml") == [7, 37]
+    assert ticker.minutes("post-video.yml") == [2, 32, 50]
     assert len(ticker.minutes("make-video.yml")) == 1
+
+
+def test_post_cron_follows_the_slots():
+    """each slot gets a cron GRACE before it (while GitHub's cron stalls, the ticker then starts Post on the slot minute)
+    and one 0-5 min after it (for when the cron works), so no slot posts late because of the cron times"""
+    from flatframe import schedule
+    from flatframe.common import IST, load_config
+
+    grace = int(ticker.GRACE.total_seconds() // 60)
+    slot_min = sorted({schedule.slot_start(f"2026-12-04 {t}", IST).astimezone(UTC).minute for t in schedule.times(load_config())})
+    crons = ticker.minutes("post-video.yml")
+    before = sorted({(m - grace) % 60 for m in slot_min})  # slot - GRACE
+    after = sorted({(m + 2) % 60 for m in slot_min})  # any minute 0-5 after the slot does; +2 is the suggestion
+    hint = f"post-video.yml cron is {crons}; the slots (config.yaml schedule) are at UTC :{slot_min}, so it needs the minutes {before} and {after}"
+    assert set(before) <= set(crons), hint
+    assert all(any((c - m) % 60 <= 5 for c in crons) for m in slot_min), hint
 
 
 def test_a_cron_it_cannot_stand_in_for_fails_loudly(tmp_path, monkeypatch):

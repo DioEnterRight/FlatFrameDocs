@@ -1,5 +1,6 @@
 """Publishing flow with fake platforms: slots, no catch-up bursts, uploadLimitExceeded handling, --now cannot force."""
 
+import copy
 import datetime as dt
 import json
 
@@ -350,6 +351,48 @@ def test_make_waits_while_unposted_videos_cover_the_next_slots(cfg, fakes, monke
     assert gate.make_gate(cfg, old, now)
     publish.instagram_step(cfg, old, now, False)  # the next Post run puts them back in the queue
     assert not gate.make_gate(cfg, old, now)
+
+
+def test_a_slot_with_nothing_ready_waits_for_make_then_reports_the_miss(cfg, fakes):
+    from flatframe import gate, schedule
+
+    h = hist(1)
+    h["videos"][0].update(slot="2026-11-26 07:30", ig_state="posted")  # still queued (for YouTube), but not ready
+    t = dt.datetime(2026, 11, 26, 10, 30, tzinfo=IST)  # the 10:30 IST slot = :00 UTC
+    for after in (0, 2, 32):  # the ticker's run on the slot, then the :02 and :32 crons: the running Make may finish
+        assert publish.instagram_step(cfg, h, t + dt.timedelta(minutes=after), False) is None
+    assert "2026-11-26 10:30" not in h["missed_slots"] and not fakes["issues"] and fakes["ig"] == 0
+    cfg["publish"]["youtube_mode"] = "off"  # only the Instagram slot decides the gate here
+    assert not gate.post_gate(cfg, h, t + dt.timedelta(minutes=32))
+    made = copy.deepcopy(h)  # Make queues a video during the wait and starts Post: it posts in the slot
+    made["videos"].append(hist(2)["videos"][1])
+    assert gate.post_gate(cfg, made, t + dt.timedelta(minutes=20))
+    publish.instagram_step(cfg, made, t + dt.timedelta(minutes=20), False)
+    assert made["videos"][1]["slot"] == "2026-11-26 10:30" and fakes["ig"] == 1
+    assert gate.post_gate(cfg, h, t + dt.timedelta(minutes=50))  # the :50 run: past the 45 min wait
+    publish.instagram_step(cfg, h, t + dt.timedelta(minutes=50), False)
+    assert "2026-11-26 10:30" in h["missed_slots"] and fakes["issues"] == ["⚠️ No video ready for 2026-11-26"]
+    assert not schedule.waiting(cfg, hist(1), "2026-11-26 10:30", t)  # a ready video (e.g. back_to_queue) never waits
+
+
+def test_a_published_video_closes_the_no_video_issues(cfg, gh, monkeypatch):
+    gh.issues += [
+        {"number": 24, "title": "⚠️ No video ready for 2026-12-01", "state": "OPEN"},
+        {"number": 26, "title": "⚠️ No video ready for 2026-12-02", "state": "OPEN"},
+        {"number": 20, "title": "⚠️ No video ready for 2026-11-30", "state": "CLOSED"},
+    ]
+    now = dt.datetime(2026, 11, 26, 10, 40, tzinfo=IST)
+    h = hist(1)
+    publish.finalize(cfg, h, now)  # nothing published: nothing closed
+    assert not gh.did("issue", "close")
+    h["videos"][0].update(slot="2026-11-26 10:30", ig_state="posted", yt_state="manual_notified")
+    publish.finalize(cfg, h, now)
+    assert h["videos"][0]["status"] == "published" and [c[3] for c in gh.did("issue", "close")] == ["24", "26"]  # not the token issue
+    monkeypatch.setattr(publish, "run", lambda *a, **k: 1 / 0)
+    publish.close_no_video_issues()  # best effort: an issue hiccup never fails the post
+    monkeypatch.delenv("GITHUB_REPOSITORY")
+    monkeypatch.setattr(publish, "run", lambda *a, **k: pytest.fail("no gh outside GitHub Actions"))
+    publish.close_no_video_issues()
 
 
 def test_add_tokens_refuses_tokens_that_expire():

@@ -1,7 +1,8 @@
-"""POST: runs every 30 minutes (Post workflow). Instagram and YouTube are decided independently.
+"""POST: runs on the slot minutes (Post workflow cron). Instagram and YouTube are decided independently.
 
 Instagram  the slot that is due right now (schedule.py) gets the oldest ready video; missed slots are recorded and
-           never posted later (no catch-up bursts); `instagram_daily_cap` successful Reels per rolling 24 h.
+           never posted later (no catch-up bursts); `instagram_daily_cap` successful Reels per rolling 24 h. With no
+           video ready the slot waits for the running Make (schedule.waiting) before it counts as missed.
 YouTube    every run asks the safety controller (yt_guard.py). With the default cap of 1 per rolling 24 h,
            YouTube gets the best QA-passed video of the last 48 h; uploadLimitExceeded pauses YouTube for >= 24 h.
 
@@ -26,6 +27,7 @@ from .common import OUT, load_config, load_history, log, now_ist, parse_time, ru
 IG_DONE = {"posted", "manual_notified", "skipped"}
 YT_DONE = {"posted", "private", "manual_notified", "skipped_window", "skipped_mode"}
 TOKEN_ISSUE = "⛔ Instagram token expired: replace IG_PAGE_TOKEN"
+NO_VIDEO_ISSUE = "⚠️ No video ready for "  # + the day; closed again once a video is published
 
 
 def find_issue(title, state="open"):
@@ -93,6 +95,26 @@ def token_works(history):
         log(f"token issue not closed: {e}", "WARN")
 
 
+def close_no_video_issues():
+    """A video was published, so videos post again: close every open "No video ready" issue with a comment. Best
+    effort (an issue hiccup never fails a post) and only inside GitHub Actions."""
+    if not os.environ.get("GITHUB_REPOSITORY"):
+        return
+    try:
+        res = run(
+            ["gh", "issue", "list", "--state", "open", "--search", '"No video ready" in:title', "--json", "number,title", "--limit", "100"],
+            check=False,
+            capture=True,
+        )
+        if res.returncode:
+            return
+        for i in json.loads(res.stdout or "[]"):
+            if str(i.get("title", "")).startswith(NO_VIDEO_ISSUE):
+                run(["gh", "issue", "close", str(i["number"]), "--comment", "A video was published, so videos post again. Closing."], check=False)
+    except Exception as e:  # noqa: BLE001
+        log(f"'No video ready' issues not closed: {e}", "WARN")
+
+
 def back_to_queue(history, v):
     """The video never reached Instagram through no fault of its own: it is ready again (the queue keeps its order,
     oldest first) and its old slot stays recorded as missed, so nothing is posted late in a burst."""
@@ -148,11 +170,14 @@ def instagram_step(cfg, history, now, force):
         if not slot:
             return None
         ready = [v for v in queued if not v.get("slot")]
+        if not ready and not force and schedule.waiting(cfg, history, slot, now):
+            log(f"No video ready for {slot} yet: waiting for the running Make (it starts Post when its video is queued)")
+            return None
         if not ready:
             history.setdefault("missed_slots", []).append(slot)
             save_history(history)
             open_issue_once(
-                f"⚠️ No video ready for {slot[:10]}",
+                f"{NO_VIDEO_ISSUE}{slot[:10]}",
                 f"Nothing was ready for the {slot} slot. Check the latest 'Make video' run (a topic may have failed research or QA, which is by design).",
             )
             return None
@@ -292,10 +317,14 @@ def youtube_step(cfg, history, now):
 
 
 def finalize(cfg, history, now):
+    published = False
     for v in history["videos"]:
         if v.get("status") == "queued" and v.get("ig_state") in IG_DONE and v.get("yt_state") in YT_DONE:
             v["status"] = "published"
             v["published_at"] = now.isoformat(timespec="minutes")
+            published = True
+    if published:
+        close_no_video_issues()
     cutoff = now - dt.timedelta(days=int(cfg["retention"]["keep_releases_days"]))
     for v in history["videos"]:
         if v.get("status") == "published" and not v.get("release_deleted") and parse_time(v.get("published_at", v["created"])) < cutoff:
