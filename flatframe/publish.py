@@ -9,6 +9,10 @@ YouTube    every run asks the safety controller (yt_guard.py). With the default 
   python -m flatframe.publish --now    manual button: posts the oldest ready video to Instagram now (still capped);
                                        YouTube is NOT forced: the same guard checks run as always.
 State is saved after every step (data/history.json + data/youtube_ledger.json), so a crash never double-posts.
+
+A rejected IG_PAGE_TOKEN (Meta error 190) is not a video's fault: the run ends cleanly (exit 0 + a ::warning::), the
+video goes back to the queue unmarked, and the ONE token issue gets a comment at most once a day (reopened if closed).
+The first post that goes through closes that issue again, and the queue carries on in slot order.
 """
 
 import datetime as dt
@@ -21,17 +25,96 @@ from .common import OUT, load_config, load_history, log, now_ist, parse_time, ru
 
 IG_DONE = {"posted", "manual_notified", "skipped"}
 YT_DONE = {"posted", "private", "manual_notified", "skipped_window", "skipped_mode"}
+TOKEN_ISSUE = "⛔ Instagram token expired: replace IG_PAGE_TOKEN"
+
+
+def find_issue(title, state="open"):
+    """-> (number, "OPEN" | "CLOSED") of the newest issue titled exactly `title`, or (None, None)."""
+    res = run(["gh", "issue", "list", "--state", state, "--search", f'"{title}" in:title', "--json", "number,title,state"], check=False, capture=True)
+    if res.returncode == 0:
+        try:
+            hits = [i for i in json.loads(res.stdout or "[]") if i.get("title") == title]
+        except ValueError:
+            hits = []
+        if hits:
+            top = max(hits, key=lambda i: i.get("number", 0))
+            return top.get("number"), top.get("state")
+    return None, None
 
 
 def open_issue_once(title, body):
-    res = run(["gh", "issue", "list", "--state", "open", "--search", f'"{title}" in:title', "--json", "title"], check=False, capture=True)
-    if res.returncode == 0:
-        try:
-            if any(i.get("title") == title for i in json.loads(res.stdout or "[]")):
-                return
-        except ValueError:
-            pass
-    run(["gh", "issue", "create", "--title", title, "--body", body], check=False)
+    if find_issue(title)[0] is None:
+        run(["gh", "issue", "create", "--title", title, "--body", body], check=False)
+
+
+def token_alert(history, now, err):
+    """IG_PAGE_TOKEN is rejected: one issue for the cause (never one per video), commented at most once a day and
+    reopened if it was closed. Only the owner can replace the token; the queue simply waits for it."""
+    waiting = sum(1 for v in history["videos"] if v.get("status") == "queued" and v.get("ig_state") is None)
+    print(
+        f"::warning::Instagram rejects IG_PAGE_TOKEN (Meta error 190), so nothing is posted to Instagram until the owner "
+        f"replaces it. {waiting} queued video(s) wait and post in their slots once it works (issue: {TOKEN_ISSUE}).",
+        flush=True,
+    )
+    day = now.strftime("%Y-%m-%d")
+    if history.get("ig_token_alert_day") == day or not os.environ.get("GITHUB_REPOSITORY"):
+        return
+    history["ig_token_alert_day"] = day
+    meta_says = str(err).split("\nHINT:")[0][:600]  # the fix steps are in the issue body already
+    answer = f"Meta's answer:\n```\n{meta_says}\n```"
+    try:
+        num, state = find_issue(TOKEN_ISSUE, "all")
+        if num is None:
+            body = (
+                "Instagram rejects the `IG_PAGE_TOKEN` secret, so no Reel can be posted until it is replaced. Queued videos "
+                f"wait (none is marked for manual posting) and post in their slots once it works.\n\n```\n{instagram.TOKEN_FIX}\n```\n\n{answer}"
+            )
+            run(["gh", "issue", "create", "--title", TOKEN_ISSUE, "--body", body], check=False)
+            return
+        if state != "OPEN":
+            run(["gh", "issue", "reopen", str(num)], check=False)
+        note = f"Still rejected on {day} (IST). {waiting} queued video(s) are waiting; they post automatically, one per slot, once the token is replaced."
+        run(["gh", "issue", "comment", str(num), "--body", f"{note}\n\n{answer}"], check=False)
+    except Exception as e:  # noqa: BLE001  (an issue hiccup must never fail the post run)
+        log(f"token issue not updated: {e}", "WARN")
+
+
+def token_works(history):
+    """A Reel went through, so IG_PAGE_TOKEN works: close the token issue (looked up by title) with a comment."""
+    history.pop("ig_token_alert_day", None)
+    if not os.environ.get("GITHUB_REPOSITORY"):
+        return
+    try:
+        num, _ = find_issue(TOKEN_ISSUE)
+        if num is not None:
+            note = "Instagram accepted a post again, so `IG_PAGE_TOKEN` works. Closing; the bot reopens this if Meta rejects the token again."
+            run(["gh", "issue", "close", str(num), "--comment", note], check=False)
+    except Exception as e:  # noqa: BLE001
+        log(f"token issue not closed: {e}", "WARN")
+
+
+def back_to_queue(history, v):
+    """The video never reached Instagram through no fault of its own: it is ready again (the queue keeps its order,
+    oldest first) and its old slot stays recorded as missed, so nothing is posted late in a burst."""
+    slot = v.pop("slot", None)
+    v.pop("ig_state", None)
+    v.pop("ig_attempts", None)
+    if slot:
+        missed = history.setdefault("missed_slots", [])
+        if slot not in missed:
+            missed.append(slot)
+        history["missed_slots"] = missed[-60:]
+
+
+def revive_token_victims(history):
+    """Before the token fix a dead IG_PAGE_TOKEN counted as a failed upload, so queued videos were handed off for manual
+    posting (`manual_notified`) with nothing wrong with them. Every hand-off now records `ig_manual_reason`; a queued
+    one without it is such a victim and goes back to the queue. instagram.find_existing still catches one the owner
+    did post by hand (same caption), so it is never posted twice."""
+    for v in history["videos"]:
+        if v.get("status") == "queued" and v.get("ig_state") == "manual_notified" and not v.get("ig_manual_reason") and not v.get("ig_media_id"):
+            log(f"{v['id']}: back in the Instagram queue (it was handed off only because of the rejected token)")
+            back_to_queue(history, v)
 
 
 def fetch(v):
@@ -50,6 +133,7 @@ def ig_posts_24h(history, now):
 # ---------------------------------------------------------------- Instagram
 def instagram_step(cfg, history, now, force):
     p = cfg["publish"]
+    revive_token_victims(history)
     queued = sorted((v for v in history["videos"] if v.get("status") == "queued"), key=lambda v: v["created"])
     busy = [v for v in queued if v.get("slot") and v.get("ig_state") not in IG_DONE]
     if busy:
@@ -100,22 +184,23 @@ def instagram_step(cfg, history, now, force):
             v["ig_media_id"], v["ig_link"] = instagram.publish(video, meta["caption"], video_url=url, ai_label=meta.get("ai_label_instagram", True))
             v["ig_state"] = "posted"
         v["ig_posted_at"] = now.isoformat(timespec="minutes")
+    except instagram.TokenError as e:
+        # the token is dead, not the video: no attempt counted, no per-video issue, exit 0. The video waits in the
+        # queue and this slot counts as missed, so once the owner replaces the token the queue posts in slot order.
+        back_to_queue(history, v)
+        token_alert(history, now, e)
         return None
     except Exception as e:  # noqa: BLE001
-        if isinstance(e, instagram.TokenError):
-            open_issue_once(
-                "⛔ Instagram token expired: replace IG_PAGE_TOKEN",
-                "Instagram rejects the `IG_PAGE_TOKEN` secret, so no Reel can be posted until it is "
-                f"replaced.\n\n```\n{instagram.TOKEN_FIX}\n```\n\nMeta's answer:\n```\n{str(e)[:600]}\n```",
-            )
         v["ig_attempts"] = v.get("ig_attempts", 0) + 1
         if v["ig_attempts"] >= int(p["instagram_max_attempts"]):
             instagram.notify_manual(meta, v["tag"])
-            v["ig_state"] = "manual_notified"
+            v["ig_state"], v["ig_manual_reason"] = "manual_notified", "upload_failed"
             return f"Instagram failed {v['ig_attempts']}x; manual post requested: {e}"
         return f"Instagram failed (attempt {v['ig_attempts']}): {e}"
     finally:
         save_history(history)
+    token_works(history)
+    return None
 
 
 # ---------------------------------------------------------------- YouTube (through the guard, always)

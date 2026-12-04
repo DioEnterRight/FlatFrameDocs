@@ -120,8 +120,11 @@ def test_text_roles_only_use_the_router_and_judge_only_ready_vision_models(cfg):
 
 
 def test_vision_role_only_known_vision_models(cfg):
-    s = llm.Session(cfg, 0, http=FakeAPI(["deepseek-r1", "gemini-2.5-flash"], {}))
-    assert s.candidates["judge"] == ["gemini-2.5-flash"]
+    s = llm.Session(cfg, 0, http=FakeAPI(["deepseek-r1", "google/gemini-flash-lite-latest"], {}))
+    assert s.candidates["judge"] == ["google/gemini-flash-lite-latest"]
+    # ids removed upstream (HTTP 404 "not in the catalog / removed upstream") are never judge candidates
+    s = llm.Session(cfg, 0, http=FakeAPI(["gemini-2.5-flash", "gemini-2.0-flash", "llama-4-maverick", "google/gemini-3.5-flash"], {}))
+    assert s.candidates["judge"] == ["google/gemini-3.5-flash"]
 
 
 def test_extract_json_handles_think_and_fences():

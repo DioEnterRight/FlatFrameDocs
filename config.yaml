@@ -150,8 +150,8 @@ freellm:
     writer:   {models: ["auto:smart", "auto", "fusion"], temperature: 0.85}
     director: {models: ["auto:smart", "auto", "fusion"], temperature: 0.5}
     # the judge looks at a picture, so it needs a model known to see; only those your keys list as ready are tried,
-    # and with none the measured QA gates decide alone
-    judge:    {vision: ["gemini-3", "gemini-2.5-flash", "gemini-2.0-flash", "llama-4", "qwen2.5-vl", "pixtral"], temperature: 0.1}
+    # and with none the measured QA gates decide alone. gemini-2.x flash and llama-4 were removed upstream (HTTP 404).
+    judge:    {vision: ["gemini-3", "gemini-flash", "qwen2.5-vl", "pixtral"], temperature: 0.1}
   deny: ["claude", "anthropic", "gpt-4o", "gpt-4.1", "gpt-5", "o1-", "o3-", "o4-"]   # never paid / never Claude
   max_tokens: 8000
   timeout_seconds: 90          # per request to auto:smart / auto. A healthy reply takes 5-60 s; a stalled route is

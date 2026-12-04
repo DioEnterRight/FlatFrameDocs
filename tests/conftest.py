@@ -1,5 +1,6 @@
 import copy
 import json
+import os
 import pathlib
 
 import pytest
@@ -31,3 +32,16 @@ def tmp_data(tmp_path, monkeypatch):
 def sample():
     d = ROOT / "samples" / "emu-war"
     return {n: json.loads((d / f"{n}.json").read_text()) for n in ("research", "script", "board", "idea")}
+
+
+@pytest.fixture(autouse=True)
+def no_github(tmp_path, monkeypatch):
+    """No test may reach GitHub: a stand-in `gh` that always fails comes first on PATH, and no repo is named."""
+    bin_dir = tmp_path / "fake-bin"
+    bin_dir.mkdir()
+    gh = bin_dir / "gh"
+    gh.write_text("#!/bin/sh\necho 'gh is disabled in tests' >&2\nexit 1\n")
+    gh.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{bin_dir}{os.pathsep}{os.environ.get('PATH', '')}")
+    for name in ("GITHUB_REPOSITORY", "GH_TOKEN", "GITHUB_TOKEN"):
+        monkeypatch.delenv(name, raising=False)
