@@ -33,6 +33,16 @@ def test_to_make_respects_ahead_and_per_run(cfg):
     now = dt.datetime(2026, 11, 26, 9, 0, tzinfo=IST)
     assert schedule.to_make(cfg, 0, now) == 1
     assert schedule.to_make(cfg, 2, now) == 0
+    assert schedule.to_make(cfg, 2, now, due_now=True) == 1
+
+
+def test_a_due_slot_takes_its_ready_video_before_it_covers_a_later_one(cfg):
+    """shorts-bot 12-04: a ready video waiting for its due slot's Post was also counted for a later slot -> no Make"""
+    now = dt.datetime(2026, 11, 26, 10, 35, tzinfo=IST)  # the 10:30 slot is due, its Post has not run yet
+    ready = [{"status": "queued"} for _ in range(int(cfg["schedule"]["make_ahead"]))]
+    past = [{"status": "published", "slot": f"2026-11-26 {t}"} for t in ("01:30", "04:30", "07:30")]
+    assert schedule.make_count(cfg, {"videos": past + ready}, now) == 1
+    assert schedule.make_count(cfg, {"videos": past + ready, "missed_slots": ["2026-11-26 10:30"]}, now) == 0
 
 
 def test_make_gate_and_paused(cfg):
