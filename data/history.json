@@ -593,7 +593,9 @@
         "calls_left": 25,
         "tokens_left": 326086
       },
-      "words": 135
+      "words": 135,
+      "slot": "2026-12-04 10:30",
+      "ig_attempts": 1
     }
   ],
   "missed_slots": [
