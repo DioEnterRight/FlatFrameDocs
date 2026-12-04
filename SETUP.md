@@ -101,5 +101,8 @@ Every change is validated at the start of each run; a typo stops the run with a 
 - **⛔ YouTube daily upload limit reached: publishing paused** — YouTube said `uploadLimitExceeded`. Nothing is retried;
   uploads resume by themselves after the pause (≥ 24 h). Consider lowering the cap.
 - **⚠️ YouTube API uploads are staying private** — API audit not approved yet (see step 6).
+- **⛔ Instagram token expired: replace IG_PAGE_TOKEN** — Meta rejects the token (error 190). Only you can fix it (steps
+  in the issue). Nothing is handed to you per video: the queue waits, Make stops while it is full, the bot comments at
+  most once a day, and the first post that goes through closes the issue and the queue posts on, one video per slot.
 - **📱 Post to Instagram / Upload to YouTube** — a manual post was requested; the issue has the file link and text.
 - **⚠️ No video ready** — every topic failed research/QA or the free models were exhausted. Check the latest Make run.

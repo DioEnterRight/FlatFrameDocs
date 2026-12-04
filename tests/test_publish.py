@@ -205,15 +205,151 @@ def test_other_graph_errors_are_not_token_errors():
     assert not isinstance(e.value, instagram.TokenError)
 
 
-def test_expired_token_opens_one_clear_issue(cfg, fakes, monkeypatch):
-    def dead(*a, **k):
-        raise publish.instagram.TokenError("Instagram token check failed (400): code 190")
+def dead_token(*a, **k):
+    raise publish.instagram.TokenError("Instagram token check failed (400): {'error': {'code': 190}}\nHINT: replace IG_PAGE_TOKEN")
 
-    monkeypatch.setattr(publish.instagram, "publish", dead)
-    h = hist(1)
-    err = publish.instagram_step(cfg, h, dt.datetime(2026, 11, 26, 10, 40, tzinfo=IST), False)
-    assert "code 190" in err and h["videos"][0]["ig_attempts"] == 1
-    assert any("IG_PAGE_TOKEN" in t for t in fakes["issues"])
+
+class FakeGH:
+    """Stands in for publish.run: records every command; `gh issue list` answers from `issues`."""
+
+    def __init__(self, issues):
+        self.issues, self.calls = issues, []
+
+    def __call__(self, cmd, check=True, capture=False, **kw):
+        cmd = [str(c) for c in cmd]
+        self.calls.append(cmd)
+        out = ""
+        if cmd[:3] == ["gh", "issue", "list"]:
+            state = cmd[cmd.index("--state") + 1]
+            out = json.dumps([i for i in self.issues if state == "all" or i["state"] == state.upper()])
+        return type("Res", (), {"returncode": 0, "stdout": out, "stderr": ""})()
+
+    def did(self, *verb):
+        return [c for c in self.calls if c[1 : 1 + len(verb)] == list(verb)]
+
+
+@pytest.fixture
+def gh(monkeypatch):
+    monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
+    fake = FakeGH([{"number": 22, "title": publish.TOKEN_ISSUE, "state": "OPEN"}])
+    monkeypatch.setattr(publish, "run", fake)
+    return fake
+
+
+def test_dead_token_keeps_the_video_queued_and_comments_once_a_day(cfg, fakes, gh, monkeypatch, capsys):
+    monkeypatch.setattr(publish.instagram, "publish", dead_token)
+    monkeypatch.setattr(publish.instagram, "notify_manual", lambda *a: pytest.fail("no per-video issue for a dead token"))
+    h = hist(2)
+    assert publish.instagram_step(cfg, h, dt.datetime(2026, 11, 26, 10, 40, tzinfo=IST), False) is None  # exit 0
+    v = h["videos"][0]
+    assert v["status"] == "queued" and not {"slot", "ig_state", "ig_attempts"} & set(v)  # waits, unmarked
+    assert "2026-11-26 10:30" in h["missed_slots"]  # the slot itself is never posted late
+    assert "::warning::" in capsys.readouterr().out
+    assert [c[3] for c in gh.did("issue", "comment")] == ["22"] and not gh.did("issue", "create") and not fakes["issues"]
+    for hour in (13, 16, 19, 22):  # every later slot that day: still no per-video issue, no second comment
+        publish.instagram_step(cfg, h, dt.datetime(2026, 11, 26, hour, 40, tzinfo=IST), False)
+    assert len(gh.did("issue", "comment")) == 1
+    publish.instagram_step(cfg, h, dt.datetime(2026, 11, 27, 1, 40, tzinfo=IST), False)  # next day: one more
+    assert len(gh.did("issue", "comment")) == 2
+    assert all(x["status"] == "queued" and x.get("ig_state") is None and not x.get("slot") for x in h["videos"])
+    assert not gh.did("issue", "close")
+
+
+def test_dead_token_reopens_a_closed_token_issue_or_opens_one(cfg, fakes, gh, monkeypatch):
+    monkeypatch.setattr(publish.instagram, "publish", dead_token)
+    gh.issues[0]["state"] = "CLOSED"
+    publish.instagram_step(cfg, hist(1), dt.datetime(2026, 11, 26, 10, 40, tzinfo=IST), False)
+    assert gh.did("issue", "reopen") == [["gh", "issue", "reopen", "22"]] and len(gh.did("issue", "comment")) == 1
+    gh.issues.clear()
+    publish.instagram_step(cfg, hist(1), dt.datetime(2026, 11, 26, 10, 40, tzinfo=IST), False)
+    created = gh.did("issue", "create")
+    assert len(created) == 1 and created[0][created[0].index("--title") + 1] == publish.TOKEN_ISSUE
+
+
+def test_renewed_token_posts_the_queue_in_slot_order_and_closes_the_token_issue(cfg, fakes, gh, monkeypatch):
+    dead, posted = [True], []
+
+    def ig(video, caption, video_url=None, ai_label=True):
+        if dead[0]:
+            dead_token()
+        posted.append(caption)
+        return "m" + caption, "link"
+
+    monkeypatch.setattr(publish.instagram, "publish", ig)
+    h = hist(3)
+    day = dt.datetime(2026, 11, 26, tzinfo=IST)
+    for hour in (10, 13):
+        publish.instagram_step(cfg, h, day.replace(hour=hour, minute=40), False)
+    assert not posted and "ig_token_alert_day" in h
+    dead[0] = False  # the owner replaced IG_PAGE_TOKEN
+    publish.instagram_step(cfg, h, day.replace(hour=16, minute=40), False)
+    assert posted == ["c v0"] and h["videos"][0]["slot"] == "2026-11-26 16:30" and h["videos"][0]["ig_state"] == "posted"
+    assert gh.did("issue", "close") and gh.did("issue", "close")[0][3] == "22" and "ig_token_alert_day" not in h
+    publish.instagram_step(cfg, h, day.replace(hour=17, minute=10), False)  # no slot due: no burst
+    publish.instagram_step(cfg, h, day.replace(hour=19, minute=40), False)
+    assert posted == ["c v0", "c v1"] and h["videos"][1]["slot"] == "2026-11-26 19:30"
+
+
+def test_videos_handed_off_only_because_of_the_dead_token_go_back_to_the_queue(cfg, fakes):
+    h = hist(4)
+    # what the old code left behind: queued, slot used, `manual_notified` after two token-rejected attempts
+    h["videos"][0].update(slot="2026-11-26 04:30", ig_state="manual_notified", ig_attempts=2)
+    h["videos"][1].update(slot="2026-11-26 07:30", ig_state="manual_notified", ig_attempts=2)
+    # a real hand-off (the upload itself failed) stays with the owner; published videos are left alone
+    h["videos"][2].update(slot="2026-11-26 01:30", ig_state="manual_notified", ig_attempts=2, ig_manual_reason="upload_failed")
+    h["videos"].append({**h["videos"][3], "id": "old", "status": "published", "ig_state": "manual_notified", "slot": "2026-11-25 22:30"})
+    publish.instagram_step(cfg, h, dt.datetime(2026, 11, 26, 10, 40, tzinfo=IST), False)
+    v0, v1, v2, _, old = h["videos"]
+    assert fakes["ig"] == 1 and v0["ig_state"] == "posted" and v0["slot"] == "2026-11-26 10:30"  # oldest first
+    assert v1.get("ig_state") is None and not {"slot", "ig_attempts"} & set(v1)  # ready for the next slot
+    assert {"2026-11-26 04:30", "2026-11-26 07:30"} <= set(h["missed_slots"])  # old slots never posted late
+    assert v2["ig_state"] == "manual_notified" and v2["slot"] == "2026-11-26 01:30"
+    assert old["ig_state"] == "manual_notified" and old["status"] == "published"
+
+
+def test_a_real_upload_failure_still_goes_to_manual_and_stays_there(cfg, fakes, monkeypatch):
+    def broken(*a, **k):
+        raise RuntimeError("all Instagram ways failed")
+
+    notes = []
+    monkeypatch.setattr(publish.instagram, "publish", broken)
+    monkeypatch.setattr(publish.instagram, "notify_manual", lambda meta, tag: notes.append(tag))
+    h = hist(2)
+    now = dt.datetime(2026, 11, 26, 10, 40, tzinfo=IST)
+    assert "attempt 1" in publish.instagram_step(cfg, h, now, False)
+    assert "manual post requested" in publish.instagram_step(cfg, h, now + dt.timedelta(minutes=30), False)
+    v = h["videos"][0]
+    assert notes == ["doc-v0"] and v["ig_state"] == "manual_notified" and v["ig_manual_reason"] == "upload_failed"
+    publish.instagram_step(cfg, h, now + dt.timedelta(minutes=60), False)
+    assert v["ig_state"] == "manual_notified" and v["slot"] == "2026-11-26 10:30" and notes == ["doc-v0"]
+
+
+def test_dead_token_run_exits_zero(fakes, monkeypatch):
+    monkeypatch.setattr(publish.instagram, "publish", dead_token)
+    monkeypatch.setattr(publish, "youtube_step", lambda *a: None)
+    monkeypatch.setattr(publish, "finalize", lambda *a: None)
+    monkeypatch.setattr(publish.sys, "argv", ["publish", "--now"])
+    common.save_history(hist(1))
+    publish.main()  # no SystemExit(1)
+    v = common.load_history()["videos"][0]
+    assert v["status"] == "queued" and v.get("ig_state") is None and "ig_attempts" not in v
+
+
+def test_make_waits_while_unposted_videos_cover_the_next_slots(cfg, fakes, monkeypatch):
+    from flatframe import gate
+
+    monkeypatch.setattr(publish.instagram, "publish", dead_token)
+    now = dt.datetime(2026, 11, 26, 10, 40, tzinfo=IST)
+    h = hist(int(cfg["schedule"]["make_ahead"]))
+    publish.instagram_step(cfg, h, now, False)
+    assert not gate.make_gate(cfg, h, now)  # the token-rejected video still counts as ready
+    old = hist(4)  # the old marking: two ready videos hidden behind used slots + manual_notified
+    for v, slot in zip(old["videos"][:2], ("2026-11-26 04:30", "2026-11-26 07:30")):
+        v.update(slot=slot, ig_state="manual_notified", ig_attempts=2)
+    old["videos"] = old["videos"][:2]
+    assert gate.make_gate(cfg, old, now)
+    publish.instagram_step(cfg, old, now, False)  # the next Post run puts them back in the queue
+    assert not gate.make_gate(cfg, old, now)
 
 
 def test_add_tokens_refuses_tokens_that_expire():
