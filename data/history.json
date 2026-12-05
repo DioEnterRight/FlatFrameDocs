@@ -801,7 +801,8 @@
         "calls_left": 6,
         "tokens_left": 243570
       },
-      "words": 96
+      "words": 96,
+      "yt_state": "manual_notified"
     }
   ],
   "missed_slots": [
